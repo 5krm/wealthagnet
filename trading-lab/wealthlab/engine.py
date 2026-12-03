@@ -16,6 +16,7 @@ Exit management implements Akram's law (قانون أكرم):
 * ``guard_pct``      give-back allowed from the peak (0.10 = exit at 90 % of peak)
 * ``be_r``           move the stop to entry (+costs) once MFE >= be_r (0 = off)
 * ``max_bars``       time stop in minutes
+* ``trail_atr``      ATR trailing stop (chandelier), only ever tightens
 """
 
 from __future__ import annotations
@@ -45,6 +46,7 @@ class ExitParams:
     be_r: float = 0.0
     max_bars: int = 8 * 60
     slip: float = 0.10  # price units per market fill
+    trail_atr: float = 0.0  # chandelier trail: stop follows best price minus k x signal ATR (0 = off)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -63,7 +65,7 @@ class RiskRules:
 
 
 @njit(cache=True)
-def _sim_one(o, h, l, c, s, wkcut, i0, side, stop, tp_r, guard_act_r, guard_pct, be_r, max_bars, slip):
+def _sim_one(o, h, l, c, s, wkcut, i0, side, stop, tp_r, guard_act_r, guard_pct, be_r, max_bars, slip, trail=0.0):
     """Returns (exit_index, entry_px, exit_px, reason, mfe, mae)."""
     n = len(o)
     if side > 0:
@@ -133,7 +135,14 @@ def _sim_one(o, h, l, c, s, wkcut, i0, side, stop, tp_r, guard_act_r, guard_pct,
                 cur_stop = be
             if side < 0 and be < cur_stop:
                 cur_stop = be
-        # 6. weekend flat
+        # 6. chandelier trail from the best price so far
+        if trail > 0:
+            ts = entry + side * (mfe - trail) if side > 0 else entry - (mfe - trail)
+            if side > 0 and ts > cur_stop:
+                cur_stop = ts
+            if side < 0 and ts < cur_stop:
+                cur_stop = ts
+        # 7. weekend flat
         if wkcut[i]:
             return i, entry, bc - side * slip, 4, mfe, mae
     reason = 3 if last < n - 1 else 5
@@ -172,7 +181,7 @@ class Market:
 
 
 @njit(cache=True)
-def _sim_all(o, h, l, c, s, wkcut, idx, sides, stops, tp_r, guard_act_r, guard_pct, be_r, max_bars, slip):
+def _sim_all(o, h, l, c, s, wkcut, idx, sides, stops, tp_r, guard_act_r, guard_pct, be_r, max_bars, slip, trails):
     m = len(idx)
     out_x = np.full(m, -1, np.int64)
     out_e = np.zeros(m)
@@ -182,7 +191,7 @@ def _sim_all(o, h, l, c, s, wkcut, idx, sides, stops, tp_r, guard_act_r, guard_p
     out_mae = np.zeros(m)
     for k in range(m):
         xi, e, p, rsn, mfe, mae = _sim_one(o, h, l, c, s, wkcut, idx[k], sides[k], stops[k],
-                                          tp_r, guard_act_r, guard_pct, be_r, max_bars, slip)
+                                          tp_r, guard_act_r, guard_pct, be_r, max_bars, slip, trails[k])
         out_x[k] = xi
         out_e[k] = e
         out_p[k] = p
@@ -235,6 +244,7 @@ def simulate_signals(market: Market, signals: pd.DataFrame, exits: ExitParams) -
         market.o, market.h, market.l, market.c, market.s, market.wkcut, idx,
         sig["side"].to_numpy(np.int64), sig["stop"].to_numpy(np.float64),
         exits.tp_r, exits.guard_act_r, exits.guard_pct, exits.be_r, exits.max_bars, exits.slip,
+        (exits.trail_atr * sig["atr"].to_numpy(np.float64)) if exits.trail_atr > 0 and "atr" in sig else np.zeros(len(sig)),
     )
     side = sig["side"].to_numpy()
     risk = (e - sig["stop"].to_numpy()) * side

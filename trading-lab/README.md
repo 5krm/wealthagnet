@@ -13,25 +13,40 @@ playbook on an MT5 **demo** account.
 ## What the training found (bundled playbook)
 
 Source: 3.28 M one-minute XAUUSD bars (Exness feed, 2017-04 → 2026-08), real per-bar spread
-plus $0.10 slippage per market fill. 4,032 rule variants were tested. Each year was traded with
+plus $0.10 slippage per market fill. 4,224 rule variants were tested. Each year was traded with
 rules chosen only from earlier years. Full details: [`reports/xauusd-exness-m1/training_report.md`](reports/xauusd-exness-m1/training_report.md).
 
 | | Expectancy | Trades | Notes |
 |---|---|---|---|
 | Untrained textbook M15 cards | **−0.098R** | 4,949 | Costs eat 10–25 % of a tight stop |
-| Walk-forward, unseen years (with regime gate) | **+0.146R** | 1,608 | PF 1.31, max DD −64R, 2021–23 flat or negative |
-| Frozen holdout 2025-01 → 2026-08 | **+0.371R** | 420 | PF 1.85 |
-| Production playbook with double costs | +0.173R | — | Survives a 2× spread and slippage stress |
+| Walk-forward, unseen years (with regime gate) | **+0.197R** | 1,414 | PF 1.41, max DD −39R, t = 4.8; 2021–23 slightly negative |
+| Frozen holdout 2025-01 → 2026-08 | **+0.471R** | 429 | PF 2.05 |
+| Production playbook with double costs | +0.153R | — | Survives a 2× spread and slippage stress |
+| *Previous playbook (phase 2), walk-forward* | *+0.146R* | *1,608* | *PF 1.31, max DD −64R; holdout +0.371R* |
 
 Lessons the agent now carries:
 - **Timeframe:** M15 variants averaged −0.056R, H1 +0.018R, H4 +0.073R.
 - **Exits:** the tight 10 % Akram guard cuts trend winners (−0.004R vs +0.04R for a wide guard or none). Each strategy therefore declares its own exit variant.
 - **Regime:** trade with the daily regime. Long-only strategies stand aside when the previous daily close is below its 200-day EMA.
-- **Risk:** at 0.5 % per trade the median yearly max drawdown is about 7 %. At 2 % there is a 32 % chance of a 30 % drawdown.
+- **Risk:** at 0.5 % per trade the median yearly max drawdown is about 6 %. At 2 % there is a 23 % chance of a 30 % drawdown.
+- **Adaptation:** strategies are ranked on all past years *plus* half the t-stat of the last three years, so the playbook drifts toward what still works.
+
+### Research log, round 2 (kept only what beat the playbook walk-forward)
+
+| Idea | Walk-forward verdict |
+|---|---|
+| NR4/NR7 volatility squeeze on H4 | **Kept.** +0.11 to +0.13R, positive in 7–8 of 9 years; it lowered the portfolio drawdown |
+| Recent-strength blend in the selection score | **Kept.** It helped at every k from 4 to 6 |
+| ATR chandelier trail (2–3 ATR) instead of fixed targets | Rejected. It was worse on H1 breakouts and H4 pullbacks, about equal on H4 breakouts. It remains available in the engine and the live runner |
+| Daily (D1) breakouts and pullbacks | Rejected: +0.04 to +0.07R and too few trades |
+| Asian-session drift (time-of-day longs) | Rejected: about 0R or worse at every hour and hold time |
+| Squeeze on H1 | Rejected (weak) |
+| Gradient-boosted trade filter (meta-labelling on context) | Rejected. The trades it skipped still earned +0.22R, so it only cut the total R |
+| Larger grid with all of the above | Rejected: +0.093R walk-forward. More candidates meant more overfitting |
 
 **Caveats.**
 - The data is one broker's feed, and the period is mostly a gold bull market.
-- The regime gate and the k=5 family selection were chosen after looking at results, which is mild meta-overfitting.
+- The regime gate, the k=5 family selection, the recent-strength blend and the squeeze card were adopted after looking at walk-forward results, which is mild meta-overfitting. The blend weight (0.5) was fixed before testing; 1.0 looked better and was deliberately not chosen.
 - Most of the profit came from 2024–2025.
 
 Re-validate on your broker and forward-test on demo before trusting anything.
@@ -42,8 +57,8 @@ Re-validate on your broker and forward-test on demo before trusting anything.
 wealthlab/
   data.py        MT5 CSV / parquet loaders, resampling (UTC, bid bars, spread in price units)
   features.py    ATR, EMA, ADX, DST-aware London/NY sessions, NFP / calendar blackout
-  strategies.py  Cards: breakout, pullback, sweep, asia_bo (causal, look-ahead tested)
-  engine.py      1-minute fill model (ask/bid, gaps, slippage) + Akram exits, numba-accelerated
+  strategies.py  Cards: breakout, pullback, sweep, asia_bo, squeeze, drift (causal, look-ahead tested)
+  engine.py      1-minute fill model (ask/bid, gaps, slippage) + Akram exits + ATR trail, numba-accelerated
   train.py       Grid → walk-forward → holdout → regime gate → cost stress → report + playbook + skill
   playbook.py    Load playbook, scan live bars with exactly the tested code
   broker.py      Mt5Broker (MetaTrader5 package) and ReplayBroker (historical, same interface)

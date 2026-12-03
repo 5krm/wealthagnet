@@ -19,19 +19,19 @@
     "max_spread": 0.6,
     "friday_cutoff_utc": 20
   },
-  "candidates_tested": 4032,
+  "candidates_tested": 4224,
   "grid_stats": {
     "15min": -0.0558,
     "1h": 0.0183,
-    "4h": 0.0732,
-    "guard_10": -0.0043,
+    "4h": 0.0696,
+    "guard_10": -0.0047,
     "guard_30": 0.0022,
-    "guard_50": 0.0382,
-    "guard_none": 0.0398,
-    "tp_0.0": 0.032,
+    "guard_50": 0.0402,
+    "guard_none": 0.0427,
+    "tp_0.0": 0.0339,
     "tp_1.5": 0.003,
-    "tp_3.0": 0.0174,
-    "tp_5.0": 0.0234
+    "tp_3.0": 0.0188,
+    "tp_5.0": 0.0247
   },
   "baseline_untrained": {
     "trades": 4949,
@@ -49,280 +49,280 @@
   "regime_gate": true,
   "production_rules": {
     "walk_forward_gated": {
-      "trades": 1608,
-      "exp_r": 0.14648457549295837,
-      "win_rate": 0.48445273631840796,
-      "pf": 1.3124957371294559,
-      "total_r": 235.54719739267708,
-      "max_dd_r": -63.73082268152311,
-      "t_stat": 3.9532608000860496,
-      "avg_win_r": 1.2699724149516443,
-      "avg_loss_r": -0.909241633117797,
-      "breakeven_wr": 0.41723374256112716,
-      "trades_per_month": 20.21637717121588
+      "trades": 1414,
+      "exp_r": 0.19712297286445501,
+      "win_rate": 0.4801980198019802,
+      "pf": 1.4092520317103878,
+      "total_r": 278.7318836303394,
+      "max_dd_r": -39.21542656288569,
+      "t_stat": 4.782721488087822,
+      "avg_win_r": 1.4135614764827806,
+      "avg_loss_r": -0.9266345019067601,
+      "breakeven_wr": 0.39596448778808896,
+      "trades_per_month": 17.77733664185277
     },
     "holdout_gated": {
-      "trades": 420,
-      "exp_r": 0.3709979725195188,
-      "win_rate": 0.49523809523809526,
-      "pf": 1.8472242146269517,
-      "total_r": 155.8191484581979,
-      "max_dd_r": -31.089638382170413,
-      "t_stat": 4.812246715257904,
-      "avg_win_r": 1.6333480738834396,
-      "avg_loss_r": -0.8675342024035733,
-      "breakeven_wr": 0.34689125938849713,
-      "trades_per_month": 21.567567567567565
+      "trades": 429,
+      "exp_r": 0.47105280903364716,
+      "win_rate": 0.49417249417249415,
+      "pf": 2.0535970579832594,
+      "total_r": 202.08165507543464,
+      "max_dd_r": -31.045351018267155,
+      "t_stat": 5.114003034052611,
+      "avg_win_r": 1.8579401223951857,
+      "avg_loss_r": -0.8838785754485932,
+      "breakeven_wr": 0.3223694462889516,
+      "trades_per_month": 22.02972972972973
     },
     "in_sample_gated": {
-      "trades": 1988,
-      "exp_r": 0.22359820942670688,
-      "win_rate": 0.45774647887323944,
-      "pf": 1.4595184336053841,
-      "total_r": 444.5132403402933,
-      "max_dd_r": -47.73045088900366,
-      "t_stat": 6.000798935143836,
-      "avg_win_r": 1.5514934833738703,
-      "avg_loss_r": -0.8973523465027164,
-      "breakeven_wr": 0.3664388895187983,
-      "trades_per_month": 17.87494824016563
+      "trades": 2381,
+      "exp_r": 0.1936791128186732,
+      "win_rate": 0.4506509869802604,
+      "pf": 1.3995888607805052,
+      "total_r": 461.1499676212609,
+      "max_dd_r": -52.7065582671881,
+      "t_stat": 6.237828387174413,
+      "avg_win_r": 1.5053225406740072,
+      "avg_loss_r": -0.8823097236406335,
+      "breakeven_wr": 0.36953333929498416,
+      "trades_per_month": 21.40857734398107
     },
     "walk_forward_gated_by_year": [
       {
         "entry_time": 2020,
-        "trades": 291,
-        "exp_r": 0.144,
-        "total_r": 41.918,
-        "win_rate": 0.488
+        "trades": 220,
+        "exp_r": 0.163,
+        "total_r": 35.874,
+        "win_rate": 0.482
       },
       {
         "entry_time": 2021,
-        "trades": 214,
-        "exp_r": -0.114,
-        "total_r": -24.472,
-        "win_rate": 0.421
+        "trades": 152,
+        "exp_r": -0.058,
+        "total_r": -8.88,
+        "win_rate": 0.428
       },
       {
         "entry_time": 2022,
-        "trades": 194,
-        "exp_r": -0.06,
-        "total_r": -11.65,
-        "win_rate": 0.49
+        "trades": 191,
+        "exp_r": -0.045,
+        "total_r": -8.664,
+        "win_rate": 0.497
       },
       {
         "entry_time": 2023,
-        "trades": 213,
-        "exp_r": -0.015,
-        "total_r": -3.237,
-        "win_rate": 0.488
+        "trades": 181,
+        "exp_r": -0.028,
+        "total_r": -5.143,
+        "win_rate": 0.453
       },
       {
         "entry_time": 2024,
-        "trades": 276,
-        "exp_r": 0.287,
-        "total_r": 79.188,
-        "win_rate": 0.5
+        "trades": 235,
+        "exp_r": 0.288,
+        "total_r": 67.696,
+        "win_rate": 0.477
       },
       {
         "entry_time": 2025,
-        "trades": 299,
-        "exp_r": 0.475,
-        "total_r": 142.032,
-        "win_rate": 0.515
+        "trades": 307,
+        "exp_r": 0.582,
+        "total_r": 178.742,
+        "win_rate": 0.511
       },
       {
         "entry_time": 2026,
-        "trades": 121,
-        "exp_r": 0.097,
-        "total_r": 11.767,
-        "win_rate": 0.463
+        "trades": 128,
+        "exp_r": 0.149,
+        "total_r": 19.107,
+        "win_rate": 0.484
       }
     ]
   },
   "walk_forward": {
     "first_test_year": 2020,
     "summary": {
-      "trades": 1749,
-      "exp_r": 0.13649308150637704,
-      "win_rate": 0.4779874213836478,
-      "pf": 1.2878381904812435,
-      "total_r": 238.72639955465343,
-      "max_dd_r": -66.16500249453284,
-      "t_stat": 3.877936361348208,
-      "avg_win_r": 1.2776357478298068,
-      "avg_loss_r": -0.908408637054836,
-      "breakeven_wr": 0.4155490361202216,
-      "trades_per_month": 21.989081885856077
+      "trades": 1504,
+      "exp_r": 0.18932722125819196,
+      "win_rate": 0.47273936170212766,
+      "pf": 1.3871673138740415,
+      "total_r": 284.7481407723207,
+      "max_dd_r": -41.84597883456422,
+      "t_stat": 4.723652759090074,
+      "avg_win_r": 1.434899412683213,
+      "avg_loss_r": -0.9274468368795004,
+      "breakeven_wr": 0.3925956396320722,
+      "trades_per_month": 18.90885028949545
     },
     "folds": [
       {
         "test_year": 2020,
         "chosen": [
-          "sweep@1h[counter_trend_only=False,sweep_min=0.5] side=regime tp=5.0 guard=1.0/0.3 be=0.0 hold=72h",
+          "sweep@1h[counter_trend_only=False,sweep_min=0.5] side=regime tp=0.0 guard=1.0/0.3 be=1.0 hold=72h",
           "breakout@4h[n=55,stop_atr=1.5] side=long tp=5.0 guard=2.0/0.5 be=1.0 hold=240h",
+          "squeeze@4h[n=7] side=long tp=3.0 guard=-1.0/0.1 be=0.0 hold=240h",
           "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=2.0/0.5 be=1.0 hold=72h",
-          "sweep@15min[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=2.0/0.5 be=0.0 hold=24h",
-          "pullback@1h[lookback=8,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h4] side=long tp=0.0 guard=-1.0/0.1 be=1.0 hold=72h"
+          "sweep@15min[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=2.0/0.5 be=0.0 hold=24h"
         ],
-        "trades": 291,
-        "exp_r": 0.14404880543303455,
-        "total_r": 41.91820238101305,
-        "win_rate": 0.4879725085910653,
-        "max_dd_r": -25.230882658811257
+        "trades": 221,
+        "exp_r": 0.16802558452285785,
+        "total_r": 37.133654179551584,
+        "win_rate": 0.4841628959276018,
+        "max_dd_r": -17.781807340164626
       },
       {
         "test_year": 2021,
         "chosen": [
           "breakout@4h[n=55,stop_atr=1.5] side=long tp=5.0 guard=2.0/0.5 be=1.0 hold=240h",
-          "breakout@1h[n=20,stop_atr=2.5] side=long tp=1.5 guard=1.0/0.1 be=0.0 hold=72h",
-          "sweep@1h[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=1.0/0.1 be=1.0 hold=72h",
+          "breakout@1h[n=100,stop_atr=2.5] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=72h",
+          "sweep@1h[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=1.0/0.1 be=0.0 hold=72h",
           "sweep@15min[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=-1.0/0.1 be=0.0 hold=24h",
-          "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h4] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h"
+          "squeeze@4h[n=7] side=long tp=3.0 guard=-1.0/0.1 be=0.0 hold=240h"
         ],
-        "trades": 280,
-        "exp_r": -0.12141042860646932,
-        "total_r": -33.99492000981141,
-        "win_rate": 0.425,
-        "max_dd_r": -37.97315136924995
+        "trades": 183,
+        "exp_r": -0.06202786555021494,
+        "total_r": -11.351099395689333,
+        "win_rate": 0.4098360655737705,
+        "max_dd_r": -17.446034361977723
       },
       {
         "test_year": 2022,
         "chosen": [
+          "sweep@1h[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=1.0/0.1 be=0.0 hold=72h",
           "breakout@4h[n=55,stop_atr=1.5] side=long tp=3.0 guard=2.0/0.5 be=0.0 hold=240h",
-          "sweep@1h[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=1.0/0.1 be=1.0 hold=72h",
-          "breakout@1h[n=100,stop_atr=2.5] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=72h",
+          "squeeze@4h[n=7] side=long tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
           "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
-          "sweep@15min[counter_trend_only=False,sweep_min=0.5] side=long tp=1.5 guard=2.0/0.5 be=0.0 hold=24h"
+          "breakout@1h[n=100,stop_atr=2.5] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=72h"
         ],
-        "trades": 236,
-        "exp_r": -0.02023432090378651,
-        "total_r": -4.7752997332936165,
-        "win_rate": 0.4788135593220339,
-        "max_dd_r": -15.718711400523697
+        "trades": 212,
+        "exp_r": -0.039470607239358864,
+        "total_r": -8.367768734744079,
+        "win_rate": 0.4858490566037736,
+        "max_dd_r": -17.962803576475757
       },
       {
         "test_year": 2023,
         "chosen": [
-          "sweep@1h[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=1.0/0.1 be=0.0 hold=72h",
           "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
-          "breakout@4h[n=55,stop_atr=2.5] side=long tp=1.5 guard=-1.0/0.1 be=1.0 hold=240h",
-          "sweep@15min[counter_trend_only=False,sweep_min=0.5] side=long tp=1.5 guard=-1.0/0.1 be=0.0 hold=24h",
-          "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=2.0/0.5 be=1.0 hold=72h"
+          "sweep@1h[counter_trend_only=False,sweep_min=0.5] side=regime tp=1.5 guard=1.0/0.1 be=0.0 hold=72h",
+          "squeeze@4h[n=7] side=long tp=0.0 guard=2.0/0.5 be=0.0 hold=240h",
+          "sweep@15min[counter_trend_only=False,sweep_min=0.5] side=long tp=1.5 guard=1.0/0.3 be=1.0 hold=24h",
+          "breakout@4h[n=55,stop_atr=2.5] side=long tp=1.5 guard=2.0/0.5 be=1.0 hold=240h"
         ],
-        "trades": 223,
-        "exp_r": 0.018311458479603682,
-        "total_r": 4.083455240951621,
-        "win_rate": 0.48878923766816146,
-        "max_dd_r": -30.58826066422565
+        "trades": 190,
+        "exp_r": 0.016801609908781687,
+        "total_r": 3.1923058826685207,
+        "win_rate": 0.4631578947368421,
+        "max_dd_r": -22.0574106726525
       },
       {
         "test_year": 2024,
         "chosen": [
-          "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
           "sweep@1h[counter_trend_only=True,sweep_min=0.5] side=long tp=0.0 guard=-1.0/0.1 be=0.0 hold=72h",
-          "breakout@4h[n=55,stop_atr=2.5] side=long tp=1.5 guard=2.0/0.5 be=1.0 hold=240h",
-          "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=2.0/0.5 be=0.0 hold=72h",
+          "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
+          "squeeze@4h[n=7] side=long tp=3.0 guard=-1.0/0.1 be=0.0 hold=240h",
+          "breakout@4h[n=55,stop_atr=2.5] side=long tp=1.5 guard=-1.0/0.1 be=1.0 hold=240h",
           "pullback@1h[lookback=8,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=long tp=0.0 guard=2.0/0.5 be=0.0 hold=72h"
         ],
-        "trades": 276,
-        "exp_r": 0.28691384238704937,
-        "total_r": 79.18822049882563,
-        "win_rate": 0.5,
-        "max_dd_r": -14.88581203488183
+        "trades": 235,
+        "exp_r": 0.2880669459972687,
+        "total_r": 67.69573230935814,
+        "win_rate": 0.4765957446808511,
+        "max_dd_r": -12.515340315402923
       },
       {
         "test_year": 2025,
         "chosen": [
           "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
           "sweep@1h[counter_trend_only=True,sweep_min=0.5] side=long tp=0.0 guard=-1.0/0.1 be=0.0 hold=72h",
-          "breakout@4h[n=55,stop_atr=1.5] side=long tp=3.0 guard=2.0/0.5 be=0.0 hold=240h",
           "pullback@1h[lookback=8,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=long tp=0.0 guard=2.0/0.5 be=0.0 hold=72h",
-          "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=-1.0/0.1 be=0.0 hold=72h"
+          "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=-1.0/0.1 be=0.0 hold=72h",
+          "squeeze@4h[n=4] side=long tp=0.0 guard=-1.0/0.1 be=0.0 hold=240h"
         ],
-        "trades": 299,
-        "exp_r": 0.4750228342759621,
-        "total_r": 142.03182744851267,
-        "win_rate": 0.5150501672240803,
-        "max_dd_r": -31.089638382170413
+        "trades": 307,
+        "exp_r": 0.5822216678432103,
+        "total_r": 178.74205202786555,
+        "win_rate": 0.511400651465798,
+        "max_dd_r": -31.045351018267155
       },
       {
         "test_year": 2026,
         "chosen": [
-          "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
           "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=-1.0/0.1 be=0.0 hold=72h",
-          "breakout@4h[n=55,stop_atr=1.5] side=long tp=3.0 guard=-1.0/0.1 be=1.0 hold=240h",
           "pullback@1h[lookback=8,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=long tp=0.0 guard=2.0/0.5 be=0.0 hold=72h",
-          "sweep@1h[counter_trend_only=True,sweep_min=0.5] side=long tp=0.0 guard=-1.0/0.1 be=0.0 hold=72h"
+          "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=5.0 guard=2.0/0.5 be=1.0 hold=240h",
+          "breakout@4h[n=55,stop_atr=1.5] side=long tp=3.0 guard=-1.0/0.1 be=1.0 hold=240h",
+          "squeeze@4h[n=7] side=long tp=3.0 guard=2.0/0.5 be=0.0 hold=240h"
         ],
-        "trades": 144,
-        "exp_r": 0.07135356755871881,
-        "total_r": 10.274913728455509,
-        "win_rate": 0.4236111111111111,
-        "max_dd_r": -41.16777511856583
+        "trades": 156,
+        "exp_r": 0.1134824647648097,
+        "total_r": 17.703264503310315,
+        "win_rate": 0.4423076923076923,
+        "max_dd_r": -41.84597883456406
       }
     ],
     "with_throttle": {
-      "trades": 1749,
-      "exp_r": 0.1386314154311076,
-      "win_rate": 0.4779874213836478,
-      "pf": 1.3779243023091574,
-      "total_r": 242.46634558900718,
-      "max_dd_r": -46.29462300348247,
-      "t_stat": 4.535563647744496,
-      "avg_win_r": 1.0574643359655145,
-      "avg_loss_r": -0.7027095720461807,
-      "breakeven_wr": 0.3992273540970542,
-      "trades_per_month": 21.989081885856077
+      "trades": 1504,
+      "exp_r": 0.17780949622594824,
+      "win_rate": 0.47273936170212766,
+      "pf": 1.44706665416197,
+      "total_r": 267.42548232382615,
+      "max_dd_r": -37.47007620380994,
+      "t_stat": 5.001715227350022,
+      "avg_win_r": 1.217445265239204,
+      "avg_loss_r": -0.7543229524101488,
+      "breakeven_wr": 0.3825616751797614,
+      "trades_per_month": 18.90885028949545
     },
     "by_year": [
       {
         "entry_time": 2020,
-        "trades": 291,
-        "exp_r": 0.144,
-        "total_r": 41.918,
-        "win_rate": 0.488
+        "trades": 221,
+        "exp_r": 0.168,
+        "total_r": 37.134,
+        "win_rate": 0.484
       },
       {
         "entry_time": 2021,
-        "trades": 280,
-        "exp_r": -0.121,
-        "total_r": -33.995,
-        "win_rate": 0.425
+        "trades": 183,
+        "exp_r": -0.062,
+        "total_r": -11.351,
+        "win_rate": 0.41
       },
       {
         "entry_time": 2022,
-        "trades": 236,
-        "exp_r": -0.02,
-        "total_r": -4.775,
-        "win_rate": 0.479
+        "trades": 212,
+        "exp_r": -0.039,
+        "total_r": -8.368,
+        "win_rate": 0.486
       },
       {
         "entry_time": 2023,
-        "trades": 223,
-        "exp_r": 0.018,
-        "total_r": 4.083,
-        "win_rate": 0.489
+        "trades": 190,
+        "exp_r": 0.017,
+        "total_r": 3.192,
+        "win_rate": 0.463
       },
       {
         "entry_time": 2024,
-        "trades": 276,
-        "exp_r": 0.287,
-        "total_r": 79.188,
-        "win_rate": 0.5
+        "trades": 235,
+        "exp_r": 0.288,
+        "total_r": 67.696,
+        "win_rate": 0.477
       },
       {
         "entry_time": 2025,
-        "trades": 299,
-        "exp_r": 0.475,
-        "total_r": 142.032,
-        "win_rate": 0.515
+        "trades": 307,
+        "exp_r": 0.582,
+        "total_r": 178.742,
+        "win_rate": 0.511
       },
       {
         "entry_time": 2026,
-        "trades": 144,
-        "exp_r": 0.071,
-        "total_r": 10.275,
-        "win_rate": 0.424
+        "trades": 156,
+        "exp_r": 0.113,
+        "total_r": 17.703,
+        "win_rate": 0.442
       }
     ]
   },
@@ -331,297 +331,65 @@
     "picked_on_dev": [
       "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
       "sweep@1h[counter_trend_only=True,sweep_min=0.5] side=long tp=0.0 guard=-1.0/0.1 be=0.0 hold=72h",
-      "breakout@4h[n=55,stop_atr=1.5] side=long tp=3.0 guard=2.0/0.5 be=0.0 hold=240h",
       "pullback@1h[lookback=8,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=long tp=0.0 guard=2.0/0.5 be=0.0 hold=72h",
-      "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=-1.0/0.1 be=0.0 hold=72h"
+      "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=-1.0/0.1 be=0.0 hold=72h",
+      "squeeze@4h[n=4] side=long tp=0.0 guard=-1.0/0.1 be=0.0 hold=240h"
     ],
     "dev": {
-      "trades": 1811,
-      "exp_r": 0.17798228472776484,
-      "win_rate": 0.4251794588625069,
-      "pf": 1.3421658537320191,
-      "total_r": 322.32591764198213,
-      "max_dd_r": -76.71133407780621,
-      "t_stat": 4.415706791349383,
-      "avg_win_r": 1.642003282847735,
-      "avg_loss_r": -0.9049150914032408,
-      "breakeven_wr": 0.3552980341073426,
-      "trades_per_month": 19.754000717617508
+      "trades": 1975,
+      "exp_r": 0.18876130201999008,
+      "win_rate": 0.3924050632911392,
+      "pf": 1.3380533894250297,
+      "total_r": 372.8035714894804,
+      "max_dd_r": -106.68716250666162,
+      "t_stat": 4.188787791333297,
+      "avg_win_r": 1.9039980953025089,
+      "avg_loss_r": -0.9189957936416366,
+      "breakeven_wr": 0.325539420131497,
+      "trades_per_month": 21.542877646214567
     },
     "summary": {
-      "trades": 443,
-      "exp_r": 0.34466367938745385,
-      "win_rate": 0.48081264108352145,
-      "pf": 1.7668155133156318,
-      "total_r": 152.68600996864205,
-      "max_dd_r": -42.176129491246286,
-      "t_stat": 4.565859548594991,
-      "avg_win_r": 1.651657356881098,
-      "avg_loss_r": -0.8657261175957907,
-      "breakeven_wr": 0.3438991819773061,
-      "trades_per_month": 22.74864864864865
+      "trades": 457,
+      "exp_r": 0.4283443212921909,
+      "win_rate": 0.474835886214442,
+      "pf": 1.9233171467336956,
+      "total_r": 195.75335483053124,
+      "max_dd_r": -38.841063748198735,
+      "t_stat": 4.818941533902152,
+      "avg_win_r": 1.8790982258592868,
+      "avg_loss_r": -0.8833790007538919,
+      "breakeven_wr": 0.3197778400645577,
+      "trades_per_month": 23.467567567567567
     }
   },
   "final": {
     "summary_in_sample": {
-      "trades": 2255,
-      "exp_r": 0.21152278435794708,
-      "win_rate": 0.4465631929046563,
-      "pf": 1.4243633237076545,
-      "total_r": 476.9838787271707,
-      "max_dd_r": -76.13523400654047,
-      "t_stat": 5.931316839737236,
-      "avg_win_r": 1.5898537311594843,
-      "avg_loss_r": -0.9006400869795113,
-      "breakeven_wr": 0.3616311272968782,
-      "trades_per_month": 20.275658089322686
+      "trades": 2752,
+      "exp_r": 0.1761221788824181,
+      "win_rate": 0.4418604651162791,
+      "pf": 1.3577638386688058,
+      "total_r": 484.68823628441464,
+      "max_dd_r": -70.82219132566661,
+      "t_stat": 6.0492422302541415,
+      "avg_win_r": 1.512713561968281,
+      "avg_loss_r": -0.8820126660605568,
+      "breakeven_wr": 0.36831461389495224,
+      "trades_per_month": 24.74439514936409
     },
     "stress_2x_costs": {
-      "trades": 1876,
-      "exp_r": 0.17332640525696208,
-      "win_rate": 0.4557569296375267,
-      "pf": 1.3532015096576633,
-      "total_r": 325.16033626206087,
-      "max_dd_r": -63.93134842335421,
-      "t_stat": 4.703008040493559,
-      "avg_win_r": 1.457039654904665,
-      "avg_loss_r": -0.9016734267203013,
-      "breakeven_wr": 0.3822734667241171,
-      "trades_per_month": 16.86790890269151
+      "trades": 2244,
+      "exp_r": 0.15291370522417017,
+      "win_rate": 0.44563279857397503,
+      "pf": 1.3105634962297719,
+      "total_r": 343.13835452303783,
+      "max_dd_r": -74.49851784221693,
+      "t_stat": 4.930471018595583,
+      "avg_win_r": 1.4480278817492684,
+      "avg_loss_r": -0.8881748611143334,
+      "breakeven_wr": 0.3801788452767813,
+      "trades_per_month": 20.176752440106476
     },
     "strategies": [
-      {
-        "card": "pullback",
-        "tf": "4h",
-        "params": {
-          "lookback": 4,
-          "max_stop": 4.0,
-          "pull_atr": 0.3,
-          "sessions": "all",
-          "trend_tf": "h1"
-        },
-        "side": "regime",
-        "exits": {
-          "tp_r": 0.0,
-          "guard_act_r": 2.0,
-          "guard_pct": 0.5,
-          "be_r": 1.0,
-          "max_bars": 14400,
-          "slip": 0.1
-        },
-        "key": "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=0.0 guard=2.0/0.5 be=1.0 hold=240h",
-        "full": {
-          "trades": 453,
-          "exp_r": 0.21874451348909715,
-          "win_rate": 0.5562913907284768,
-          "pf": 1.5849746492577592,
-          "total_r": 99.09126461056101,
-          "max_dd_r": -12.222418119822185,
-          "t_stat": 2.8689227249379945,
-          "avg_win_r": 1.0654181839258932,
-          "avg_loss_r": -0.8427568046704678,
-          "breakeven_wr": 0.4416559328714361,
-          "trades_per_month": 4.463922204213938
-        },
-        "holdout": {
-          "trades": 90,
-          "exp_r": 0.3030159007694463,
-          "win_rate": 0.6,
-          "pf": 1.8765005321261505,
-          "total_r": 27.271431069250166,
-          "max_dd_r": -8.380276618675094,
-          "t_stat": 2.319148407593217,
-          "avg_win_r": 1.0812115494048051,
-          "avg_loss_r": -0.8642775721835919,
-          "breakeven_wr": 0.4442469313207732,
-          "trades_per_month": 4.629441624365483
-        },
-        "by_year": [
-          {
-            "entry_time": 2018,
-            "trades": 41,
-            "exp_r": -0.096,
-            "total_r": -3.938,
-            "win_rate": 0.488
-          },
-          {
-            "entry_time": 2019,
-            "trades": 57,
-            "exp_r": 0.099,
-            "total_r": 5.662,
-            "win_rate": 0.474
-          },
-          {
-            "entry_time": 2020,
-            "trades": 53,
-            "exp_r": 0.51,
-            "total_r": 27.047,
-            "win_rate": 0.509
-          },
-          {
-            "entry_time": 2021,
-            "trades": 53,
-            "exp_r": 0.082,
-            "total_r": 4.337,
-            "win_rate": 0.528
-          },
-          {
-            "entry_time": 2022,
-            "trades": 59,
-            "exp_r": 0.151,
-            "total_r": 8.931,
-            "win_rate": 0.61
-          },
-          {
-            "entry_time": 2023,
-            "trades": 47,
-            "exp_r": 0.223,
-            "total_r": 10.473,
-            "win_rate": 0.574
-          },
-          {
-            "entry_time": 2024,
-            "trades": 53,
-            "exp_r": 0.364,
-            "total_r": 19.307,
-            "win_rate": 0.623
-          },
-          {
-            "entry_time": 2025,
-            "trades": 61,
-            "exp_r": 0.394,
-            "total_r": 24.041,
-            "win_rate": 0.639
-          },
-          {
-            "entry_time": 2026,
-            "trades": 29,
-            "exp_r": 0.111,
-            "total_r": 3.23,
-            "win_rate": 0.517
-          }
-        ],
-        "edge_map": {
-          "direction": {
-            "long": {
-              "trades": 337.0,
-              "exp_r": 0.265,
-              "total_r": 89.194,
-              "win_rate": 0.57
-            },
-            "short": {
-              "trades": 116.0,
-              "exp_r": 0.085,
-              "total_r": 9.897,
-              "win_rate": 0.517
-            }
-          },
-          "session": {
-            "asia": {
-              "trades": 199.0,
-              "exp_r": 0.218,
-              "total_r": 43.33,
-              "win_rate": 0.518
-            },
-            "late": {
-              "trades": 31.0,
-              "exp_r": 0.23,
-              "total_r": 7.145,
-              "win_rate": 0.581
-            },
-            "london": {
-              "trades": 128.0,
-              "exp_r": 0.21,
-              "total_r": 26.93,
-              "win_rate": 0.57
-            },
-            "newyork": {
-              "trades": 95.0,
-              "exp_r": 0.228,
-              "total_r": 21.686,
-              "win_rate": 0.611
-            }
-          },
-          "adx_bucket": {
-            "20-30": {
-              "trades": 176.0,
-              "exp_r": 0.199,
-              "total_r": 35.014,
-              "win_rate": 0.523
-            },
-            "<20": {
-              "trades": 178.0,
-              "exp_r": 0.413,
-              "total_r": 73.485,
-              "win_rate": 0.607
-            },
-            ">30": {
-              "trades": 99.0,
-              "exp_r": -0.095,
-              "total_r": -9.407,
-              "win_rate": 0.525
-            }
-          },
-          "dow": {
-            "0": {
-              "trades": 145.0,
-              "exp_r": 0.154,
-              "total_r": 22.37,
-              "win_rate": 0.538
-            },
-            "1": {
-              "trades": 92.0,
-              "exp_r": 0.385,
-              "total_r": 35.462,
-              "win_rate": 0.652
-            },
-            "2": {
-              "trades": 79.0,
-              "exp_r": 0.283,
-              "total_r": 22.358,
-              "win_rate": 0.506
-            },
-            "3": {
-              "trades": 70.0,
-              "exp_r": 0.235,
-              "total_r": 16.45,
-              "win_rate": 0.6
-            },
-            "4": {
-              "trades": 67.0,
-              "exp_r": 0.037,
-              "total_r": 2.452,
-              "win_rate": 0.478
-            }
-          },
-          "reason": {
-            "end": {
-              "trades": 1.0,
-              "exp_r": 0.049,
-              "total_r": 0.049,
-              "win_rate": 1.0
-            },
-            "guard": {
-              "trades": 50.0,
-              "exp_r": 1.508,
-              "total_r": 75.396,
-              "win_rate": 1.0
-            },
-            "stop": {
-              "trades": 230.0,
-              "exp_r": -0.683,
-              "total_r": -157.19,
-              "win_rate": 0.313
-            },
-            "weekend": {
-              "trades": 172.0,
-              "exp_r": 1.051,
-              "total_r": 180.837,
-              "win_rate": 0.75
-            }
-          }
-        }
-      },
       {
         "card": "breakout",
         "tf": "1h",
@@ -636,7 +404,8 @@
           "guard_pct": 0.1,
           "be_r": 0.0,
           "max_bars": 4320,
-          "slip": 0.1
+          "slip": 0.1,
+          "trail_atr": 0.0
         },
         "key": "breakout@1h[n=20,stop_atr=2.5] side=long tp=5.0 guard=-1.0/0.1 be=0.0 hold=72h",
         "full": {
@@ -865,230 +634,6 @@
         }
       },
       {
-        "card": "breakout",
-        "tf": "4h",
-        "params": {
-          "n": 55,
-          "stop_atr": 1.5
-        },
-        "side": "long",
-        "exits": {
-          "tp_r": 3.0,
-          "guard_act_r": -1.0,
-          "guard_pct": 0.1,
-          "be_r": 1.0,
-          "max_bars": 14400,
-          "slip": 0.1
-        },
-        "key": "breakout@4h[n=55,stop_atr=1.5] side=long tp=3.0 guard=-1.0/0.1 be=1.0 hold=240h",
-        "full": {
-          "trades": 271,
-          "exp_r": 0.23754986300386915,
-          "win_rate": 0.5498154981549815,
-          "pf": 1.5583412508405943,
-          "total_r": 64.37601287404854,
-          "max_dd_r": -11.298245586020286,
-          "t_stat": 2.731615491399804,
-          "avg_win_r": 1.205870465998649,
-          "avg_loss_r": -0.9450712013094277,
-          "breakeven_wr": 0.43937556079435336,
-          "trades_per_month": 2.4881908788885534
-        },
-        "holdout": {
-          "trades": 63,
-          "exp_r": 0.40160325936237434,
-          "win_rate": 0.6349206349206349,
-          "pf": 2.2253255865466466,
-          "total_r": 25.301005339829583,
-          "max_dd_r": -8.004409346679548,
-          "t_stat": 2.157895459466454,
-          "avg_win_r": 1.14873498044621,
-          "avg_loss_r": -0.8977562555660351,
-          "breakeven_wr": 0.43868072326338736,
-          "trades_per_month": 3.273846153846154
-        },
-        "by_year": [
-          {
-            "entry_time": 2017,
-            "trades": 14,
-            "exp_r": 0.534,
-            "total_r": 7.481,
-            "win_rate": 0.786
-          },
-          {
-            "entry_time": 2018,
-            "trades": 24,
-            "exp_r": -0.316,
-            "total_r": -7.574,
-            "win_rate": 0.375
-          },
-          {
-            "entry_time": 2019,
-            "trades": 28,
-            "exp_r": 0.499,
-            "total_r": 13.98,
-            "win_rate": 0.607
-          },
-          {
-            "entry_time": 2020,
-            "trades": 28,
-            "exp_r": 0.407,
-            "total_r": 11.404,
-            "win_rate": 0.607
-          },
-          {
-            "entry_time": 2021,
-            "trades": 23,
-            "exp_r": 0.058,
-            "total_r": 1.344,
-            "win_rate": 0.478
-          },
-          {
-            "entry_time": 2022,
-            "trades": 25,
-            "exp_r": -0.217,
-            "total_r": -5.433,
-            "win_rate": 0.36
-          },
-          {
-            "entry_time": 2023,
-            "trades": 33,
-            "exp_r": 0.141,
-            "total_r": 4.648,
-            "win_rate": 0.424
-          },
-          {
-            "entry_time": 2024,
-            "trades": 33,
-            "exp_r": 0.401,
-            "total_r": 13.226,
-            "win_rate": 0.636
-          },
-          {
-            "entry_time": 2025,
-            "trades": 45,
-            "exp_r": 0.539,
-            "total_r": 24.234,
-            "win_rate": 0.689
-          },
-          {
-            "entry_time": 2026,
-            "trades": 18,
-            "exp_r": 0.059,
-            "total_r": 1.067,
-            "win_rate": 0.5
-          }
-        ],
-        "edge_map": {
-          "direction": {
-            "long": {
-              "trades": 271.0,
-              "exp_r": 0.238,
-              "total_r": 64.376,
-              "win_rate": 0.55
-            }
-          },
-          "session": {
-            "asia": {
-              "trades": 85.0,
-              "exp_r": 0.585,
-              "total_r": 49.729,
-              "win_rate": 0.612
-            },
-            "late": {
-              "trades": 24.0,
-              "exp_r": 0.183,
-              "total_r": 4.397,
-              "win_rate": 0.542
-            },
-            "london": {
-              "trades": 71.0,
-              "exp_r": 0.19,
-              "total_r": 13.523,
-              "win_rate": 0.535
-            },
-            "newyork": {
-              "trades": 91.0,
-              "exp_r": -0.036,
-              "total_r": -3.273,
-              "win_rate": 0.505
-            }
-          },
-          "adx_bucket": {
-            "20-30": {
-              "trades": 97.0,
-              "exp_r": 0.209,
-              "total_r": 20.233,
-              "win_rate": 0.526
-            },
-            "<20": {
-              "trades": 63.0,
-              "exp_r": 0.311,
-              "total_r": 19.615,
-              "win_rate": 0.619
-            },
-            ">30": {
-              "trades": 111.0,
-              "exp_r": 0.221,
-              "total_r": 24.528,
-              "win_rate": 0.532
-            }
-          },
-          "dow": {
-            "0": {
-              "trades": 81.0,
-              "exp_r": 0.388,
-              "total_r": 31.42,
-              "win_rate": 0.568
-            },
-            "1": {
-              "trades": 47.0,
-              "exp_r": 0.244,
-              "total_r": 11.458,
-              "win_rate": 0.489
-            },
-            "2": {
-              "trades": 48.0,
-              "exp_r": 0.198,
-              "total_r": 9.507,
-              "win_rate": 0.5
-            },
-            "3": {
-              "trades": 55.0,
-              "exp_r": 0.079,
-              "total_r": 4.362,
-              "win_rate": 0.527
-            },
-            "4": {
-              "trades": 40.0,
-              "exp_r": 0.191,
-              "total_r": 7.629,
-              "win_rate": 0.675
-            }
-          },
-          "reason": {
-            "stop": {
-              "trades": 168.0,
-              "exp_r": -0.661,
-              "total_r": -111.054,
-              "win_rate": 0.333
-            },
-            "target": {
-              "trades": 40.0,
-              "exp_r": 3.0,
-              "total_r": 120.0,
-              "win_rate": 1.0
-            },
-            "weekend": {
-              "trades": 63.0,
-              "exp_r": 0.88,
-              "total_r": 55.43,
-              "win_rate": 0.841
-            }
-          }
-        }
-      },
-      {
         "card": "pullback",
         "tf": "1h",
         "params": {
@@ -1096,7 +641,7 @@
           "max_stop": 4.0,
           "pull_atr": 0.3,
           "sessions": "all",
-          "trend_tf": "h1"
+          "trend_tf": "h4"
         },
         "side": "long",
         "exits": {
@@ -1105,198 +650,199 @@
           "guard_pct": 0.5,
           "be_r": 0.0,
           "max_bars": 4320,
-          "slip": 0.1
+          "slip": 0.1,
+          "trail_atr": 0.0
         },
-        "key": "pullback@1h[lookback=8,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=long tp=0.0 guard=2.0/0.5 be=0.0 hold=72h",
+        "key": "pullback@1h[lookback=8,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h4] side=long tp=0.0 guard=2.0/0.5 be=0.0 hold=72h",
         "full": {
-          "trades": 802,
-          "exp_r": 0.17527334772019232,
-          "win_rate": 0.40648379052369077,
-          "pf": 1.3188329039753675,
-          "total_r": 140.56922487159423,
-          "max_dd_r": -36.46673603659785,
-          "t_stat": 2.8937700438184075,
-          "avg_win_r": 1.7836074969750602,
-          "avg_loss_r": -0.9262328133241078,
-          "breakeven_wr": 0.34180346709133247,
-          "trades_per_month": 7.215389168393015
+          "trades": 924,
+          "exp_r": 0.15227980835857466,
+          "win_rate": 0.4069264069264069,
+          "pf": 1.2793302547856567,
+          "total_r": 140.70654292332298,
+          "max_dd_r": -31.772342162106128,
+          "t_stat": 2.8012729782693335,
+          "avg_win_r": 1.7139223454847468,
+          "avg_loss_r": -0.9192121514214265,
+          "breakeven_wr": 0.3490942648396668,
+          "trades_per_month": 8.308074534161491
         },
         "holdout": {
-          "trades": 156,
-          "exp_r": 0.31201428594935887,
-          "win_rate": 0.44871794871794873,
-          "pf": 1.6407752289129354,
-          "total_r": 48.67422860809999,
-          "max_dd_r": -17.170637033227884,
-          "t_stat": 2.3491724226916775,
-          "avg_win_r": 1.7805099863645488,
-          "avg_loss_r": -0.8832729120630052,
-          "breakeven_wr": 0.3315859233815211,
-          "trades_per_month": 8.01081081081081
+          "trades": 164,
+          "exp_r": 0.40199627268251115,
+          "win_rate": 0.4817073170731707,
+          "pf": 1.886218045447482,
+          "total_r": 65.92738871993183,
+          "max_dd_r": -11.779139574289957,
+          "t_stat": 2.94522611275887,
+          "avg_win_r": 1.7761927354390512,
+          "avg_loss_r": -0.875198086820626,
+          "breakeven_wr": 0.33009018492216424,
+          "trades_per_month": 8.478911564625848
         },
         "by_year": [
           {
             "entry_time": 2017,
-            "trades": 45,
-            "exp_r": 0.397,
-            "total_r": 17.866,
-            "win_rate": 0.489
+            "trades": 55,
+            "exp_r": 0.276,
+            "total_r": 15.166,
+            "win_rate": 0.436
           },
           {
             "entry_time": 2018,
-            "trades": 91,
-            "exp_r": -0.193,
-            "total_r": -17.527,
-            "win_rate": 0.33
+            "trades": 98,
+            "exp_r": -0.156,
+            "total_r": -15.259,
+            "win_rate": 0.337
           },
           {
             "entry_time": 2019,
-            "trades": 98,
-            "exp_r": 0.056,
-            "total_r": 5.49,
-            "win_rate": 0.388
+            "trades": 105,
+            "exp_r": 0.062,
+            "total_r": 6.531,
+            "win_rate": 0.419
           },
           {
             "entry_time": 2020,
-            "trades": 96,
-            "exp_r": 0.29,
-            "total_r": 27.84,
-            "win_rate": 0.354
+            "trades": 107,
+            "exp_r": 0.188,
+            "total_r": 20.169,
+            "win_rate": 0.383
           },
           {
             "entry_time": 2021,
-            "trades": 77,
-            "exp_r": -0.135,
-            "total_r": -10.424,
-            "win_rate": 0.351
+            "trades": 90,
+            "exp_r": -0.146,
+            "total_r": -13.121,
+            "win_rate": 0.356
           },
           {
             "entry_time": 2022,
-            "trades": 70,
-            "exp_r": 0.289,
-            "total_r": 20.258,
-            "win_rate": 0.443
+            "trades": 92,
+            "exp_r": 0.154,
+            "total_r": 14.142,
+            "win_rate": 0.391
           },
           {
             "entry_time": 2023,
-            "trades": 77,
-            "exp_r": 0.219,
-            "total_r": 16.869,
-            "win_rate": 0.416
+            "trades": 99,
+            "exp_r": 0.184,
+            "total_r": 18.238,
+            "win_rate": 0.384
           },
           {
             "entry_time": 2024,
-            "trades": 92,
-            "exp_r": 0.343,
-            "total_r": 31.524,
-            "win_rate": 0.457
+            "trades": 114,
+            "exp_r": 0.254,
+            "total_r": 28.913,
+            "win_rate": 0.43
           },
           {
             "entry_time": 2025,
-            "trades": 105,
-            "exp_r": 0.433,
-            "total_r": 45.516,
-            "win_rate": 0.476
+            "trades": 111,
+            "exp_r": 0.484,
+            "total_r": 53.712,
+            "win_rate": 0.495
           },
           {
             "entry_time": 2026,
-            "trades": 51,
-            "exp_r": 0.062,
-            "total_r": 3.158,
-            "win_rate": 0.392
+            "trades": 53,
+            "exp_r": 0.23,
+            "total_r": 12.216,
+            "win_rate": 0.453
           }
         ],
         "edge_map": {
           "direction": {
             "long": {
-              "trades": 802.0,
-              "exp_r": 0.175,
-              "total_r": 140.569,
-              "win_rate": 0.406
+              "trades": 924.0,
+              "exp_r": 0.152,
+              "total_r": 140.707,
+              "win_rate": 0.407
             }
           },
           "session": {
             "asia": {
-              "trades": 311.0,
-              "exp_r": 0.073,
-              "total_r": 22.585,
-              "win_rate": 0.376
+              "trades": 352.0,
+              "exp_r": 0.11,
+              "total_r": 38.701,
+              "win_rate": 0.386
             },
             "late": {
-              "trades": 98.0,
-              "exp_r": 0.488,
-              "total_r": 47.826,
-              "win_rate": 0.49
+              "trades": 121.0,
+              "exp_r": 0.293,
+              "total_r": 35.413,
+              "win_rate": 0.455
             },
             "london": {
-              "trades": 204.0,
-              "exp_r": 0.21,
-              "total_r": 42.932,
-              "win_rate": 0.402
+              "trades": 256.0,
+              "exp_r": 0.211,
+              "total_r": 54.046,
+              "win_rate": 0.41
             },
             "newyork": {
-              "trades": 189.0,
-              "exp_r": 0.144,
-              "total_r": 27.227,
-              "win_rate": 0.418
+              "trades": 195.0,
+              "exp_r": 0.064,
+              "total_r": 12.547,
+              "win_rate": 0.41
             }
           },
           "adx_bucket": {
             "20-30": {
-              "trades": 328.0,
-              "exp_r": 0.104,
-              "total_r": 34.063,
-              "win_rate": 0.405
+              "trades": 370.0,
+              "exp_r": 0.071,
+              "total_r": 26.453,
+              "win_rate": 0.389
             },
             "<20": {
-              "trades": 258.0,
-              "exp_r": 0.253,
-              "total_r": 65.155,
-              "win_rate": 0.391
+              "trades": 300.0,
+              "exp_r": 0.204,
+              "total_r": 61.205,
+              "win_rate": 0.387
             },
             ">30": {
-              "trades": 216.0,
-              "exp_r": 0.191,
-              "total_r": 41.351,
-              "win_rate": 0.426
+              "trades": 254.0,
+              "exp_r": 0.209,
+              "total_r": 53.049,
+              "win_rate": 0.457
             }
           },
           "dow": {
             "0": {
-              "trades": 244.0,
-              "exp_r": 0.228,
-              "total_r": 55.733,
-              "win_rate": 0.385
+              "trades": 291.0,
+              "exp_r": 0.252,
+              "total_r": 73.42,
+              "win_rate": 0.399
             },
             "1": {
-              "trades": 131.0,
-              "exp_r": 0.16,
-              "total_r": 20.912,
-              "win_rate": 0.42
+              "trades": 147.0,
+              "exp_r": 0.125,
+              "total_r": 18.335,
+              "win_rate": 0.388
             },
             "2": {
-              "trades": 138.0,
-              "exp_r": 0.048,
-              "total_r": 6.561,
-              "win_rate": 0.37
+              "trades": 141.0,
+              "exp_r": 0.011,
+              "total_r": 1.582,
+              "win_rate": 0.404
             },
             "3": {
-              "trades": 147.0,
-              "exp_r": 0.184,
-              "total_r": 26.986,
-              "win_rate": 0.435
+              "trades": 169.0,
+              "exp_r": 0.101,
+              "total_r": 16.998,
+              "win_rate": 0.432
             },
             "4": {
-              "trades": 122.0,
-              "exp_r": 0.069,
-              "total_r": 8.37,
-              "win_rate": 0.418
+              "trades": 152.0,
+              "exp_r": 0.09,
+              "total_r": 13.713,
+              "win_rate": 0.408
             },
             "6": {
-              "trades": 20.0,
-              "exp_r": 1.1,
-              "total_r": 22.008,
-              "win_rate": 0.55
+              "trades": 24.0,
+              "exp_r": 0.694,
+              "total_r": 16.659,
+              "win_rate": 0.458
             }
           },
           "reason": {
@@ -1307,240 +853,716 @@
               "win_rate": 0.0
             },
             "guard": {
-              "trades": 144.0,
-              "exp_r": 1.571,
-              "total_r": 226.16,
+              "trades": 159.0,
+              "exp_r": 1.544,
+              "total_r": 245.49,
               "win_rate": 1.0
             },
             "stop": {
-              "trades": 418.0,
+              "trades": 477.0,
               "exp_r": -1.012,
-              "total_r": -423.163,
+              "total_r": -482.6,
               "win_rate": 0.0
             },
             "time": {
-              "trades": 80.0,
-              "exp_r": 2.345,
-              "total_r": 187.608,
-              "win_rate": 0.9
+              "trades": 96.0,
+              "exp_r": 2.283,
+              "total_r": 219.199,
+              "win_rate": 0.885
             },
             "weekend": {
-              "trades": 159.0,
-              "exp_r": 0.946,
-              "total_r": 150.403,
-              "win_rate": 0.692
+              "trades": 191.0,
+              "exp_r": 0.833,
+              "total_r": 159.056,
+              "win_rate": 0.691
             }
           }
         }
       },
       {
-        "card": "sweep",
-        "tf": "1h",
+        "card": "breakout",
+        "tf": "4h",
         "params": {
-          "counter_trend_only": true,
-          "sweep_min": 0.5
+          "n": 20,
+          "stop_atr": 2.5
         },
         "side": "long",
         "exits": {
-          "tp_r": 0.0,
-          "guard_act_r": -1.0,
-          "guard_pct": 0.1,
-          "be_r": 0.0,
-          "max_bars": 4320,
-          "slip": 0.1
+          "tp_r": 1.5,
+          "guard_act_r": 1.0,
+          "guard_pct": 0.3,
+          "be_r": 1.0,
+          "max_bars": 14400,
+          "slip": 0.1,
+          "trail_atr": 0.0
         },
-        "key": "sweep@1h[counter_trend_only=True,sweep_min=0.5] side=long tp=0.0 guard=-1.0/0.1 be=0.0 hold=72h",
+        "key": "breakout@4h[n=20,stop_atr=2.5] side=long tp=1.5 guard=1.0/0.3 be=1.0 hold=240h",
         "full": {
-          "trades": 114,
-          "exp_r": 0.4045085339535307,
-          "win_rate": 0.37719298245614036,
-          "pf": 1.7251255064368736,
-          "total_r": 46.1139728707025,
-          "max_dd_r": -8.310592197393927,
-          "t_stat": 1.8835021539402272,
-          "avg_win_r": 2.551359155942983,
-          "avg_loss_r": -0.8956967723217713,
-          "breakeven_wr": 0.2598439917894411,
-          "trades_per_month": 1.0317356356058351
+          "trades": 416,
+          "exp_r": 0.11683505355420858,
+          "win_rate": 0.5360576923076923,
+          "pf": 1.3590993965274676,
+          "total_r": 48.60338227855077,
+          "max_dd_r": -14.140250551040554,
+          "t_stat": 2.715622903678612,
+          "avg_win_r": 0.8248940554372222,
+          "avg_loss_r": -0.7012849330774596,
+          "breakeven_wr": 0.45950372685969737,
+          "trades_per_month": 3.792023988005997
         },
         "holdout": {
-          "trades": 23,
-          "exp_r": -0.08741500460317367,
-          "win_rate": 0.30434782608695654,
-          "pf": 0.8591989305075842,
-          "total_r": -2.0105451058729944,
-          "max_dd_r": -5.017760043236625,
-          "t_stat": -0.30336092268164583,
-          "avg_win_r": 1.7526837290276427,
-          "avg_loss_r": -0.8924582005666557,
-          "breakeven_wr": 0.3373952038571849,
-          "trades_per_month": 1.1972602739726026
+          "trades": 84,
+          "exp_r": 0.34420359346083906,
+          "win_rate": 0.6547619047619048,
+          "pf": 2.6347996216584955,
+          "total_r": 28.913101850710483,
+          "max_dd_r": -3.347398457966243,
+          "t_stat": 3.8450037416062046,
+          "avg_win_r": 0.8472567947995651,
+          "avg_loss_r": -0.6098628228712275,
+          "breakeven_wr": 0.4185399849643737,
+          "trades_per_month": 4.3651282051282045
         },
         "by_year": [
           {
             "entry_time": 2017,
-            "trades": 7,
-            "exp_r": 0.413,
-            "total_r": 2.894,
-            "win_rate": 0.571
+            "trades": 19,
+            "exp_r": 0.323,
+            "total_r": 6.142,
+            "win_rate": 0.579
           },
           {
             "entry_time": 2018,
-            "trades": 9,
-            "exp_r": -0.656,
-            "total_r": -5.908,
-            "win_rate": 0.111
+            "trades": 40,
+            "exp_r": -0.096,
+            "total_r": -3.837,
+            "win_rate": 0.375
           },
           {
             "entry_time": 2019,
-            "trades": 11,
-            "exp_r": 0.479,
-            "total_r": 5.267,
-            "win_rate": 0.364
+            "trades": 47,
+            "exp_r": 0.128,
+            "total_r": 6.036,
+            "win_rate": 0.489
           },
           {
             "entry_time": 2020,
-            "trades": 14,
-            "exp_r": -0.147,
-            "total_r": -2.056,
-            "win_rate": 0.357
+            "trades": 53,
+            "exp_r": 0.143,
+            "total_r": 7.576,
+            "win_rate": 0.585
           },
           {
             "entry_time": 2021,
-            "trades": 14,
-            "exp_r": 0.579,
-            "total_r": 8.107,
-            "win_rate": 0.429
+            "trades": 36,
+            "exp_r": -0.232,
+            "total_r": -8.336,
+            "win_rate": 0.361
           },
           {
             "entry_time": 2022,
-            "trades": 13,
-            "exp_r": 1.597,
-            "total_r": 20.76,
-            "win_rate": 0.385
+            "trades": 43,
+            "exp_r": -0.028,
+            "total_r": -1.21,
+            "win_rate": 0.558
           },
           {
             "entry_time": 2023,
-            "trades": 10,
-            "exp_r": 0.708,
-            "total_r": 7.078,
+            "trades": 44,
+            "exp_r": 0.105,
+            "total_r": 4.621,
             "win_rate": 0.5
           },
           {
             "entry_time": 2024,
-            "trades": 13,
-            "exp_r": 0.922,
-            "total_r": 11.982,
-            "win_rate": 0.462
+            "trades": 50,
+            "exp_r": 0.174,
+            "total_r": 8.7,
+            "win_rate": 0.58
           },
           {
             "entry_time": 2025,
-            "trades": 13,
-            "exp_r": -0.014,
-            "total_r": -0.183,
-            "win_rate": 0.385
+            "trades": 58,
+            "exp_r": 0.424,
+            "total_r": 24.601,
+            "win_rate": 0.69
           },
           {
             "entry_time": 2026,
-            "trades": 10,
-            "exp_r": -0.183,
-            "total_r": -1.827,
-            "win_rate": 0.2
+            "trades": 26,
+            "exp_r": 0.166,
+            "total_r": 4.312,
+            "win_rate": 0.577
           }
         ],
         "edge_map": {
           "direction": {
             "long": {
-              "trades": 114.0,
-              "exp_r": 0.405,
-              "total_r": 46.114,
-              "win_rate": 0.377
+              "trades": 416.0,
+              "exp_r": 0.117,
+              "total_r": 48.603,
+              "win_rate": 0.536
             }
           },
           "session": {
+            "asia": {
+              "trades": 117.0,
+              "exp_r": 0.216,
+              "total_r": 25.285,
+              "win_rate": 0.581
+            },
+            "late": {
+              "trades": 45.0,
+              "exp_r": 0.142,
+              "total_r": 6.386,
+              "win_rate": 0.511
+            },
             "london": {
-              "trades": 40.0,
-              "exp_r": 0.844,
-              "total_r": 33.776,
-              "win_rate": 0.425
+              "trades": 103.0,
+              "exp_r": 0.158,
+              "total_r": 16.241,
+              "win_rate": 0.573
             },
             "newyork": {
-              "trades": 74.0,
-              "exp_r": 0.167,
-              "total_r": 12.338,
-              "win_rate": 0.351
+              "trades": 151.0,
+              "exp_r": 0.005,
+              "total_r": 0.691,
+              "win_rate": 0.483
             }
           },
           "adx_bucket": {
             "20-30": {
-              "trades": 53.0,
-              "exp_r": 0.256,
-              "total_r": 13.57,
-              "win_rate": 0.415
+              "trades": 158.0,
+              "exp_r": 0.08,
+              "total_r": 12.665,
+              "win_rate": 0.506
             },
             "<20": {
-              "trades": 41.0,
-              "exp_r": 0.401,
-              "total_r": 16.45,
-              "win_rate": 0.293
+              "trades": 121.0,
+              "exp_r": 0.103,
+              "total_r": 12.41,
+              "win_rate": 0.521
             },
             ">30": {
-              "trades": 20.0,
-              "exp_r": 0.805,
-              "total_r": 16.094,
-              "win_rate": 0.45
+              "trades": 137.0,
+              "exp_r": 0.172,
+              "total_r": 23.529,
+              "win_rate": 0.584
             }
           },
           "dow": {
             "0": {
-              "trades": 18.0,
-              "exp_r": 0.214,
-              "total_r": 3.845,
-              "win_rate": 0.333
+              "trades": 117.0,
+              "exp_r": 0.238,
+              "total_r": 27.809,
+              "win_rate": 0.59
             },
             "1": {
-              "trades": 30.0,
-              "exp_r": 0.477,
-              "total_r": 14.314,
-              "win_rate": 0.433
+              "trades": 69.0,
+              "exp_r": 0.221,
+              "total_r": 15.283,
+              "win_rate": 0.609
             },
             "2": {
-              "trades": 20.0,
-              "exp_r": 0.901,
-              "total_r": 18.011,
-              "win_rate": 0.3
+              "trades": 78.0,
+              "exp_r": 0.017,
+              "total_r": 1.289,
+              "win_rate": 0.462
             },
             "3": {
-              "trades": 24.0,
-              "exp_r": 0.549,
-              "total_r": 13.179,
-              "win_rate": 0.417
+              "trades": 78.0,
+              "exp_r": 0.086,
+              "total_r": 6.684,
+              "win_rate": 0.474
             },
             "4": {
-              "trades": 22.0,
-              "exp_r": -0.147,
-              "total_r": -3.235,
-              "win_rate": 0.364
+              "trades": 74.0,
+              "exp_r": -0.033,
+              "total_r": -2.462,
+              "win_rate": 0.527
+            }
+          },
+          "reason": {
+            "guard": {
+              "trades": 94.0,
+              "exp_r": 0.818,
+              "total_r": 76.903,
+              "win_rate": 1.0
+            },
+            "stop": {
+              "trades": 112.0,
+              "exp_r": -1.005,
+              "total_r": -112.546,
+              "win_rate": 0.0
+            },
+            "target": {
+              "trades": 54.0,
+              "exp_r": 1.51,
+              "total_r": 81.553,
+              "win_rate": 1.0
+            },
+            "weekend": {
+              "trades": 156.0,
+              "exp_r": 0.017,
+              "total_r": 2.693,
+              "win_rate": 0.481
+            }
+          }
+        }
+      },
+      {
+        "card": "pullback",
+        "tf": "4h",
+        "params": {
+          "lookback": 4,
+          "max_stop": 4.0,
+          "pull_atr": 0.3,
+          "sessions": "all",
+          "trend_tf": "h1"
+        },
+        "side": "regime",
+        "exits": {
+          "tp_r": 5.0,
+          "guard_act_r": 2.0,
+          "guard_pct": 0.5,
+          "be_r": 1.0,
+          "max_bars": 14400,
+          "slip": 0.1,
+          "trail_atr": 0.0
+        },
+        "key": "pullback@4h[lookback=4,max_stop=4.0,pull_atr=0.3,sessions=all,trend_tf=h1] side=regime tp=5.0 guard=2.0/0.5 be=1.0 hold=240h",
+        "full": {
+          "trades": 455,
+          "exp_r": 0.17507623729532049,
+          "win_rate": 0.5582417582417583,
+          "pf": 1.4702624213446436,
+          "total_r": 79.65968796937082,
+          "max_dd_r": -10.398913637764197,
+          "t_stat": 2.857211590114789,
+          "avg_win_r": 0.9805267941265151,
+          "avg_loss_r": -0.8427568046704678,
+          "breakeven_wr": 0.46221926486177217,
+          "trades_per_month": 4.483630470016207
+        },
+        "holdout": {
+          "trades": 90,
+          "exp_r": 0.33044210787933065,
+          "win_rate": 0.6,
+          "pf": 1.955833283526237,
+          "total_r": 29.73978970913976,
+          "max_dd_r": -8.380276618675094,
+          "t_stat": 2.384926759289309,
+          "avg_win_r": 1.126921894587946,
+          "avg_loss_r": -0.8642775721835919,
+          "breakeven_wr": 0.43404871616649326,
+          "trades_per_month": 4.629441624365483
+        },
+        "by_year": [
+          {
+            "entry_time": 2018,
+            "trades": 41,
+            "exp_r": -0.052,
+            "total_r": -2.114,
+            "win_rate": 0.488
+          },
+          {
+            "entry_time": 2019,
+            "trades": 58,
+            "exp_r": -0.035,
+            "total_r": -2.052,
+            "win_rate": 0.483
+          },
+          {
+            "entry_time": 2020,
+            "trades": 53,
+            "exp_r": 0.308,
+            "total_r": 16.347,
+            "win_rate": 0.509
+          },
+          {
+            "entry_time": 2021,
+            "trades": 53,
+            "exp_r": 0.111,
+            "total_r": 5.888,
+            "win_rate": 0.528
+          },
+          {
+            "entry_time": 2022,
+            "trades": 59,
+            "exp_r": 0.143,
+            "total_r": 8.43,
+            "win_rate": 0.61
+          },
+          {
+            "entry_time": 2023,
+            "trades": 47,
+            "exp_r": 0.208,
+            "total_r": 9.789,
+            "win_rate": 0.574
+          },
+          {
+            "entry_time": 2024,
+            "trades": 54,
+            "exp_r": 0.252,
+            "total_r": 13.631,
+            "win_rate": 0.63
+          },
+          {
+            "entry_time": 2025,
+            "trades": 61,
+            "exp_r": 0.394,
+            "total_r": 24.041,
+            "win_rate": 0.639
+          },
+          {
+            "entry_time": 2026,
+            "trades": 29,
+            "exp_r": 0.197,
+            "total_r": 5.699,
+            "win_rate": 0.517
+          }
+        ],
+        "edge_map": {
+          "direction": {
+            "long": {
+              "trades": 339.0,
+              "exp_r": 0.197,
+              "total_r": 66.888,
+              "win_rate": 0.572
+            },
+            "short": {
+              "trades": 116.0,
+              "exp_r": 0.11,
+              "total_r": 12.771,
+              "win_rate": 0.517
+            }
+          },
+          "session": {
+            "asia": {
+              "trades": 200.0,
+              "exp_r": 0.194,
+              "total_r": 38.849,
+              "win_rate": 0.52
+            },
+            "late": {
+              "trades": 31.0,
+              "exp_r": 0.208,
+              "total_r": 6.461,
+              "win_rate": 0.581
+            },
+            "london": {
+              "trades": 128.0,
+              "exp_r": 0.132,
+              "total_r": 16.854,
+              "win_rate": 0.57
+            },
+            "newyork": {
+              "trades": 96.0,
+              "exp_r": 0.182,
+              "total_r": 17.497,
+              "win_rate": 0.615
+            }
+          },
+          "adx_bucket": {
+            "20-30": {
+              "trades": 176.0,
+              "exp_r": 0.159,
+              "total_r": 27.903,
+              "win_rate": 0.523
+            },
+            "<20": {
+              "trades": 178.0,
+              "exp_r": 0.318,
+              "total_r": 56.657,
+              "win_rate": 0.607
+            },
+            ">30": {
+              "trades": 101.0,
+              "exp_r": -0.049,
+              "total_r": -4.9,
+              "win_rate": 0.535
+            }
+          },
+          "dow": {
+            "0": {
+              "trades": 146.0,
+              "exp_r": 0.09,
+              "total_r": 13.073,
+              "win_rate": 0.541
+            },
+            "1": {
+              "trades": 92.0,
+              "exp_r": 0.393,
+              "total_r": 36.165,
+              "win_rate": 0.652
+            },
+            "2": {
+              "trades": 79.0,
+              "exp_r": 0.132,
+              "total_r": 10.453,
+              "win_rate": 0.506
+            },
+            "3": {
+              "trades": 71.0,
+              "exp_r": 0.247,
+              "total_r": 17.517,
+              "win_rate": 0.606
+            },
+            "4": {
+              "trades": 67.0,
+              "exp_r": 0.037,
+              "total_r": 2.452,
+              "win_rate": 0.478
+            }
+          },
+          "reason": {
+            "end": {
+              "trades": 1.0,
+              "exp_r": 0.049,
+              "total_r": 0.049,
+              "win_rate": 1.0
+            },
+            "guard": {
+              "trades": 45.0,
+              "exp_r": 1.304,
+              "total_r": 58.66,
+              "win_rate": 1.0
+            },
+            "stop": {
+              "trades": 230.0,
+              "exp_r": -0.683,
+              "total_r": -157.19,
+              "win_rate": 0.313
+            },
+            "target": {
+              "trades": 12.0,
+              "exp_r": 5.019,
+              "total_r": 60.227,
+              "win_rate": 1.0
+            },
+            "weekend": {
+              "trades": 167.0,
+              "exp_r": 0.706,
+              "total_r": 117.915,
+              "win_rate": 0.743
+            }
+          }
+        }
+      },
+      {
+        "card": "squeeze",
+        "tf": "4h",
+        "params": {
+          "n": 7
+        },
+        "side": "long",
+        "exits": {
+          "tp_r": 3.0,
+          "guard_act_r": -1.0,
+          "guard_pct": 0.1,
+          "be_r": 0.0,
+          "max_bars": 14400,
+          "slip": 0.1,
+          "trail_atr": 0.0
+        },
+        "key": "squeeze@4h[n=7] side=long tp=3.0 guard=-1.0/0.1 be=0.0 hold=240h",
+        "full": {
+          "trades": 342,
+          "exp_r": 0.2598983029617127,
+          "win_rate": 0.3684210526315789,
+          "pf": 1.4203080806691366,
+          "total_r": 88.88521961290574,
+          "max_dd_r": -12.82031755038556,
+          "t_stat": 2.7613933004265125,
+          "avg_win_r": 2.3838219968688135,
+          "avg_loss_r": -0.979057185150763,
+          "breakeven_wr": 0.29113659223486893,
+          "trades_per_month": 3.138182915786296
+        },
+        "holdout": {
+          "trades": 68,
+          "exp_r": 0.5679966591820867,
+          "win_rate": 0.5,
+          "pf": 2.2417037743149533,
+          "total_r": 38.6237728243819,
+          "max_dd_r": -4.914031274411549,
+          "t_stat": 2.7497705835419315,
+          "avg_win_r": 2.050859924927321,
+          "avg_loss_r": -0.9148666065631473,
+          "breakeven_wr": 0.30847975929303506,
+          "trades_per_month": 3.545797598627787
+        },
+        "by_year": [
+          {
+            "entry_time": 2017,
+            "trades": 18,
+            "exp_r": 1.207,
+            "total_r": 21.732,
+            "win_rate": 0.556
+          },
+          {
+            "entry_time": 2018,
+            "trades": 36,
+            "exp_r": 0.099,
+            "total_r": 3.549,
+            "win_rate": 0.361
+          },
+          {
+            "entry_time": 2019,
+            "trades": 38,
+            "exp_r": 0.124,
+            "total_r": 4.713,
+            "win_rate": 0.316
+          },
+          {
+            "entry_time": 2020,
+            "trades": 40,
+            "exp_r": 0.18,
+            "total_r": 7.191,
+            "win_rate": 0.325
+          },
+          {
+            "entry_time": 2021,
+            "trades": 35,
+            "exp_r": -0.027,
+            "total_r": -0.945,
+            "win_rate": 0.286
+          },
+          {
+            "entry_time": 2022,
+            "trades": 31,
+            "exp_r": 0.212,
+            "total_r": 6.584,
+            "win_rate": 0.387
+          },
+          {
+            "entry_time": 2023,
+            "trades": 33,
+            "exp_r": 0.218,
+            "total_r": 7.201,
+            "win_rate": 0.303
+          },
+          {
+            "entry_time": 2024,
+            "trades": 43,
+            "exp_r": 0.005,
+            "total_r": 0.235,
+            "win_rate": 0.279
+          },
+          {
+            "entry_time": 2025,
+            "trades": 46,
+            "exp_r": 0.757,
+            "total_r": 34.827,
+            "win_rate": 0.522
+          },
+          {
+            "entry_time": 2026,
+            "trades": 22,
+            "exp_r": 0.173,
+            "total_r": 3.796,
+            "win_rate": 0.455
+          }
+        ],
+        "edge_map": {
+          "direction": {
+            "long": {
+              "trades": 342.0,
+              "exp_r": 0.26,
+              "total_r": 88.885,
+              "win_rate": 0.368
+            }
+          },
+          "session": {
+            "asia": {
+              "trades": 274.0,
+              "exp_r": 0.341,
+              "total_r": 93.545,
+              "win_rate": 0.376
+            },
+            "london": {
+              "trades": 39.0,
+              "exp_r": -0.23,
+              "total_r": -8.964,
+              "win_rate": 0.256
+            },
+            "newyork": {
+              "trades": 29.0,
+              "exp_r": 0.148,
+              "total_r": 4.304,
+              "win_rate": 0.448
+            }
+          },
+          "adx_bucket": {
+            "20-30": {
+              "trades": 130.0,
+              "exp_r": 0.119,
+              "total_r": 15.449,
+              "win_rate": 0.346
+            },
+            "<20": {
+              "trades": 108.0,
+              "exp_r": 0.339,
+              "total_r": 36.589,
+              "win_rate": 0.389
+            },
+            ">30": {
+              "trades": 104.0,
+              "exp_r": 0.354,
+              "total_r": 36.847,
+              "win_rate": 0.375
+            }
+          },
+          "dow": {
+            "0": {
+              "trades": 92.0,
+              "exp_r": 0.533,
+              "total_r": 49.043,
+              "win_rate": 0.402
+            },
+            "1": {
+              "trades": 78.0,
+              "exp_r": 0.373,
+              "total_r": 29.078,
+              "win_rate": 0.359
+            },
+            "2": {
+              "trades": 58.0,
+              "exp_r": 0.036,
+              "total_r": 2.06,
+              "win_rate": 0.293
+            },
+            "3": {
+              "trades": 48.0,
+              "exp_r": 0.01,
+              "total_r": 0.498,
+              "win_rate": 0.333
+            },
+            "4": {
+              "trades": 66.0,
+              "exp_r": 0.124,
+              "total_r": 8.207,
+              "win_rate": 0.424
             }
           },
           "reason": {
             "stop": {
-              "trades": 61.0,
+              "trades": 205.0,
               "exp_r": -1.015,
-              "total_r": -61.935,
+              "total_r": -208.021,
               "win_rate": 0.0
             },
-            "time": {
-              "trades": 18.0,
-              "exp_r": 2.289,
-              "total_r": 41.195,
-              "win_rate": 0.944
+            "target": {
+              "trades": 86.0,
+              "exp_r": 3.01,
+              "total_r": 258.886,
+              "win_rate": 1.0
             },
             "weekend": {
-              "trades": 35.0,
-              "exp_r": 1.91,
-              "total_r": 66.853,
-              "win_rate": 0.743
+              "trades": 51.0,
+              "exp_r": 0.746,
+              "total_r": 38.021,
+              "win_rate": 0.784
             }
           }
         }
@@ -1550,44 +1572,44 @@
   "monte_carlo_per_year": {
     "0.25%": {
       "risk_pct": 0.0025,
-      "trades": 264,
-      "median_return": 0.09047970137344863,
-      "p05_return": -0.006013899750434093,
-      "median_max_dd": 0.03530608108975225,
-      "p95_max_dd": 0.06611144348002602,
+      "trades": 227,
+      "median_return": 0.1095754012988801,
+      "p05_return": 0.010138999252890635,
+      "median_max_dd": 0.032233043785430515,
+      "p95_max_dd": 0.05796984290956189,
       "prob_dd_over_limit": 0.0,
       "dd_limit": 0.3
     },
     "0.50%": {
       "risk_pct": 0.005,
-      "trades": 264,
-      "median_return": 0.18519213847217442,
-      "p05_return": -0.014596211967729311,
-      "median_max_dd": 0.06964213154258597,
-      "p95_max_dd": 0.128772560515653,
+      "trades": 227,
+      "median_return": 0.22699437700735636,
+      "p05_return": 0.017450686757394696,
+      "median_max_dd": 0.06368461091579092,
+      "p95_max_dd": 0.11326841142684672,
       "prob_dd_over_limit": 0.0,
       "dd_limit": 0.3
     },
     "1.00%": {
       "risk_pct": 0.01,
-      "trades": 264,
-      "median_return": 0.3857692463040596,
-      "p05_return": -0.03937381755062741,
-      "median_max_dd": 0.1356143775295372,
-      "p95_max_dd": 0.24379182627334606,
-      "prob_dd_over_limit": 0.0114,
+      "trades": 227,
+      "median_return": 0.485208225029256,
+      "p05_return": 0.023621128633345867,
+      "median_max_dd": 0.12456356876179547,
+      "p95_max_dd": 0.21598826025398532,
+      "prob_dd_over_limit": 0.0036,
       "dd_limit": 0.3
     },
     "2.00%": {
       "risk_pct": 0.02,
-      "trades": 264,
-      "median_return": 0.822050817061635,
-      "p05_return": -0.11433721198764224,
-      "median_max_dd": 0.257658777724632,
-      "p95_max_dd": 0.4358032181114674,
-      "prob_dd_over_limit": 0.3194,
+      "trades": 227,
+      "median_return": 1.0912611780741441,
+      "p05_return": 0.0034260317459626766,
+      "median_max_dd": 0.23748594037309556,
+      "p95_max_dd": 0.39351550935051266,
+      "prob_dd_over_limit": 0.2284,
       "dd_limit": 0.3
     }
   },
-  "runtime_s": 332.0
+  "runtime_s": 413.7
 }

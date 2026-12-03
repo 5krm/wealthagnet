@@ -53,6 +53,7 @@ class PosState:
     peak: float = 0.0
     be_done: bool = False
     opened_utc: str = ""
+    trail_dist: float = 0.0  # chandelier trail distance in price (0 = off)
 
 
 @dataclass
@@ -226,7 +227,9 @@ class Runner:
         for p in self.b.positions():
             if p.magic == strat.magic and str(p.ticket) not in self.state.positions:
                 risk = (p.price_open - sl) * side
-                self.state.positions[str(p.ticket)] = asdict(PosState(strat.key, strat.magic, risk, opened_utc=str(p.time_utc)))
+                trail = strat.exits.trail_atr * float(sig.get("atr") or 0.0)
+                self.state.positions[str(p.ticket)] = asdict(PosState(strat.key, strat.magic, risk, opened_utc=str(p.time_utc),
+                                                                      trail_dist=trail))
         self._save_state()
 
     # ------------------------------------------------------------------ management
@@ -269,6 +272,12 @@ class Runner:
                     res = self.b.modify_sl(p, be)
                     self.journal("move_stop_breakeven", ticket=p.ticket, strategy=strat.short_id, sl=be, ok=res.ok)
                     st["be_done"] = bool(res.ok)
+            trail = st.get("trail_dist", 0.0)
+            if trail > 0 and st["peak"] > 0:  # chandelier: best price minus k x ATR, only ever tightens
+                lvl = round(p.price_open + p.side * st["peak"] - p.side * trail, self.spec.digits)
+                if (p.side > 0 and lvl > p.sl) or (p.side < 0 and (p.sl == 0 or lvl < p.sl)):
+                    res = self.b.modify_sl(p, lvl)
+                    self.journal("trail_stop", ticket=p.ticket, strategy=strat.short_id, sl=lvl, ok=res.ok)
         self._save_state()
 
     # ------------------------------------------------------------------ main loop

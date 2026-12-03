@@ -31,7 +31,15 @@ from .engine import ExitParams, Market, RiskRules, apply_rules, simulate_signals
 from .strategies import CARDS, build_frame
 
 SIDES = ("both", "long", "regime")
-MAX_BARS = {"15min": 1 * 1440, "1h": 3 * 1440, "4h": 10 * 1440}
+MAX_BARS = {"15min": 1 * 1440, "1h": 3 * 1440, "4h": 10 * 1440, "1D": 20 * 1440}
+FRAMES = ("15min", "1h", "4h")
+# ATR chandelier trails were tested in round 2 and did not beat fixed targets walk-forward;
+# the engine keeps the feature, the default grid leaves it off.
+TRAILS = (0.0,)
+# Selection score = full-history score + RECENT_WEIGHT x t-stat over the last RECENT_YEARS.
+# Declared before testing (0.5 / 3y); walk-forward it lifted every k tried.
+RECENT_YEARS = 3
+RECENT_WEIGHT = 0.5
 
 
 @dataclass(frozen=True)
@@ -46,8 +54,9 @@ class Config:
     def key(self) -> str:
         p = ",".join(f"{k}={v}" for k, v in self.params)
         e = self.exits
+        trail = f" trail={e.trail_atr}atr" if e.trail_atr else ""
         return (f"{self.card}@{self.tf}[{p}] side={self.side} tp={e.tp_r} guard={e.guard_act_r}/{e.guard_pct} "
-                f"be={e.be_r} hold={e.max_bars // 60}h")
+                f"be={e.be_r}{trail} hold={e.max_bars // 60}h")
 
     def to_dict(self) -> dict:
         return {"card": self.card, "tf": self.tf, "params": dict(self.params), "side": self.side,
@@ -68,13 +77,22 @@ def signal_grid() -> list[tuple[str, str, dict]]:
         g.append(("pullback", "15min", {"lookback": lb, "trend_tf": tt, "min_stop": 1.5, "max_stop": 4.0}))
     for wt in (False, True):
         g.append(("asia_bo", "15min", {"with_trend": wt}))
+    # round 2 (kept): NR-n volatility squeeze on H4. Daily breakouts/pullbacks, the Asian
+    # drift and the H1 squeeze were tested walk-forward and dropped (see reports/).
+    for n in (4, 7):
+        g.append(("squeeze", "4h", {"n": n}))
     return g
 
 
-def exit_grid(tf: str, slip: float) -> list[ExitParams]:
+def exit_grid(tf: str, slip: float, card: str = "") -> list[ExitParams]:
+    if card == "drift":  # pure time-based hold, stop only for disasters
+        return [ExitParams(tp_r=0.0, guard_act_r=-1.0, max_bars=mb, slip=slip) for mb in (180, 360, 600)]
     out = []
-    for tp, (ga, gp), be in itertools.product((0.0, 1.5, 3.0, 5.0), ((-1.0, 0.1), (1.0, 0.1), (1.0, 0.3), (2.0, 0.5)), (0.0, 1.0)):
-        out.append(ExitParams(tp_r=tp, guard_act_r=ga, guard_pct=gp, be_r=be, max_bars=MAX_BARS[tf], slip=slip))
+    for tp, (ga, gp), be, tr in itertools.product((0.0, 1.5, 3.0, 5.0), ((-1.0, 0.1), (1.0, 0.1), (1.0, 0.3), (2.0, 0.5)),
+                                                  (0.0, 1.0), TRAILS):
+        if tr > 0 and (ga >= 0 or be > 0):
+            continue  # the chandelier trail replaces the guard / break-even
+        out.append(ExitParams(tp_r=tp, guard_act_r=ga, guard_pct=gp, be_r=be, max_bars=MAX_BARS[tf], slip=slip, trail_atr=tr))
     return out
 
 
@@ -93,7 +111,7 @@ class Lab:
             m1 = m1.copy()
             m1["spread"] *= self.spread_mult
         self.market = Market.from_m1(m1, self.rules.friday_cutoff_utc)
-        self.frames = {tf: build_frame(self.m1, tf, self.calendar) for tf in ("15min", "1h", "4h")}
+        self.frames = {tf: build_frame(self.m1, tf, self.calendar) for tf in FRAMES}
 
     def signals(self, card: str, tf: str, params: dict, side: str) -> pd.DataFrame:
         sig = CARDS[card](self.frames[tf], **params)
@@ -129,7 +147,7 @@ class Lab:
         for j, (card, tf, params) in enumerate(grid):
             for side in SIDES:
                 sig = self.signals(card, tf, params, side)
-                for ex in exit_grid(tf, self.slip):
+                for ex in exit_grid(tf, self.slip, card):
                     tr = apply_rules(simulate_signals(self.market, sig, ex), self.market, self.rules)
                     cfg = Config(card, tf, tuple(sorted(params.items())), side, ex)
                     # keep the grid slim (thousands of configs); full logs are rebuilt on demand
@@ -146,9 +164,12 @@ def _window(tr: pd.DataFrame, start, end) -> pd.DataFrame:
     return tr[m]
 
 
-def rank(results: dict[Config, pd.DataFrame], start, end, min_trades: int = 40) -> pd.DataFrame:
-    """Rank candidates on [start, end) only."""
+def rank(results: dict[Config, pd.DataFrame], start, end, min_trades: int = 40,
+         recent_years: int = RECENT_YEARS, recent_weight: float = RECENT_WEIGHT) -> pd.DataFrame:
+    """Rank candidates on [start, end) only. The score blends the whole window with the
+    last ``recent_years`` so a playbook adapts when gold changes character."""
     rows = []
+    rstart = pd.Timestamp(end) - pd.DateOffset(years=recent_years)
     for cfg, tr in results.items():
         w = _window(tr, start, end)
         if len(w) < min_trades:
@@ -157,8 +178,11 @@ def rank(results: dict[Config, pd.DataFrame], start, end, min_trades: int = 40) 
         yr = M.by_year(w)
         yr = yr[yr["trades"] >= 5]
         pos_years = float((yr["total_r"] > 0).mean()) if len(yr) else 0.0
+        base = M.score(w, min_trades)
+        recent_t = M.summary(_window(w, rstart, end))["t_stat"] if recent_weight else 0.0
         rows.append({"cfg": cfg, "key": cfg.key, "card": cfg.card, "tf": cfg.tf, "side": cfg.side,
-                     "score": M.score(w, min_trades), "pos_years": pos_years, **s})
+                     "score": base + recent_weight * recent_t, "base_score": base, "recent_t": recent_t,
+                     "pos_years": pos_years, **s})
     df = pd.DataFrame(rows)
     if len(df) == 0:
         return df
@@ -385,7 +409,10 @@ def render_report(pb: dict) -> str:
           "- 2017–2026 was mostly a gold bull market. Long trend-following looks good in it; a long bear market "
           "has not been tested. The regime gate is the defence, and it was adopted after looking at the data.",
           "- The family-diversified selection (k strategies, one per card/timeframe) was chosen after comparing a few "
-          "selection methods on walk-forward results. That is a small amount of meta-overfitting.",
+          "selection methods on walk-forward results. The selection score adds half the t-stat of the last 3 years "
+          "(weight declared before testing; it helped at every k tried, and a weight of 1.0 looked even better but "
+          "was not adopted). Squeeze@H4 joined the grid after a round of tests in which daily breakouts, the Asian "
+          "drift, ATR trails and an ML trade filter were rejected. That is a small amount of meta-overfitting.",
           "- Most of the walk-forward profit comes from 2024–2025. Sideways years were flat to negative.",
           "- News: only the NFP window is blocked unless a calendar CSV is supplied. FOMC/CPI spikes are inside the results.",
           "- Past results do not guarantee future results. Size small, and judge the live record only after 50+ trades."]

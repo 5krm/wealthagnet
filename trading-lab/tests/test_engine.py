@@ -81,3 +81,20 @@ def test_daily_loss_rule_blocks_after_limit():
     sig = pd.DataFrame({"time": times, "side": [1, 1, 1], "stop": [99.0, 97.5, 95.5], "setup": "t"})
     tr = run_backtest(mk, sig, ExitParams(tp_r=0, slip=0.0), RiskRules(daily_loss_r=2.0, max_spread=9, one_position=True))
     assert len(tr) == 2  # third blocked after -2R
+
+
+def test_chandelier_trail_locks_profit():
+    # long entry 100.2 (ask), risk 1.2, ATR 1.0 x trail 1.0: best bid 103 -> stop 102 for the next bar
+    m1 = bars([(100, 100.1, 99.9, 100), (100.5, 103.0, 100.5, 102.8), (102.8, 102.9, 101.0, 101.2)])
+    mk = Market.from_m1(m1)
+    sig = pd.DataFrame({"time": [m1.index[0]], "side": [1], "stop": [99.0], "setup": ["t"], "atr": [1.0]})
+    t = run_backtest(mk, sig, ExitParams(slip=0.0, tp_r=0, trail_atr=1.0), RiskRules(max_spread=9)).iloc[0]
+    assert t.reason == "stop"
+    assert t.exit == pytest.approx(102.0)
+    assert t.r == pytest.approx((102.0 - 100.2) / 1.2)
+
+
+def test_trail_off_without_atr_column():
+    t = one(1, 99.0, [(100, 100.1, 99.9, 100), (100.5, 103.0, 100.5, 102.8), (102.8, 102.9, 101.0, 101.2)],
+            tp_r=0, trail_atr=1.0)
+    assert t.reason != "stop"  # no ATR known -> no trail, the original stop is far away

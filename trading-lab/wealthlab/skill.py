@@ -51,6 +51,13 @@ def _rule_text(s: dict) -> str:
     elif s["card"] == "asia_bo":
         entry = (f"after London open a {tf} candle closes beyond the Asian range, then within {p.get('retest_bars', 8)} candles "
                  f"price retests the broken bound and closes back outside. Stop beyond the retest candle.")
+    elif s["card"] == "squeeze":
+        wt = " and the H4 trend is up (down for sells)" if p.get("with_trend", True) else ""
+        entry = (f"volatility squeeze: the previous {tf} candle had the narrowest high-low range of the last {p.get('n', 7)} "
+                 f"candles (NR{p.get('n', 7)}). Enter when a {tf} candle closes above that candle's high{wt}. "
+                 f"Stop = that candle's low − {p.get('stop_buf', 0.2)} ATR (0.3–3.0 ATR, else skip).{' Mirror for sells.' if two_way else ''}")
+    elif s["card"] == "drift":
+        entry = (f"time-of-day entry at {p.get('entry_ny_hour', 19)}:00 New York time in the direction of the daily regime.")
     else:
         entry = json.dumps(p)
     side = {"long": "BUY only (stands aside while the daily regime is bearish)",
@@ -64,6 +71,8 @@ def _rule_text(s: dict) -> str:
                      f"{(1 - ex['guard_pct']) * 100:.0f}% of the peak")
     if ex["be_r"] > 0:
         exits.append(f"move the stop to entry + costs at +{ex['be_r']}R")
+    if ex.get("trail_atr", 0) > 0:
+        exits.append(f"trail the stop {ex['trail_atr']} × ATR behind the best price (only ever tighten)")
     exits.append(f"time stop after {ex['max_bars'] // 60} h")
     exits.append("flat before the weekend (Friday 20:00 UTC)")
     st, ho = s["full"], s["holdout"]

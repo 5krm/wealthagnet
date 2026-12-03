@@ -10,13 +10,13 @@ from wealthlab.playbook import load_playbook
 from tests.test_strategies import synthetic
 
 
-def make_playbook(tmp_path):
+def make_playbook(tmp_path, exits=None):
     pb = {
         "version": "test",
         "rules": {"one_position": True, "daily_loss_r": 2.0, "max_trades_day": 3, "max_spread": 0.6, "friday_cutoff_utc": 20},
         "final": {"strategies": [{
             "key": "breakout@1h test", "card": "breakout", "tf": "1h", "params": {"n": 20, "stop_atr": 2.0, "trend_filter": False},
-            "side": "both", "exits": {"tp_r": 2.0, "guard_act_r": 1.0, "guard_pct": 0.3, "be_r": 0.0, "max_bars": 1440, "slip": 0.1},
+            "side": "both", "exits": exits or {"tp_r": 2.0, "guard_act_r": 1.0, "guard_pct": 0.3, "be_r": 0.0, "max_bars": 1440, "slip": 0.1},
             "full": {"exp_r": 0.1, "win_rate": 0.4}}]},
     }
     p = tmp_path / "playbook.json"
@@ -65,3 +65,24 @@ def test_stop_file_blocks_entries(tmp_path):
         b.step()
     text = (run / "journal.jsonl").read_text()
     assert "order_filled" not in text
+
+
+def test_runner_trails_stop_when_playbook_asks(tmp_path):
+    m1 = synthetic(30)
+    b = ReplayBroker(m1, balance=10_000)
+    b.seek(m1.index[len(m1) // 3])
+    ex = {"tp_r": 0.0, "guard_act_r": -1.0, "guard_pct": 0.1, "be_r": 0.0, "max_bars": 1440, "slip": 0.1, "trail_atr": 1.0}
+    r = Runner(b, make_playbook(tmp_path, ex), LiveConfig(history_days=60), tmp_path / "run", log=lambda *_: None)
+    r.bootstrap()
+    for _ in range(6 * 1440):
+        r.step()
+        if not b.step():
+            break
+    ev = [json.loads(x) for x in (tmp_path / "run" / "journal.jsonl").read_text().splitlines()]
+    trails = [e for e in ev if e["event"] == "trail_stop"]
+    assert trails, "a chandelier playbook must move the stop"
+    side = {e["ticket"]: (1 if e["side"] == "BUY" else -1) for e in ev if e["event"] == "order_filled"}
+    sl = {e["ticket"]: e["sl"] for e in ev if e["event"] == "order_filled"}
+    for e in trails:  # the stop only ever tightens
+        assert (e["sl"] - sl[e["ticket"]]) * side[e["ticket"]] > 0
+        sl[e["ticket"]] = e["sl"]

@@ -115,6 +115,13 @@ def _out(frame: Frame, mask: np.ndarray, side: np.ndarray, stop: np.ndarray, set
             "dow": ctx["dow"].to_numpy(),
             "hour": ctx["hour"].to_numpy(),
             "blackout": ctx["blackout"].to_numpy(),
+            # context for the meta-filter (all known at decision time)
+            "close": frame.bars["close"].to_numpy()[idx],
+            "ema50": ctx["ema50"].to_numpy(),
+            "pdh": ctx["pdh"].to_numpy(),
+            "pdl": ctx["pdl"].to_numpy(),
+            "d_atr": ctx["d_atr"].to_numpy(),
+            "h1_atr": ctx["h1_atr"].to_numpy(),
         }
     )
 
@@ -266,4 +273,49 @@ def breakout(frame: Frame, n: int = 20, stop_atr: float = 2.0, trend_filter: boo
     return _out(frame, ok, side, stop, "breakout")
 
 
-CARDS = {"breakout": breakout, "pullback": pullback, "asia_bo": asia_breakout, "sweep": sweep}
+# --------------------------------------------------------------------------- E
+def drift(frame: Frame, entry_ny_hour: int = 19, stop_atr: float = 2.0, regime_only: bool = True) -> pd.DataFrame:
+    """Asian-session drift: gold has tended to rise from the New York evening into
+    the Asian session. Buy at the close of the bar ending at ``entry_ny_hour`` (New
+    York time), hold with a time stop; optionally only in a bullish D1 regime."""
+    b, x = frame.bars, frame.ctx
+    c = b["close"].to_numpy()
+    atr = x["atr"].to_numpy()
+    ct = frame.close_time
+    ny_hour = ct.tz_localize("UTC").tz_convert("America/New_York").hour
+    mask = np.asarray(ny_hour == entry_ny_hour) & (ct.day_of_week <= 4)
+    mask &= np.asarray(ct.tz_localize("UTC").tz_convert("America/New_York").day_of_week) != 4  # no Friday-night holds
+    if regime_only:
+        mask &= x["d1_regime"].to_numpy() > 0
+    side = np.where(mask, 1, 0)
+    stop = c - stop_atr * atr
+    ok = mask & np.isfinite(stop)
+    ok[:200] = False
+    return _out(frame, ok, side, stop, "drift")
+
+
+# --------------------------------------------------------------------------- F
+def squeeze(frame: Frame, n: int = 7, stop_buf: float = 0.2, with_trend: bool = True) -> pd.DataFrame:
+    """Volatility contraction breakout: the previous bar had the narrowest range of
+    the last ``n`` (NR-n). Enter on the first close beyond its high/low; stop on the
+    other side of that bar."""
+    b, x = frame.bars, frame.ctx
+    h, l, c = b["high"].to_numpy(), b["low"].to_numpy(), b["close"].to_numpy()
+    atr = x["atr"].to_numpy()
+    rng = pd.Series(h - l)
+    nr = (rng == rng.rolling(n).min()).to_numpy()
+    prev_nr = np.roll(nr, 1)
+    ph, pl = np.roll(h, 1), np.roll(l, 1)
+    long_sig = prev_nr & (c > ph)
+    short_sig = prev_nr & (c < pl)
+    if with_trend:
+        long_sig &= x["h4_trend"].to_numpy() > 0
+        short_sig &= x["h4_trend"].to_numpy() < 0
+    side = np.where(long_sig, 1, np.where(short_sig, -1, 0))
+    stop = np.where(side > 0, pl - stop_buf * atr, ph + stop_buf * atr)
+    ok = (side != 0) & _stop_ok(c, stop, side, atr, 0.3, 3.0)
+    ok[: n + 200] = False
+    return _out(frame, ok, side, stop, "squeeze")
+
+
+CARDS = {"drift": drift, "squeeze": squeeze, "breakout": breakout, "pullback": pullback, "asia_bo": asia_breakout, "sweep": sweep}
