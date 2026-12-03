@@ -1,7 +1,7 @@
 {
   "name": "goose-app",
   "productName": "WealthAgent",
-  "desktopName": "Goose.desktop",
+  "desktopName": "WealthAgent.desktop",
   "version": "1.61.0",
   "description": "WealthAgent — local-first AI trading desk for MetaTrader 5, built on goose",
   "engines": {

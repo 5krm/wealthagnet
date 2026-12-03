@@ -1,0 +1,203 @@
+name: "Release WealthAgent desktop (Windows setup.exe + Linux .deb)"
+
+# Builds the goose backend from source, packages the Electron desktop app and publishes a GitHub
+# release. Runs on a push whose commit message contains "[release]" (or manually once this file is
+# on the default branch). Bump VERSION below for every new release.
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+env:
+  VERSION: "1.0.0"
+  NODE_VERSION: "24.22.3"
+  PNPM_VERSION: "10.30.3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-deb:
+    name: Linux .deb (x64)
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[release]') }}
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libssl-dev libdbus-1-dev libxcb1-dev \
+            protobuf-compiler cmake clang libnss3-dev libatk-bridge2.0-dev libdrm2 libxcomposite1 \
+            libxdamage1 libxrandr2 libgbm1 libxss1 libasound2 fakeroot dpkg-dev
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: linux-gnu-desktop
+
+      - name: Build goose backend
+        run: |
+          rustup show
+          cargo build --release -p goose-cli --bin goose
+          ls -lh target/release/goose
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install pnpm
+        run: npm install -g pnpm@${{ env.PNPM_VERSION }}
+
+      - name: Prepare desktop
+        run: |
+          mkdir -p ui/desktop/src/bin
+          cp target/release/goose ui/desktop/src/bin/goose
+          chmod +x ui/desktop/src/bin/goose
+          cd ui/desktop
+          npm pkg set "version=${VERSION}"
+          git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          pnpm install --frozen-lockfile
+
+      - name: Package .deb
+        env:
+          ELECTRON_ARCH: x64
+        run: |
+          cd ui/desktop
+          pnpm run make --platform=linux --arch=x64 --targets=@electron-forge/maker-deb
+          mkdir -p ../../release
+          for f in out/make/deb/x64/*.deb; do cp "$f" "../../release/WealthAgent-${VERSION}-linux-amd64.deb"; done
+          dpkg-deb --info ../../release/*.deb
+          dpkg-deb --contents ../../release/*.deb | grep -E "WealthAgent$|bin/goose$|\.desktop$"
+          ls -lh ../../release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-deb
+          path: release/*.deb
+          if-no-files-found: error
+
+  windows-setup:
+    name: Windows setup.exe (x64)
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[release]') }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows-msvc-desktop
+
+      - name: Build goose backend
+        shell: pwsh
+        run: |
+          rustup show
+          rustup target add x86_64-pc-windows-msvc
+          cargo build --release --target x86_64-pc-windows-msvc -p goose-cli --bin goose
+          Get-Item ./target/x86_64-pc-windows-msvc/release/goose.exe
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install pnpm
+        run: npm install -g pnpm@${{ env.PNPM_VERSION }}
+
+      - name: Prepare Windows binaries
+        shell: bash
+        run: |
+          rm -rf ./ui/desktop/src/bin
+          mkdir -p ./ui/desktop/src/bin
+          cp -f ./target/x86_64-pc-windows-msvc/release/goose.exe ./ui/desktop/src/bin/
+          for file in ./ui/desktop/src/platform/windows/bin/*.{exe,dll,cmd}; do
+            [ -f "$file" ] && cp -f "$file" ./ui/desktop/src/bin/
+          done
+          if [ -d ./ui/desktop/src/platform/windows/bin/goose-npm ]; then
+            cp -r ./ui/desktop/src/platform/windows/bin/goose-npm/ ./ui/desktop/src/bin/goose-npm/
+          fi
+          git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Package app
+        shell: bash
+        env:
+          ELECTRON_PLATFORM: win32
+          ELECTRON_ARCH: x64
+        run: |
+          cd ui/desktop
+          npm pkg set "version=${VERSION}"
+          pnpm install --frozen-lockfile
+          node scripts/build-main.js
+          node scripts/prepare-platform-binaries.js
+          pnpm run make --platform=win32 --arch=x64 --targets=@electron-forge/maker-zip
+          mkdir -p out/WealthAgent-win32-x64/resources/bin
+          cp -r src/bin/* out/WealthAgent-win32-x64/resources/bin/
+          mkdir -p ../../dist-windows
+          cp -r out/WealthAgent-win32-x64/* ../../dist-windows/
+          ls -la ../../dist-windows ../../dist-windows/resources/bin
+
+      - name: Build NSIS installer (setup.exe)
+        shell: bash
+        run: |
+          cd ui/desktop
+          pnpm run make:win32-installer ../../dist-windows
+          mkdir -p ../../release
+          cp out/make/nsis/win32/x64/WealthAgent-win32-x64-setup.exe "../../release/WealthAgent-${VERSION}-win-x64-setup.exe"
+          # portable zip, also the asset the in-app updater looks for
+          (cd ../../dist-windows && 7z a -tzip "../release/WealthAgent-win32-x64.zip" . > /dev/null)
+          ls -la ../../release
+
+      - name: Smoke test the installer
+        shell: pwsh
+        run: |
+          $setup = (Resolve-Path "release/WealthAgent-$env:VERSION-win-x64-setup.exe").Path
+          Start-Process -FilePath $setup -ArgumentList "/S" -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\WealthAgent\WealthAgent.exe"
+          if (-not (Test-Path $exe)) { Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Depth 1; throw "not installed: $exe" }
+          Get-Item $exe
+          Get-Item "$env:LOCALAPPDATA\Programs\WealthAgent\resources\bin\goose.exe"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-setup
+          path: |
+            release/*.exe
+            release/*.zip
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    needs: [linux-deb, windows-setup]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Create or update release v${{ env.VERSION }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -lh release
+          (cd release && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          TAG="v${VERSION}"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" release/* --clobber
+          else
+            gh release create "$TAG" release/* --target "$GITHUB_SHA" \
+              --title "WealthAgent ${VERSION}" --notes-file .github/RELEASE_NOTES.md
+          fi

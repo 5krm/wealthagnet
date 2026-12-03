@@ -302,7 +302,7 @@ if (started) app.quit();
 // The installer's shortcuts carry this AppUserModelID (electron-builder appId). The running app
 // must use the same one so Windows groups it with them on the taskbar and shows its notifications.
 if (process.platform === 'win32') {
-  app.setAppUserModelId('com.electron.goose');
+  app.setAppUserModelId('ai.wealthagent.desktop');
 }
 
 // Certificate trust for active backend leases. Renderer requests and

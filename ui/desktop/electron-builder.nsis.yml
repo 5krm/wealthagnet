@@ -3,14 +3,14 @@
 # swap updater that ZIP copies use are unchanged. electron-builder never packs or signs the app.
 
 # Also the shortcut AppUserModelID and the registry key the install is recorded under. Matches
-# the macOS bundle identifier electron-packager derives from the product name. Updates and
-# uninstalls find the existing install through it, so it must never change.
-appId: com.electron.goose
+# WealthAgent's own id, so it never collides with a Goose install on the same PC. Updates and
+# uninstalls find the existing install through it, so it must never change after release.
+appId: ai.wealthagent.desktop
 # Publisher shown by Apps & features, the same as the deb and rpm maintainer. Injected here so
 # package.json and the forge build stay unchanged.
 extraMetadata:
   author:
-    name: AAIF (Agentic AI Foundation)
+    name: WealthAgent (based on goose by AAIF)
 directories:
   output: out/make/nsis/win32/x64
 # release.yml generates installer.yml from the published setup executable instead.
