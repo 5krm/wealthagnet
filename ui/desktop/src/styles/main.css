@@ -30,6 +30,14 @@
   --color-block-teal: #13bbaf;
   --color-block-orange: #ff4f00;
 
+  /* WealthAgent accents */
+  --color-gold-300: #f8d98a;
+  --color-gold-400: #f5c451;
+  --color-gold-500: #e3a92b;
+  --color-gold-600: #b9831a;
+  --color-bull: #22c55e;
+  --color-bear: #ef4444;
+
   --color-neutral-50: #f4f6f7;
   --color-neutral-100: #e3e6ea;
   --color-neutral-200: #cbd1d6;
@@ -988,4 +996,27 @@ pre:has(> code.bg-inline-code) {
 [data-theme='aura'] .user-message-bubble {
   background-color: #393647;
   color: #edecee;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   WealthAgent trading desk helpers
+   ═══════════════════════════════════════════════════════════ */
+.wa-gold-text {
+  background: linear-gradient(135deg, #f8d98a 0%, #f5c451 45%, #c9901f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wa-card-glow {
+  box-shadow: 0 0 0 1px var(--color-border-primary), 0 10px 30px -18px rgba(245, 196, 81, 0.25);
+}
+.wa-num {
+  font-variant-numeric: tabular-nums;
+}
+@keyframes wa-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.wa-pulse {
+  animation: wa-pulse 1.6s ease-in-out infinite;
 }

@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "प्रदाता और मॉडल रीसेट करें"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "एजेंट"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "ऑटोमेशन"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "डैशबोर्ड"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "जर्नल"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "MCP सर्वर"
+  },
   "navigation.itemApps": {
     "defaultMessage": "ऐप्स"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "एक्सटेंशन"
   },
   "navigation.itemHome": {
     "defaultMessage": "नई चैट"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "व्यंजन विधि"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "अनुसूचक"
   },
   "navigation.itemSessions": {
     "defaultMessage": "सत्र इतिहास"

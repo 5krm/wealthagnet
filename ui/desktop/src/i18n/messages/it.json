@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Reimposta provider e modello"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Agenti"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Automazioni"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Dashboard"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Diario"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "Server MCP"
+  },
   "navigation.itemApps": {
     "defaultMessage": "App"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Estensioni"
   },
   "navigation.itemHome": {
     "defaultMessage": "Nuova chat"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Ricette"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Pianificatore"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Cronologia sessioni"

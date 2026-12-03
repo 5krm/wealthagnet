@@ -3,6 +3,9 @@ import type { Recipe } from '../recipe';
 import { UserInput } from '../types/message';
 
 export type View =
+  | 'dashboard'
+  | 'agents'
+  | 'journal'
   | 'chat'
   | 'pair'
   | 'settings'
@@ -52,6 +55,15 @@ export const createNavigationHandler = (navigate: NavigateFunction) => {
         navigate(url, { state: options });
         break;
       }
+      case 'dashboard':
+        navigate('/dashboard', { state: options });
+        break;
+      case 'agents':
+        navigate('/agents', { state: options });
+        break;
+      case 'journal':
+        navigate('/journal', { state: options });
+        break;
       case 'settings':
         navigate('/settings', { state: options });
         break;

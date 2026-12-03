@@ -12,10 +12,10 @@ describe('ThemeProvider', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it.each([
-    { savedTheme: null, useSystemTheme: false, expected: 'light: light' },
-    { savedTheme: undefined, useSystemTheme: false, expected: 'light: light' },
-    { savedTheme: 'retired-theme', useSystemTheme: false, expected: 'light: light' },
-    { savedTheme: 'constructor', useSystemTheme: false, expected: 'light: light' },
+    { savedTheme: null, useSystemTheme: false, expected: 'dark: dark' },
+    { savedTheme: undefined, useSystemTheme: false, expected: 'dark: dark' },
+    { savedTheme: 'retired-theme', useSystemTheme: false, expected: 'dark: dark' },
+    { savedTheme: 'constructor', useSystemTheme: false, expected: 'dark: dark' },
     { savedTheme: 'aura', useSystemTheme: false, expected: 'aura: aura' },
     { savedTheme: null, useSystemTheme: true, expected: 'system: dark' },
   ])(

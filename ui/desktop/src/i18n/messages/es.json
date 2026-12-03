@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Restablecer proveedor y modelo"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Agentes"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Automatizaciones"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Panel"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Diario"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "Servidores MCP"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Apps"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Extensiones"
   },
   "navigation.itemHome": {
     "defaultMessage": "Nuevo chat"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Recetas"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Programador"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Historial de sesiones"

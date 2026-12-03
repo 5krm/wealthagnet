@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "重置提供商和模型"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "智能体"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "自动化"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "仪表板"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "交易日志"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "MCP 服务器"
+  },
   "navigation.itemApps": {
     "defaultMessage": "应用"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "扩展"
   },
   "navigation.itemHome": {
     "defaultMessage": "新对话"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "配方"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "定时计划"
   },
   "navigation.itemSessions": {
     "defaultMessage": "会话历史"

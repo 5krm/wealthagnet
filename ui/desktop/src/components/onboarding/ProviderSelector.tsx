@@ -20,7 +20,8 @@ const i18n = defineMessages({
   },
   localModelDescription: {
     id: 'providerSelector.localModelDescription',
-    defaultMessage: 'Download a model and run it on this device. No API key or account needed.',
+    defaultMessage:
+      'Run a model on this device — private and free. Ollama and LM Studio are also supported under Providers.',
   },
   connectProvider: {
     id: 'providerSelector.connectProvider',
@@ -28,7 +29,7 @@ const i18n = defineMessages({
   },
   connectProviderDescription: {
     id: 'providerSelector.connectProviderDescription',
-    defaultMessage: 'Connect OpenAI, Anthropic, Google, etc',
+    defaultMessage: 'Ollama, LM Studio, OpenAI, Anthropic, Google, OpenRouter, DeepSeek…',
   },
   selectProvider: {
     id: 'providerSelector.selectProvider',

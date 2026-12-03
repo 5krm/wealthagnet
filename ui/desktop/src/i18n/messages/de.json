@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Anbieter und Modell zurücksetzen"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Agenten"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Automatisierungen"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Dashboard"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Journal"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "MCP-Server"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Apps"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Erweiterungen"
   },
   "navigation.itemHome": {
     "defaultMessage": "Neuer Chat"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Rezepte"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Planer"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Sitzungsverlauf"

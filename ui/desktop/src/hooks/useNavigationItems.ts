@@ -1,12 +1,12 @@
 import {
-  AppWindow,
+  Bot,
   Clock,
-  FileText,
   History,
+  LayoutDashboard,
   MessageSquarePlus,
-  Puzzle,
+  NotebookPen,
+  Plug,
   Settings,
-  Zap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { IntlShape, MessageDescriptor } from 'react-intl';
@@ -21,12 +21,12 @@ export interface NavItem {
 
 /** Top-level nav items (excluding Settings which is pinned to the bottom). */
 export const NAV_ITEMS: NavItem[] = [
+  { id: 'dashboard', path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'agents', path: '/agents', label: 'Agents', icon: Bot },
   { id: 'home', path: '/', label: 'New Chat', icon: MessageSquarePlus },
-  { id: 'recipes', path: '/recipes', label: 'Recipes', icon: FileText },
-  { id: 'skills', path: '/skills', label: 'Skills', icon: Zap },
-  { id: 'apps', path: '/apps', label: 'Apps', icon: AppWindow },
-  { id: 'scheduler', path: '/schedules', label: 'Scheduler', icon: Clock },
-  { id: 'extensions', path: '/extensions', label: 'Extensions', icon: Puzzle },
+  { id: 'journal', path: '/journal', label: 'Journal', icon: NotebookPen },
+  { id: 'extensions', path: '/extensions', label: 'MCP Servers', icon: Plug },
+  { id: 'scheduler', path: '/schedules', label: 'Automations', icon: Clock },
   { id: 'sessions', path: '/sessions', label: 'Session History', icon: History },
 ];
 
@@ -41,6 +41,18 @@ export const SETTINGS_NAV_ITEM: NavItem = {
 // Translation descriptors for nav labels. Kept here next to NAV_ITEMS so the two
 // stay in sync.
 const navItemMessages = defineMessages({
+  dashboard: {
+    id: 'navigation.itemDashboard',
+    defaultMessage: 'Dashboard',
+  },
+  agents: {
+    id: 'navigation.itemAgents',
+    defaultMessage: 'Agents',
+  },
+  journal: {
+    id: 'navigation.itemJournal',
+    defaultMessage: 'Journal',
+  },
   home: {
     id: 'navigation.itemHome',
     defaultMessage: 'New Chat',
@@ -58,12 +70,12 @@ const navItemMessages = defineMessages({
     defaultMessage: 'Apps',
   },
   scheduler: {
-    id: 'navigation.itemScheduler',
-    defaultMessage: 'Scheduler',
+    id: 'navigation.itemAutomations',
+    defaultMessage: 'Automations',
   },
   extensions: {
-    id: 'navigation.itemExtensions',
-    defaultMessage: 'Extensions',
+    id: 'navigation.itemMcpServers',
+    defaultMessage: 'MCP Servers',
   },
   sessions: {
     id: 'navigation.itemSessions',

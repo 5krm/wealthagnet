@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Сбросить провайдера и модель"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Агенты"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Автоматизация"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Панель"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Журнал"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "MCP-серверы"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Приложения"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Расширения"
   },
   "navigation.itemHome": {
     "defaultMessage": "Новый чат"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Рецепты"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Планировщик"
   },
   "navigation.itemSessions": {
     "defaultMessage": "История сеансов"

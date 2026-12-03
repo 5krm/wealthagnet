@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Đặt lại nhà cung cấp và mô hình"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Tác nhân"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Tự động hóa"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Bảng điều khiển"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Nhật ký"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "Máy chủ MCP"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Ứng dụng"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Tiện ích mở rộng"
   },
   "navigation.itemHome": {
     "defaultMessage": "Trò chuyện mới"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Công thức"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Bộ lập lịch"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Lịch sử phiên"

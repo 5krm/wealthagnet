@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Réinitialiser le fournisseur et le modèle"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Agents"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Automatisations"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Tableau de bord"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Journal"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "Serveurs MCP"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Applications"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Extensions"
   },
   "navigation.itemHome": {
     "defaultMessage": "Nouvelle discussion"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Recettes"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Planificateur"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Historique des sessions"

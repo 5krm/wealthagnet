@@ -455,7 +455,8 @@ if (process.platform !== 'darwin') {
         const parsedUrl = new URL(protocolUrl);
         // If it's a bot/recipe URL, reuse an existing window or open a new one
         if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'recipe') {
-          app.whenReady()
+          app
+            .whenReady()
             .then(() => handleRecipeDeepLink(protocolUrl, parsedUrl))
             .catch((error) => log.error('[Main] Failed to open recipe link:', errorMessage(error)));
           return; // Skip the rest of the handler
@@ -720,7 +721,7 @@ app.on('open-url', async (_event, url) => {
 app.on('will-finish-launching', () => {
   if (process.platform === 'darwin') {
     app.setAboutPanelOptions({
-      applicationName: 'Goose',
+      applicationName: 'WealthAgent',
       applicationVersion: app.getVersion(),
     });
   }
@@ -775,7 +776,7 @@ async function handleFileOpen(filePath: string) {
 
     // Show user-friendly error notification
     new Notification({
-      title: 'Goose',
+      title: 'WealthAgent',
       body: `Could not open directory: ${path.basename(filePath)}`,
     }).show();
   }
@@ -1393,6 +1394,9 @@ const createChat = async (
   const routeMap: Record<string, string> = {
     chat: '/',
     pair: '/pair',
+    dashboard: '/dashboard',
+    agents: '/agents',
+    journal: '/journal',
     settings: '/settings',
     sessions: '/sessions',
     schedules: '/schedules',
@@ -1418,6 +1422,12 @@ const createChat = async (
     if (appPath === '/') {
       appPath = '/pair';
     }
+  }
+
+  // WealthAgent opens plain windows on the trading dashboard; chats, deep links and
+  // explicit views keep their own routes.
+  if (appPath === '/' && !viewType) {
+    appPath = '/dashboard';
   }
 
   // Goose's react app uses HashRouter, so the path + search params follow a #/
@@ -2531,7 +2541,7 @@ async function appMain() {
 
   const shortcuts = getKeyboardShortcuts(settings);
 
-  const appMenu = menu?.items.find((item) => item.label === 'Goose');
+  const appMenu = menu?.items.find((item) => item.label === app.name);
   if (appMenu?.submenu) {
     appMenu.submenu.insert(1, new MenuItem({ type: 'separator' }));
     if (shortcuts.settings) {

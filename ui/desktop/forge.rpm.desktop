@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Goose
-Exec=/usr/lib/Goose/Goose %U
-Icon=/usr/share/pixmaps/Goose.png
+Name=WealthAgent
+Exec=/usr/lib/WealthAgent/WealthAgent %U
+Icon=/usr/share/pixmaps/WealthAgent.png
 Terminal=false
 Type=Application
-Categories=Development;
+Categories=Office;Finance;
 MimeType=x-scheme-handler/goose;

@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "重設供應商與模型"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "智慧代理"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "自動化"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "儀表板"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "交易日誌"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "MCP 伺服器"
+  },
   "navigation.itemApps": {
     "defaultMessage": "應用程式"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "擴充功能"
   },
   "navigation.itemHome": {
     "defaultMessage": "新交談"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "配方"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "排程器"
   },
   "navigation.itemSessions": {
     "defaultMessage": "工作階段紀錄"

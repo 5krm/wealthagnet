@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Set Semula Penyedia dan Model"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Ejen"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Automasi"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Papan pemuka"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Jurnal"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "Pelayan MCP"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Apl"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Sambungan"
   },
   "navigation.itemHome": {
     "defaultMessage": "Sembang Baharu"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Resipi"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Penjadual"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Sejarah Sesi"

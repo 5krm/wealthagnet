@@ -46,6 +46,9 @@ import ExtensionsView, { ExtensionsViewOptions } from './components/extensions/E
 import RecipesView from './components/recipes/RecipesView';
 import SkillsView from './components/skills/SkillsView';
 import AppsView from './components/apps/AppsView';
+import DashboardView from './components/dashboard/DashboardView';
+import AgentsView from './components/dashboard/AgentsView';
+import JournalView from './components/dashboard/JournalView';
 import StandaloneAppView from './components/apps/StandaloneAppView';
 import { View, ViewOptions } from './utils/navigationUtils';
 
@@ -704,6 +707,9 @@ export function AppInner() {
                   />
                 }
               />
+              <Route path="dashboard" element={<DashboardView />} />
+              <Route path="agents" element={<AgentsView />} />
+              <Route path="journal" element={<JournalView />} />
               <Route path="settings" element={<SettingsRoute />} />
               <Route
                 path="extensions"

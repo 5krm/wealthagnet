@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Sağlayıcıyı ve Modeli Sıfırla"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Ajanlar"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Otomasyonlar"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Pano"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Günlük"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "MCP Sunucuları"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Uygulamalar"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Uzantılar"
   },
   "navigation.itemHome": {
     "defaultMessage": "Yeni Sohbet"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Tarifler"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Zamanlayıcı"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Oturum Geçmişi"

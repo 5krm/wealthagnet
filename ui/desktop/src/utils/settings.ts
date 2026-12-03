@@ -92,8 +92,8 @@ export const defaultSettings: Settings = {
   },
 
   // UI preferences
-  theme: 'light',
-  useSystemTheme: true,
+  theme: 'dark',
+  useSystemTheme: false,
   language: 'system',
   responseStyle: 'concise',
   showPricing: true,

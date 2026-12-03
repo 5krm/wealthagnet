@@ -1,4 +1,5 @@
-export const UPDATES_ENABLED = true;
+// WealthAgent has no release feed yet; never auto-install upstream goose builds.
+export const UPDATES_ENABLED = false;
 export const COST_TRACKING_ENABLED = true;
 export const ANNOUNCEMENTS_ENABLED = false;
 export const CONFIGURATION_ENABLED = true;

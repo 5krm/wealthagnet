@@ -2459,20 +2459,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Provider en model terugzetten"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Agents"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Automatiseringen"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Dashboard"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Journaal"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "MCP-servers"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Apps"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Extensies"
   },
   "navigation.itemHome": {
     "defaultMessage": "Nieuwe chat"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Recepten"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Planning"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Sessiegeschiedenis"

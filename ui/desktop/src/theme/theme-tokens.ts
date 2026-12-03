@@ -34,7 +34,7 @@ type ColorTokenKey = Exclude<McpUiStyleVariableKey, BaseTokenKey>;
 // ---------------------------------------------------------------------------
 const baseTokens: Pick<ThemeTokens, BaseTokenKey> = {
   // Typography — families
-  '--font-sans': "'Cash Sans', sans-serif",
+  '--font-sans': "'Cash Sans', 'Inter', 'Segoe UI', 'Noto Sans Arabic', system-ui, sans-serif",
   '--font-mono': 'monospace',
 
   // Typography — weights
@@ -148,56 +148,56 @@ const lightColorTokens: ColorTokens = {
 // Dark theme — colors & shadows
 // ---------------------------------------------------------------------------
 const darkColorTokens: ColorTokens = {
-  // Backgrounds
-  '--color-background-primary': '#22252a',
-  '--color-background-secondary': '#3f434b',
-  '--color-background-tertiary': '#474e57',
-  '--color-background-inverse': '#cbd1d6',
+  // Backgrounds — deep navy trading palette
+  '--color-background-primary': '#0e1117',
+  '--color-background-secondary': '#151a23',
+  '--color-background-tertiary': '#1d2430',
+  '--color-background-inverse': '#e6e9ef',
   '--color-background-ghost': 'transparent',
-  '--color-background-info': '#7cacff',
-  '--color-background-danger': '#ff6b6b',
-  '--color-background-success': '#a3d795',
-  '--color-background-warning': '#ffd966',
-  '--color-background-disabled': '#474e57',
+  '--color-background-info': '#60a5fa',
+  '--color-background-danger': '#f87171',
+  '--color-background-success': '#34d399',
+  '--color-background-warning': '#f5c451',
+  '--color-background-disabled': '#1d2430',
 
   // Text
-  '--color-text-primary': '#ffffff',
-  '--color-text-secondary': '#878787',
-  '--color-text-tertiary': '#606c7a',
-  '--color-text-inverse': '#000000',
-  '--color-text-ghost': '#878787',
-  '--color-text-info': '#7cacff',
-  '--color-text-danger': '#ff6b6b',
-  '--color-text-success': '#a3d795',
-  '--color-text-warning': '#ffd966',
-  '--color-text-disabled': '#525b68',
+  '--color-text-primary': '#e8ebf1',
+  '--color-text-secondary': '#93a0b5',
+  '--color-text-tertiary': '#5d6a80',
+  '--color-text-inverse': '#0e1117',
+  '--color-text-ghost': '#93a0b5',
+  '--color-text-info': '#60a5fa',
+  '--color-text-danger': '#f87171',
+  '--color-text-success': '#34d399',
+  '--color-text-warning': '#f5c451',
+  '--color-text-disabled': '#46536a',
 
   // Borders
-  '--color-border-primary': '#3f434b',
-  '--color-border-secondary': '#525b68',
-  '--color-border-tertiary': '#474e57',
+  '--color-border-primary': '#1f2733',
+  '--color-border-secondary': '#2a3444',
+  '--color-border-tertiary': '#243040',
   '--color-border-inverse': '#ffffff',
   '--color-border-ghost': 'transparent',
-  '--color-border-info': '#7cacff',
-  '--color-border-danger': '#ff6b6b',
-  '--color-border-success': '#a3d795',
-  '--color-border-warning': '#ffd966',
-  '--color-border-disabled': '#3f434b',
+  '--color-border-info': '#60a5fa',
+  '--color-border-danger': '#f87171',
+  '--color-border-success': '#34d399',
+  '--color-border-warning': '#f5c451',
+  '--color-border-disabled': '#1f2733',
 
   // Rings
-  '--color-ring-primary': '#525b68',
-  '--color-ring-secondary': '#474e57',
+  '--color-ring-primary': '#2a3444',
+  '--color-ring-secondary': '#243040',
   '--color-ring-inverse': '#000000',
-  '--color-ring-info': '#7cacff',
-  '--color-ring-danger': '#ff6b6b',
-  '--color-ring-success': '#a3d795',
-  '--color-ring-warning': '#ffd966',
+  '--color-ring-info': '#60a5fa',
+  '--color-ring-danger': '#f87171',
+  '--color-ring-success': '#34d399',
+  '--color-ring-warning': '#f5c451',
 
   // Shadows (darker for dark mode)
-  '--shadow-hairline': '0 0 0 1px rgba(0, 0, 0, 0.2)',
-  '--shadow-sm': '0 1px 2px 0 rgba(0, 0, 0, 0.2)',
-  '--shadow-md': '0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2)',
-  '--shadow-lg': '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.2)',
+  '--shadow-hairline': '0 0 0 1px rgba(0, 0, 0, 0.35)',
+  '--shadow-sm': '0 1px 2px 0 rgba(0, 0, 0, 0.35)',
+  '--shadow-md': '0 4px 10px -2px rgba(0, 0, 0, 0.45), 0 2px 4px -2px rgba(0, 0, 0, 0.3)',
+  '--shadow-lg': '0 12px 24px -6px rgba(0, 0, 0, 0.55), 0 4px 8px -4px rgba(0, 0, 0, 0.35)',
 };
 
 // ---------------------------------------------------------------------------
@@ -260,8 +260,10 @@ const auraColorTokens: ColorTokens = {
 
 // Aura is monospace-first — override the shared sans family.
 const auraFontTokens: Partial<Pick<ThemeTokens, BaseTokenKey>> = {
-  '--font-sans': 'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
-  '--font-mono': 'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
+  '--font-sans':
+    'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
+  '--font-mono':
+    'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
 };
 
 // ---------------------------------------------------------------------------
@@ -358,13 +360,14 @@ export function buildMcpHostStyles(themeId: ThemeId = 'light'): McpUiHostStyles 
  * Electron settings store and is applied by ThemeContext once loaded.
  */
 export function getResolvedTheme(): ThemeId {
-  const useSystem = localStorage.getItem('use_system_theme') !== 'false';
+  // WealthAgent defaults to the dark trading theme unless the user opted into system/light.
+  const useSystem = localStorage.getItem('use_system_theme') === 'true';
   if (useSystem) {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   const stored = localStorage.getItem('theme');
   if (stored === 'aura') return 'aura';
-  return stored === 'dark' ? 'dark' : 'light';
+  return stored === 'light' ? 'light' : 'dark';
 }
 
 /**

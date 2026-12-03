@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Atur Ulang Penyedia dan Model"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Agen"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Otomatisasi"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Dasbor"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Jurnal"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "Server MCP"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Aplikasi"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Ekstensi"
   },
   "navigation.itemHome": {
     "defaultMessage": "Obrolan Baru"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Resep"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Penjadwal"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Riwayat Sesi"

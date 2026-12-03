@@ -36,9 +36,9 @@ let cfg = {
     ],
     // Usage descriptions for macOS TCC (Transparency, Consent, and Control)
     NSMicrophoneUsageDescription:
-      'Goose needs access to your microphone for voice dictation.',
+      'WealthAgent needs access to your microphone for voice dictation.',
     NSAppleEventsUsageDescription:
-      'Goose needs access to send Apple Events to control other apps on your behalf.',
+      'WealthAgent needs access to send Apple Events to control other apps on your behalf.',
   },
 };
 
@@ -95,11 +95,11 @@ module.exports = {
     {
       name: '@electron-forge/maker-deb',
       config: {
-        name: 'Goose',
-        bin: 'Goose',
-        maintainer: 'AAIF (Agentic AI Foundation)',
-        homepage: 'https://goose-docs.ai/',
-        categories: ['Development'],
+        name: 'WealthAgent',
+        bin: 'WealthAgent',
+        maintainer: 'WealthAgent (based on goose by AAIF)',
+        homepage: 'https://github.com/5krm/wealthagnet',
+        categories: ['Office', 'Finance'],
         desktopTemplate: './forge.deb.desktop',
         options: {
           icon: 'src/images/icon.png',
@@ -111,11 +111,11 @@ module.exports = {
     {
       name: '@electron-forge/maker-rpm',
       config: {
-        name: 'Goose',
-        bin: 'Goose',
-        maintainer: 'AAIF (Agentic AI Foundation)',
-        homepage: 'https://goose-docs.ai/',
-        categories: ['Development'],
+        name: 'WealthAgent',
+        bin: 'WealthAgent',
+        maintainer: 'WealthAgent (based on goose by AAIF)',
+        homepage: 'https://github.com/5krm/wealthagnet',
+        categories: ['Office', 'Finance'],
         desktopTemplate: './forge.rpm.desktop',
         options: {
           icon: 'src/images/icon.png',
@@ -128,17 +128,17 @@ module.exports = {
       name: '@electron-forge/maker-flatpak',
       config: {
         options: {
-          id: 'io.github.block.Goose', // NOTE: kept for backwards compat with existing installs
-          categories: ['Development'],
+          id: 'ai.wealthagent.WealthAgent',
+          categories: ['Office', 'Finance'],
           mimeType: ['x-scheme-handler/goose'],
           icon: {
             scalable: 'src/images/icon.svg',
             '512x512': 'src/images/icon-512.png',
           },
-          homepage: 'https://goose-docs.ai/',
+          homepage: 'https://github.com/5krm/wealthagnet',
           runtimeVersion: '25.08',
           baseVersion: '25.08',
-          bin: 'Goose',
+          bin: 'WealthAgent',
           modules: [
             {
               name: 'libbz2-shim',

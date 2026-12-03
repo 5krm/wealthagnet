@@ -2366,20 +2366,29 @@
   "modelsSection.resetTitle": {
     "defaultMessage": "Redefinir Provedor e Modelo"
   },
+  "navigation.itemAgents": {
+    "defaultMessage": "Agentes"
+  },
+  "navigation.itemAutomations": {
+    "defaultMessage": "Automações"
+  },
+  "navigation.itemDashboard": {
+    "defaultMessage": "Painel"
+  },
+  "navigation.itemJournal": {
+    "defaultMessage": "Diário"
+  },
+  "navigation.itemMcpServers": {
+    "defaultMessage": "Servidores MCP"
+  },
   "navigation.itemApps": {
     "defaultMessage": "Aplicativos"
-  },
-  "navigation.itemExtensions": {
-    "defaultMessage": "Extensões"
   },
   "navigation.itemHome": {
     "defaultMessage": "Nova conversa"
   },
   "navigation.itemRecipes": {
     "defaultMessage": "Receitas"
-  },
-  "navigation.itemScheduler": {
-    "defaultMessage": "Agendador"
   },
   "navigation.itemSessions": {
     "defaultMessage": "Histórico de sessões"
