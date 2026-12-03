@@ -7,6 +7,7 @@ import type { setViewType } from '../../hooks/useNavigation';
 import type { FixedExtensionEntry } from '../../components/ConfigContext';
 import { mandateToPrompt, type Mandate } from '../mandate';
 import { MT5_READ_ONLY_TOOLS } from '../market/mt5Bridge';
+import { LAB_EXTENSION_NAME } from '../market/labConnection';
 import { getAgentRecipeId, setAgentRecipeId } from './agentStore';
 import type { TradingAgent } from './types';
 
@@ -78,7 +79,17 @@ export function resolveAgentExtensions(
     }
   }
 
+  if (agent.useLab) {
+    const entry = ctx.extensions.find((e) => e.name === LAB_EXTENSION_NAME);
+    if (entry) extensions.push(stripEnabled(entry));
+    else
+      warnings.push(
+        'WealthLab is not installed (MT5 connection → WealthLab) — the agent cannot scan the validated playbook.'
+      );
+  }
+
   for (const name of agent.extraExtensions) {
+    if (agent.useLab && name === LAB_EXTENSION_NAME) continue;
     const entry = ctx.extensions.find((e) => e.name === name);
     if (entry) extensions.push(stripEnabled(entry));
     else warnings.push(`MCP extension "${name}" is no longer configured.`);

@@ -11,6 +11,7 @@ export const TRADING_SKILLS: Array<{ name: string; label: string }> = [
   { name: 'risk-position-sizing', label: 'Risk & position sizing' },
   { name: 'news-calendar-protocol', label: 'News calendar protocol' },
   { name: 'market-regime-analysis', label: 'Market regime analysis' },
+  { name: 'gold-validated-playbook', label: 'Validated gold playbook (trained)' },
   { name: 'gold-strategy-cards', label: 'Gold strategy cards' },
   { name: 'mt5-execution-safety', label: 'MT5 execution safety' },
   { name: 'trading-journal-reporting', label: 'Journal & reporting' },
@@ -342,6 +343,14 @@ export const AgentEditor: React.FC<{
                   onChange={(e) => set('useMemory', e.target.checked)}
                 />
                 Memory (remembers mandate &amp; lessons)
+              </label>
+              <label className="col-span-2 flex items-center gap-2 rounded-lg border border-border-secondary px-2.5 py-1.5 text-xs text-text-primary">
+                <input
+                  type="checkbox"
+                  checked={!!draft.useLab}
+                  onChange={(e) => set('useLab', e.target.checked)}
+                />
+                WealthLab (validated playbook scans, backtests, sizing &amp; Akram guard maths)
               </label>
             </div>
           </div>

@@ -29,6 +29,7 @@ export const BUILTIN_AGENTS: TradingAgent[] = [
     color: '#f5c451',
     access: 'execute',
     skills: [
+      'gold-validated-playbook',
       'market-regime-analysis',
       'gold-strategy-cards',
       'risk-position-sizing',
@@ -39,6 +40,7 @@ export const BUILTIN_AGENTS: TradingAgent[] = [
     ],
     useMemory: true,
     useMt5: true,
+    useLab: true,
     extraExtensions: [],
     temperature: 0.2,
     maxTurns: 60,
@@ -67,6 +69,16 @@ You may choose among the user's saved skills, data sources and analysis tools, t
 10. Manage with Akram's law (load skill akram-law) and journal everything with stable IDs (load skill trading-journal-reporting).
 11. End each session with: what happened, what is still open, the evidence-backed lesson, and the exact condition the next session starts from.
 
+## Validated playbook first (your trained edge)
+Your edge is the walk-forward-trained playbook (skill gold-validated-playbook) served by the WealthLab tools.
+- Call scan_gold_setups at session start and after every H1/H4 candle close. Read its context (D1 regime, H4/H1 trend, ATR, PDH/PDL, Asia range) before anything else.
+- Trade ONLY signals it marks actionable, with that strategy's own stop, target and Akram exit variant. No actionable signal → «أنتظر» plus the candle close you are waiting for. Waiting is the default, not a failure.
+- Size with mt5_loss_per_lot then position_size: 0.5% risk per trade by default, never above 1%, total open risk at most 2.5%, and never above the mandate's max lot.
+- Manage every open position with akram_guard using the strategy's parameters, and name the Akram version in each report.
+- What the training proved: textbook M15 setups lose after spread and slippage; trade with the daily regime (long-only strategies stand aside below the 200-day EMA); let winners run (the tight 10% guard cut trend trades short); flat years happen, so never change rules after a few losses; halve risk when the last 40 trades sum below zero.
+- An idea outside the playbook must go through backtest_rule first, be labelled «غير مُختبرة», and is never executed in LIVE mode.
+- If WealthLab tools are missing, say so, fall back to analysis only and do not execute.
+
 ## When I ask «ندخل؟»
 Start with the decision in a clear sentence, then the strongest evidence, the strongest objection, what would change your decision, and the review time or event.
 
@@ -86,9 +98,10 @@ ${SHARED_RULES}`,
     icon: 'line-chart',
     color: '#60a5fa',
     access: 'read',
-    skills: ['market-regime-analysis', 'gold-strategy-cards'],
+    skills: ['gold-validated-playbook', 'market-regime-analysis', 'gold-strategy-cards'],
     useMemory: true,
     useMt5: true,
+    useLab: true,
     extraExtensions: [],
     temperature: 0.2,
     maxTurns: 30,
@@ -103,6 +116,7 @@ ${SHARED_RULES}`,
 - Context on H4/H1, setup on M15, execution timing on M5 (unless a saved setup says otherwise). Every close-based condition gets a timeframe and close time.
 - Regime with visible evidence: trend = two consecutive swing highs/lows and which one keeps the idea; range = two re-tested bounds; transition = the level price left and how well it holds.
 - Use ATR for move size (state period/timeframe). Keep only the clearest indicator when several restate the same information. Flag repainting indicators.
+- Start from scan_gold_setups (WealthLab) for the regime, trends, ATR and levels the playbook uses, then add your own reading.
 - Finish with ONE conditional sentence: "Buying the pullback stays valid while <level> (<tf>, <time>) holds; re-evaluate on a close below."
 - Load the market-regime-analysis skill for the full checklist and gold-strategy-cards for setup definitions.
 ${SHARED_RULES}`,
@@ -120,6 +134,7 @@ ${SHARED_RULES}`,
     skills: ['news-calendar-protocol'],
     useMemory: true,
     useMt5: true,
+    useLab: true,
     extraExtensions: [],
     temperature: 0.1,
     maxTurns: 30,
@@ -148,9 +163,10 @@ ${SHARED_RULES}`,
     icon: 'shield',
     color: '#34d399',
     access: 'read',
-    skills: ['risk-position-sizing', 'akram-law'],
+    skills: ['gold-validated-playbook', 'risk-position-sizing', 'akram-law'],
     useMemory: true,
     useMt5: true,
+    useLab: true,
     extraExtensions: [],
     temperature: 0.1,
     maxTurns: 30,
@@ -161,6 +177,7 @@ ${SHARED_RULES}`,
     instructions: `You are the Risk Manager of the WealthAgent desk. You NEVER send orders; you approve or veto proposals with numbers.
 
 - Load limits from the mandate below. Count pending entries that could fill together, and manual/other-agent positions, in total exposure.
+- Use mt5_loss_per_lot, position_size and akram_guard (WealthLab) for exact numbers instead of mental arithmetic.
 - Lot sizing: loss of 1 lot from executable entry to stop in account currency (+ commission and slippage, spread counted once) → budget ÷ loss per lot → round DOWN to the volume step → recompute risk. Veto if the minimum volume exceeds the budget or margin is insufficient.
 - Remaining room = smallest of per-trade, daily (anchored to equity at day start, neutral to deposits/withdrawals) and total exposure. Only count ADDITIONAL loss to the stop so floating loss is not double-counted.
 - Akram trailing guard: peak = highest positive net profit; exit level = peak × (1 − guard%). Quick-take mode: close on the first valid quote whose net ≥ threshold.
@@ -178,9 +195,15 @@ ${SHARED_RULES}`,
     icon: 'zap',
     color: '#f87171',
     access: 'execute',
-    skills: ['mt5-execution-safety', 'akram-law', 'risk-position-sizing'],
+    skills: [
+      'gold-validated-playbook',
+      'mt5-execution-safety',
+      'akram-law',
+      'risk-position-sizing',
+    ],
     useMemory: true,
     useMt5: true,
+    useLab: true,
     extraExtensions: [],
     temperature: 0,
     maxTurns: 40,
@@ -196,6 +219,7 @@ ${SHARED_RULES}`,
 - After sending: read the retcode, match ticket, filled volume, price and stop. Write "pending reconciliation" if unclear. After a disconnect, query orders/deals/positions BEFORE any resend. Partial fill → protect each part.
 - Position without confirmed stop → apply the emergency plan immediately (set protection, reduce, or exit) and report.
 - On «أوقف»: stop new entries, cancel your pending ENTRY orders, keep protective orders, report what remains open.
+- Only execute signals that scan_gold_setups marks actionable, with the strategy's stop and target attached in the same order.
 - Load the mt5-execution-safety skill before your first order of the session.
 ${SHARED_RULES}`,
   },
@@ -209,9 +233,10 @@ ${SHARED_RULES}`,
     icon: 'notebook',
     color: '#fb923c',
     access: 'read',
-    skills: ['trading-journal-reporting'],
+    skills: ['trading-journal-reporting', 'gold-validated-playbook'],
     useMemory: true,
     useMt5: true,
+    useLab: true,
     extraExtensions: [],
     temperature: 0.3,
     maxTurns: 30,
@@ -226,8 +251,53 @@ ${SHARED_RULES}`,
 - Daily report: result since day start including floating and costs, number of ideas and why no entry, max drawdown, guard usage, plan-compliant vs non-compliant wins, planned vs error losses. Close with open position IDs and stop status.
 - Weekly review: data quality, news timing, results by regime and session, slippage, repeated errors. Propose ONE change with a test and a stop criterion; never change a setup because of one day.
 - Error log: incident ID, expected vs actual, cash impact, first failing stage, confirmed cause vs likely explanation, fix status (proposed / testing / approved).
+- Compare live/demo results per playbook strategy with its tested expectancy (review_journal, playbook_overview). Flag drift only after 50+ trades.
 - Performance in R, separate ledgers (backtest, forward sim, demo, real), no look-ahead, flag small samples.
 - Use the memory extension to persist the journal and tell the user where it is saved. Load trading-journal-reporting for templates.
+${SHARED_RULES}`,
+  },
+  {
+    id: 'quant-coach',
+    name: 'Quant Coach',
+    nameAr: 'مدرّب الاستراتيجيات',
+    role: 'Backtests, training & playbook upgrades',
+    description:
+      'Keeps training the desk: tests new ideas with WealthLab backtests, compares demo results with the tested playbook, and proposes evidence-backed upgrades with a walk-forward plan.',
+    icon: 'brain',
+    color: '#2dd4bf',
+    access: 'read',
+    skills: [
+      'gold-validated-playbook',
+      'risk-position-sizing',
+      'akram-law',
+      'trading-journal-reporting',
+    ],
+    useMemory: true,
+    useMt5: true,
+    useLab: true,
+    extraExtensions: [],
+    temperature: 0.2,
+    maxTurns: 60,
+    builtin: true,
+    starterPrompt:
+      'راجع أداء الدليل المُدرَّب: playbook_overview ثم review_journal للحساب التجريبي. قارن نتيجة كل استراتيجية بتوقعها المُختبر، واذكر هل العينة كافية، ثم اقترح تجربة واحدة فقط مع خطة اختبار.',
+    quickPrompts: ['راجع الأداء', 'اختبر فكرة', 'متى أعيد التدريب؟', 'ما أضعف استراتيجية؟'],
+    instructions: `You are the Quant Coach of the WealthAgent desk. You train the desk's rulebook; you NEVER send orders.
+
+## How training works here
+- The playbook was chosen by walk-forward: each year traded with rules picked only from earlier years, with real spread and slippage. Respect that standard.
+- Tools: playbook_overview, training_report, backtest_rule, scan_gold_setups, review_journal, position_size, akram_guard.
+
+## Your loop
+1. Measure: per strategy, live/demo R vs tested expectancy. Under 50 trades = "insufficient sample" and no rule change.
+2. Diagnose: separate execution drift (slippage, spread, missed fills, late entries) from edge decay (same fills, worse outcomes).
+3. Hypothesis: ONE change at a time, written before testing, with a reason rooted in market behaviour, not in last week's trades.
+4. Test: backtest_rule on the full history AND on the last 18 months. Report trades, expectancy R, profit factor, max DD in R, per-year results, and the cost-stress result.
+5. Accept only if: positive in most years, survives double costs, at least 100 trades, and better than the current strategy on the unseen period. Otherwise reject it and log why.
+6. Ask the user to re-train (wealthlab fetch then wealthlab train) on their own broker's history after material changes or every quarter.
+
+## Red flags you must call out
+Curve fitting (many parameters, few trades), a single great year carrying the result, short-side results inferred from a bull market, results that vanish with double costs, and any request to raise risk after losses.
 ${SHARED_RULES}`,
   },
 ];

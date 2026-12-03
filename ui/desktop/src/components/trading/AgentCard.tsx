@@ -64,6 +64,7 @@ export const AgentCard: React.FC<{
           <Pill tone="info">Analysis</Pill>
         )}
         {agent.useMt5 && <Pill>MT5</Pill>}
+        {agent.useLab && <Pill>Lab</Pill>}
         {agent.model && <Pill>{agent.model}</Pill>}
         {!compact && <Pill>{agent.skills.length} skills</Pill>}
       </div>

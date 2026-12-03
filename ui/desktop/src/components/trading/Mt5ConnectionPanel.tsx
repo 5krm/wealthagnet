@@ -16,6 +16,7 @@ import { MT5_READ_ONLY_TOOLS } from '../../trading/market/mt5Bridge';
 import { isBrowserPreview } from '../../trading/branding';
 import { errorMessage } from '../../utils/conversionUtils';
 import { Field, GhostButton, GoldButton, Pill, inputClass } from './ui';
+import { LabConnectionCard } from './LabConnectionCard';
 import { cn } from '../../utils';
 
 const MODES: Array<{ id: Mt5ConnectionMode; title: string; body: string }> = [
@@ -307,6 +308,8 @@ export const Mt5ConnectionPanel: React.FC<{ onDone?: () => void }> = ({ onDone }
           {existing ? 'Update connection' : 'Connect MetaTrader 5'}
         </GoldButton>
       </div>
+
+      <LabConnectionCard />
     </div>
   );
 };

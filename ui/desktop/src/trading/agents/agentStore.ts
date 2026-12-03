@@ -82,6 +82,7 @@ export function blankAgent(): TradingAgent {
     skills: ['market-regime-analysis', 'risk-position-sizing'],
     useMemory: true,
     useMt5: true,
+    useLab: true,
     extraExtensions: [],
     temperature: 0.2,
     maxTurns: 30,

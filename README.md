@@ -26,12 +26,13 @@ WealthAgent is a trading-only distribution of the open-source [goose](https://gi
 | Area | What you get |
 | --- | --- |
 | **Dashboard** | Account stats, watchlist with live quotes, candlestick chart (EMA 20/50, ATR, entry/SL/TP lines), positions, risk-based order ticket, mandate limits, Akram trailing guard, session clock, economic calendar, journal, agent launcher. |
-| **Agents** | Six built-in agents modeled on the _Jinai gold trading agent_ manual: **Jinai — Gold Agent** (lead XAUUSD trader), **Market Analyst**, **News & Calendar Sentinel**, **Risk Manager**, **Execution Officer**, **Journal & Performance Coach**. Create your own, edit instructions, pick a model per agent, attach skills and MCP servers. |
+| **Agents** | Seven built-in agents modeled on the _Jinai gold trading agent_ manual: **Jinai — Gold Agent** (lead XAUUSD trader), **Market Analyst**, **News & Calendar Sentinel**, **Risk Manager**, **Execution Officer**, **Journal & Performance Coach**, **Quant Coach** (keeps training the playbook). Create your own, edit instructions, pick a model per agent, attach skills and MCP servers. |
 | **Mandate** | One place for the approved account, risk per trade, daily loss limit, max open risk, max lot, max spread, news blackout and exit policy. It is injected into every agent session. Three modes: _Analysis only_, _Simulation_ (paper), _Live execution_. |
 | **MetaTrader 5** | Guided connection to an MT5 MCP server (local Windows PC, remote VPS over streamable HTTP, or any custom MCP). Credentials are stored as secrets in the OS keychain, never in config files. |
 | **MCP** | Add any MCP server (news, data feeds, TradingView, databases…) from **MCP Servers** and attach it to agents. |
 | **Models** | Local: built-in local inference, Ollama, LM Studio, llama-swap, Lemonade… Cloud: OpenAI, Anthropic, Google, OpenRouter, DeepSeek, Groq, Mistral and ~50 more, or any OpenAI-compatible endpoint. |
-| **Trading skills** | On-demand playbooks shipped with the engine: `akram-law`, `risk-position-sizing`, `news-calendar-protocol`, `market-regime-analysis`, `gold-strategy-cards`, `mt5-execution-safety`, `trading-journal-reporting`. |
+| **Trained playbook** | [`trading-lab/`](trading-lab/README.md) (WealthLab) backtests the Jinai strategy cards on 9 years of one-minute gold data with real costs, keeps only what survives walk-forward validation, and serves it to the agents as the `gold-validated-playbook` skill plus MCP tools (setup scans, position sizing, Akram guard, backtests). It includes a guarded runner that forward-tests the playbook on an MT5 **demo** account. |
+| **Trading skills** | On-demand playbooks shipped with the engine: `gold-validated-playbook`, `akram-law`, `risk-position-sizing`, `news-calendar-protocol`, `market-regime-analysis`, `gold-strategy-cards`, `mt5-execution-safety`, `trading-journal-reporting`. |
 | **Simulation** | Without MT5 the dashboard runs a deterministic market simulator with a local paper account (SL/TP enforcement, history), so you can rehearse the workflow safely. |
 
 ## Safety model
@@ -90,12 +91,14 @@ ui/desktop/src/trading/                     trading domain: mandate, risk, sessi
 ui/desktop/src/components/dashboard/        Dashboard, Agents and Journal pages
 ui/desktop/src/components/trading/          chart, order ticket, risk panel, MT5 connection, editors
 ui/desktop/preview/                         browser-preview shim for UI work
+trading-lab/                                WealthLab: training, validation, demo runner, MCP server
 ```
 
 ## Roadmap
 
 * Deeper MT5 integration: saved agent setups (`mt5_saved_agent_preview`), pending-order management, trade history import.
-* Backtest agent using an MQL compile/backtest MCP.
+* Forward-test the trained playbook on the Headway demo account (`wealthlab demo`), then compare it with the backtest (`wealthlab review`).
+* Re-train on broker history when 4+ years of M1 are available; add a calendar feed for FOMC/CPI blackouts.
 * Signed WealthAgent releases and update feed.
 
 ## Credits & license
