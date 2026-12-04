@@ -208,7 +208,7 @@ impl AcpConnection {
             .start_live_delegation(&session_id, run_id.clone(), cancel_token.clone())
             .is_err()
         {
-            return Err("Goose is already working on a task.".into());
+            return Err("WealthAgent is already working on a task.".into());
         }
         let run_guard = ActiveRunDropGuard {
             services: Arc::clone(&self.services),
@@ -256,7 +256,7 @@ impl AcpConnection {
             Err(_) => {
                 self.clear_active_run(&session_id, &run_id).await;
                 let _ = Self::send_active_run_update(&cx, &acp_session_id, None);
-                return "Goose couldn't start the task.".into();
+                return "WealthAgent couldn't start the task.".into();
             }
         };
 
@@ -381,7 +381,7 @@ impl AcpConnection {
     async fn open_live_session(&self, session_id: &str) -> Result<(), String> {
         self.open_session(session_id)
             .await
-            .map_err(|_| "Goose could not activate the coding agent.".to_string())
+            .map_err(|_| "WealthAgent could not activate the agent.".to_string())
     }
 }
 

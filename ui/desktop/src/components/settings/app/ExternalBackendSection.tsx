@@ -15,7 +15,7 @@ const i18n = defineMessages({
   description: {
     id: 'externalBackendSection.description',
     defaultMessage:
-      'By default Goose starts a local backend. Use this to connect to an external ACP-compatible backend.',
+      'By default WealthAgent starts its built-in engine. Use this to connect to an external ACP-compatible backend.',
   },
   useExternalServer: {
     id: 'externalBackendSection.useExternalServer',
@@ -32,7 +32,7 @@ const i18n = defineMessages({
   serverUrlHelp: {
     id: 'externalBackendSection.serverUrlHelp',
     defaultMessage:
-      'Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base.',
+      'Enter the HTTP(S) base URL. WealthAgent checks /status and connects to /acp under this base.',
   },
   workingDir: {
     id: 'externalBackendSection.workingDir',
@@ -40,7 +40,7 @@ const i18n = defineMessages({
   },
   workingDirPlaceholder: {
     id: 'externalBackendSection.workingDirPlaceholder',
-    defaultMessage: '/home/goose/workspace',
+    defaultMessage: '/home/trader/workspace',
   },
   workingDirHelp: {
     id: 'externalBackendSection.workingDirHelp',
@@ -57,7 +57,7 @@ const i18n = defineMessages({
   },
   secretKeyHelp: {
     id: 'externalBackendSection.secretKeyHelp',
-    defaultMessage: 'The secret key configured on the external backend (GOOSE_SERVER__SECRET_KEY).',
+    defaultMessage: 'The secret key configured on the external backend (WEALTHAGENT_SERVER__SECRET_KEY).',
   },
   certFingerprint: {
     id: 'externalBackendSection.certFingerprint',

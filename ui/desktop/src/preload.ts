@@ -1,4 +1,5 @@
 import Electron, { contextBridge, ipcRenderer, webUtils } from 'electron';
+import type { LocalAiSettings, LocalAiState, LocalAiStatus, LocalModel } from './localAi/types';
 import type { AcpConnectionInfo } from './gooseServeLeaseRegistry';
 import { Recipe } from './recipe';
 import type { GooseApp } from './types/apps';
@@ -99,7 +100,23 @@ export interface CreateChatWindowOptions {
 }
 
 // Define the API types in a single place
+type LocalAiBridge = {
+  getState: () => Promise<LocalAiState>;
+  getLogs: () => Promise<string[]>;
+  saveSettings: (patch: Partial<LocalAiSettings>) => Promise<LocalAiState>;
+  chooseModelsDir: () => Promise<LocalAiState>;
+  chooseServerBinary: () => Promise<LocalAiState>;
+  openModelsDir: () => Promise<void>;
+  scan: () => Promise<LocalModel[]>;
+  start: (modelPath: string) => Promise<LocalAiState>;
+  stop: () => Promise<LocalAiState>;
+  connection: () => Promise<{ baseUrl: string; model: string; apiKey: string } | null>;
+  onStatus: (cb: (status: LocalAiStatus) => void) => () => void;
+  onLog: (cb: (lines: string[]) => void) => () => void;
+};
+
 type ElectronAPI = {
+  localAi: LocalAiBridge;
   platform: string;
   arch: string;
   reactReady: () => void;
@@ -194,7 +211,31 @@ type AppConfigAPI = {
   getAll: () => Record<string, unknown>;
 };
 
+const subscribe = <T>(channel: string, cb: (payload: T) => void) => {
+  const handler = (_event: Electron.IpcRendererEvent, payload: T) => cb(payload);
+  ipcRenderer.on(channel, handler);
+  return () => {
+    ipcRenderer.removeListener(channel, handler);
+  };
+};
+
+const localAiBridge: LocalAiBridge = {
+  getState: () => ipcRenderer.invoke('local-ai:get-state'),
+  getLogs: () => ipcRenderer.invoke('local-ai:get-logs'),
+  saveSettings: (patch) => ipcRenderer.invoke('local-ai:save-settings', patch),
+  chooseModelsDir: () => ipcRenderer.invoke('local-ai:choose-dir'),
+  chooseServerBinary: () => ipcRenderer.invoke('local-ai:choose-server-binary'),
+  openModelsDir: () => ipcRenderer.invoke('local-ai:open-dir'),
+  scan: () => ipcRenderer.invoke('local-ai:scan'),
+  start: (modelPath) => ipcRenderer.invoke('local-ai:start', modelPath),
+  stop: () => ipcRenderer.invoke('local-ai:stop'),
+  connection: () => ipcRenderer.invoke('local-ai:connection'),
+  onStatus: (cb) => subscribe<LocalAiStatus>('local-ai:status', cb),
+  onLog: (cb) => subscribe<string[]>('local-ai:log', cb),
+};
+
 const electronAPI: ElectronAPI = {
+  localAi: localAiBridge,
   platform: process.platform,
   arch: process.arch,
   reactReady: () => ipcRenderer.send('react-ready'),

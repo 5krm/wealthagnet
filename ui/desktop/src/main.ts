@@ -66,6 +66,20 @@ import {
   readSelectedRecipe,
 } from './desktopFileAccess';
 import { getWindowIconFilename } from './utils/windowIcon';
+import { autoStartLocalAi, registerLocalAi } from './localAi/ipc';
+import { prepareCoreEnvironment } from './brand/coreEnv';
+
+// Must run before anything reads the engine environment (appConfig, backend spawn).
+const coreEnv = prepareCoreEnvironment({
+  env: process.env,
+  userDataDir: app.getPath('userData'),
+  home: os.homedir(),
+  platform: process.platform,
+});
+console.log(
+  `[core] data folder: ${coreEnv.coreRoot}` +
+    (coreEnv.migratedFiles ? ` (migrated ${coreEnv.migratedFiles} files from 1.x)` : '')
+);
 
 const windowIconPath = path.join(__dirname, '../images', getWindowIconFilename(process.platform));
 
@@ -108,11 +122,11 @@ const MENU_TRANSLATIONS_ZH_CN: Record<string, string> = {
   'New Chat Window': '新建聊天窗口',
   'Open Directory...': '打开目录…',
   'Recent Directories': '最近的目录',
-  'Focus Goose Window': '聚焦 Goose 窗口',
+  'Focus WealthAgent Window': '聚焦 WealthAgent 窗口',
   'Quick Launcher': '快速启动器',
   'Always on Top': '窗口置顶',
   'Toggle Navigation': '切换导航',
-  'About Goose': '关于 Goose',
+  'About WealthAgent': '关于 WealthAgent',
   // Electron's default role-based labels we want to translate as well.
   // (The menu role itself still provides the correct behaviour; only the
   // display string is overridden.)
@@ -138,7 +152,7 @@ const MENU_TRANSLATIONS_ZH_CN: Record<string, string> = {
   'Bring All to Front': '全部置于最前',
   'Emoji & Symbols': '表情符号',
   'Start Dictation…': '开始听写…',
-  'Hide Goose': '隐藏 Goose',
+  'Hide WealthAgent': '隐藏 WealthAgent',
   'Hide Others': '隐藏其他',
   'Show All': '全部显示',
   Services: '服务',
@@ -420,13 +434,13 @@ if (process.env.ENABLE_PLAYWRIGHT) {
 // In production, register normally
 if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
   // Development mode - force registration
-  console.log('[Main] Development mode: Forcing protocol registration for goose://');
-  app.setAsDefaultProtocolClient('goose');
+  console.log('[Main] Development mode: Forcing protocol registration for wealthagent://');
+  app.setAsDefaultProtocolClient('wealthagent');
 
   if (process.platform === 'darwin') {
     try {
       // Reset the default handler to ensure dev version takes precedence
-      spawn('open', ['-a', process.execPath, '--args', '--reset-protocol-handler', 'goose'], {
+      spawn('open', ['-a', process.execPath, '--args', '--reset-protocol-handler', 'wealthagent'], {
         detached: true,
         stdio: 'ignore',
       });
@@ -436,7 +450,7 @@ if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
   }
 } else {
   // Production mode - normal registration
-  app.setAsDefaultProtocolClient('goose');
+  app.setAsDefaultProtocolClient('wealthagent');
 }
 
 // Apply single instance lock on Windows and Linux where it's needed for deep links
@@ -450,7 +464,7 @@ if (process.platform !== 'darwin') {
     app.quit();
   } else {
     app.on('second-instance', (_event, commandLine) => {
-      const protocolUrl = commandLine.find((arg) => arg.startsWith('goose://'));
+      const protocolUrl = commandLine.find((arg) => arg.startsWith('wealthagent://'));
       if (protocolUrl) {
         const parsedUrl = new URL(protocolUrl);
         // If it's a bot/recipe URL, reuse an existing window or open a new one
@@ -509,7 +523,7 @@ if (process.platform !== 'darwin') {
   }
 
   // Handle protocol URLs on Windows and Linux startup
-  const protocolUrl = process.argv.find((arg) => arg.startsWith('goose://'));
+  const protocolUrl = process.argv.find((arg) => arg.startsWith('wealthagent://'));
   if (protocolUrl) {
     app.whenReady().then(async () => {
       let parsedUrl: URL;
@@ -579,7 +593,7 @@ function getResumeSessionId(parsedUrl: URL): string | null {
 async function createResumeChatWindow(parsedUrl: URL, dir?: string): Promise<boolean> {
   const resumeSessionId = getResumeSessionId(parsedUrl);
   if (!resumeSessionId) {
-    log.warn('[Main] Ignoring goose://resume URL without a session id');
+    log.warn('[Main] Ignoring wealthagent://resume URL without a session id');
     return false;
   }
 
@@ -1172,7 +1186,7 @@ const createChat = async (
       if (!gooseServeResult.certFingerprint) {
         await gooseServeResult.cleanup();
         throw new Error(
-          'goose serve started with TLS but did not return a certificate fingerprint'
+          'Core engine started with TLS but did not return a certificate fingerprint'
         );
       }
 
@@ -1182,18 +1196,18 @@ const createChat = async (
         localCertificateTrust.trust.fingerprint !== localCertFingerprint
       ) {
         await gooseServeResult.cleanup();
-        throw new Error('goose serve TLS certificate fingerprint did not match readiness probe');
+        throw new Error('Core engine TLS certificate fingerprint did not match readiness probe');
       }
       localCertificateTrust.trust.fingerprint = localCertFingerprint;
     } catch (error) {
       localCertificateTrust.release();
-      log.error('goose serve failed to start', error);
+      log.error('core engine failed to start', error);
       dialog.showMessageBoxSync({
         type: 'error',
-        title: 'Goose Failed to Start',
+        title: 'WealthAgent Failed to Start',
         message: 'The backend server failed to start.',
         detail: [
-          'Backend: goose serve',
+          'Backend: WealthAgent core engine',
           'Readiness check: HTTPS GET /status',
           `Startup error:\n${errorMessage(error)}`,
         ].join('\n\n'),
@@ -2218,7 +2232,7 @@ ipcMain.handle('select-recipe-file', async (event) => {
   const pathRoot = appConfig.GOOSE_PATH_ROOT as string | undefined;
   const recipeDirectory = pathRoot
     ? path.join(pathRoot, 'config', 'recipes')
-    : path.join(os.homedir(), '.config', 'goose', 'recipes');
+    : path.join(app.getPath('userData'), 'core', 'config', 'recipes');
   let defaultPath = os.homedir();
   try {
     if ((await fs.stat(recipeDirectory)).isDirectory()) {
@@ -2669,7 +2683,7 @@ async function appMain() {
     if (shortcuts.focusWindow) {
       fileMenu.submenu.append(
         new MenuItem({
-          label: menuT('Focus Goose Window'),
+          label: menuT('Focus WealthAgent Window'),
           accelerator: shortcuts.focusWindow,
           click() {
             focusWindow();
@@ -2778,7 +2792,7 @@ async function appMain() {
 
       // Create the About Goose menu item with a submenu
       const aboutGooseMenuItem = new MenuItem({
-        label: menuT('About Goose'),
+        label: menuT('About WealthAgent'),
         submenu: Menu.buildFromTemplate([]), // Start with an empty submenu for About
       });
 
@@ -2962,6 +2976,10 @@ async function appMain() {
     event.returnValue = getConfiguredGooseLocale();
   });
 
+  // Local AI: embedded llama.cpp server (models folder, model picker, start/stop)
+  registerLocalAi((msg) => log.info(msg));
+  void autoStartLocalAi();
+
   ipcMain.handle('open-directory-in-explorer', async (_event, path: string) => {
     try {
       return !!(await shell.openPath(path));
@@ -3095,7 +3113,7 @@ app.whenReady().then(async () => {
   try {
     await appMain();
   } catch (error) {
-    dialog.showErrorBox('Goose Error', `Failed to create main window: ${error}`);
+    dialog.showErrorBox('WealthAgent Error', `Failed to create main window: ${error}`);
     app.quit();
   }
 });

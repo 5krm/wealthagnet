@@ -1,12 +1,16 @@
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 const { resolve } = require('path');
+const { existsSync } = require('fs');
 
 const isLinuxVulkanBuild = process.env.GOOSE_DESKTOP_LINUX_VARIANT === 'vulkan';
 
 let cfg = {
   asar: true,
-  extraResource: ['src/bin', 'src/images', 'src/app-update.yml'],
+  // src/llama holds the bundled llama.cpp server (Local AI); fetched by scripts/fetch-llama-server.sh
+  extraResource: ['src/bin', 'src/images', 'src/app-update.yml'].concat(
+    existsSync(resolve(__dirname, 'src/llama')) ? ['src/llama'] : []
+  ),
   icon: 'src/images/icon',
   // Windows specific configuration
   win32: {
@@ -19,8 +23,8 @@ let cfg = {
   // Protocol registration
   protocols: [
     {
-      name: 'GooseProtocol',
-      schemes: ['goose'],
+      name: 'WealthAgentProtocol',
+      schemes: ['wealthagent'],
     },
   ],
   // macOS Info.plist extensions for drag-and-drop support
@@ -73,8 +77,8 @@ module.exports = {
       name: '@electron-forge/publisher-github',
       config: {
         repository: {
-          owner: process.env.GITHUB_OWNER || 'aaif-goose',
-          name: process.env.GITHUB_REPO || 'goose',
+          owner: process.env.GITHUB_OWNER || '5krm',
+          name: process.env.GITHUB_REPO || 'wealthagnet',
         },
         prerelease: false,
         draft: true,
@@ -97,7 +101,7 @@ module.exports = {
       config: {
         name: 'WealthAgent',
         bin: 'WealthAgent',
-        maintainer: 'WealthAgent (based on goose by AAIF)',
+        maintainer: 'WealthAgent <support@wealthagent.ai>',
         homepage: 'https://github.com/5krm/wealthagnet',
         categories: ['Office', 'Finance'],
         desktopTemplate: './forge.deb.desktop',
@@ -113,7 +117,7 @@ module.exports = {
       config: {
         name: 'WealthAgent',
         bin: 'WealthAgent',
-        maintainer: 'WealthAgent (based on goose by AAIF)',
+        maintainer: 'WealthAgent <support@wealthagent.ai>',
         homepage: 'https://github.com/5krm/wealthagnet',
         categories: ['Office', 'Finance'],
         desktopTemplate: './forge.rpm.desktop',
@@ -130,7 +134,7 @@ module.exports = {
         options: {
           id: 'ai.wealthagent.WealthAgent',
           categories: ['Office', 'Finance'],
-          mimeType: ['x-scheme-handler/goose'],
+          mimeType: ['x-scheme-handler/wealthagent'],
           icon: {
             scalable: 'src/images/icon.svg',
             '512x512': 'src/images/icon-512.png',

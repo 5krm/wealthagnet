@@ -170,7 +170,7 @@ describe('ACP sessions', () => {
     );
 
     await acpNewSession('/tmp', undefined, {
-      recipeDeeplink: 'goose://recipe?url=example',
+      recipeDeeplink: 'wealthagent://recipe?url=example',
       recipeParameterScopeId: 'scope-1',
       scheduledJobId: 'daily-recipe',
     });
@@ -180,7 +180,7 @@ describe('ACP sessions', () => {
       mcpServers: [],
       _meta: {
         client: 'goose-desktop',
-        recipeDeeplink: 'goose://recipe?url=example',
+        recipeDeeplink: 'wealthagent://recipe?url=example',
         recipeParameterScopeId: 'scope-1',
         scheduledJobId: 'daily-recipe',
       },

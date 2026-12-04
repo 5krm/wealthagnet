@@ -1,6 +1,7 @@
 import {
   Bot,
   Clock,
+  Cpu,
   History,
   LayoutDashboard,
   MessageSquarePlus,
@@ -25,6 +26,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'agents', path: '/agents', label: 'Agents', icon: Bot },
   { id: 'home', path: '/', label: 'New Chat', icon: MessageSquarePlus },
   { id: 'journal', path: '/journal', label: 'Journal', icon: NotebookPen },
+  { id: 'localAi', path: '/local-ai', label: 'Local AI', icon: Cpu },
   { id: 'extensions', path: '/extensions', label: 'MCP Servers', icon: Plug },
   { id: 'scheduler', path: '/schedules', label: 'Automations', icon: Clock },
   { id: 'sessions', path: '/sessions', label: 'Session History', icon: History },
@@ -52,6 +54,10 @@ const navItemMessages = defineMessages({
   journal: {
     id: 'navigation.itemJournal',
     defaultMessage: 'Journal',
+  },
+  localAi: {
+    id: 'navigation.itemLocalAi',
+    defaultMessage: 'Local AI',
   },
   home: {
     id: 'navigation.itemHome',

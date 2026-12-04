@@ -77,7 +77,7 @@ export const AgentEditor: React.FC<{
       onClose={onClose}
       width="xl"
       title={draft.builtin ? `Edit ${draft.name}` : draft.name || 'New agent'}
-      subtitle="Agents become goose recipes: instructions + your mandate + the tools you attach here."
+      subtitle="Agents become WealthAgent recipes: instructions + your mandate + the tools you attach here."
       footer={
         <>
           {draft.builtin && onReset && (

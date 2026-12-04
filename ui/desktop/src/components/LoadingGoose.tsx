@@ -1,6 +1,6 @@
 import GooseLogo from './GooseLogo';
 import AnimatedIcons from './AnimatedIcons';
-import FlyingBird from './FlyingBird';
+import { WealthAgentLogo } from './trading/ui';
 import { ChatState } from '../types/chatState';
 import { defineMessages, useIntl } from '../i18n';
 
@@ -40,16 +40,26 @@ const i18n = defineMessages({
   },
 });
 
+/** WealthAgent mark with a soft gold pulse, used while the agent works. */
+const WealthPulse = ({ fast = false }: { fast?: boolean }) => (
+  <span className="relative inline-flex h-4 w-4 flex-shrink-0 items-center justify-center">
+    <span
+      className={`absolute inset-0 rounded-full bg-gold-400/30 ${fast ? 'animate-ping' : 'animate-pulse'}`}
+    />
+    <WealthAgentLogo className="relative h-4 w-4" />
+  </span>
+);
+
 const STATE_ICONS: Record<ChatState, React.ReactNode> = {
-  [ChatState.LoadingConversation]: <AnimatedIcons className="flex-shrink-0" cycleInterval={600} />,
-  [ChatState.Thinking]: <AnimatedIcons className="flex-shrink-0" cycleInterval={600} />,
-  [ChatState.Streaming]: <FlyingBird className="flex-shrink-0" cycleInterval={150} />,
+  [ChatState.LoadingConversation]: <WealthPulse />,
+  [ChatState.Thinking]: <WealthPulse />,
+  [ChatState.Streaming]: <WealthPulse fast />,
   [ChatState.WaitingForUserInput]: (
     <AnimatedIcons className="flex-shrink-0" cycleInterval={600} variant="waiting" />
   ),
-  [ChatState.Compacting]: <AnimatedIcons className="flex-shrink-0" cycleInterval={600} />,
+  [ChatState.Compacting]: <WealthPulse />,
   [ChatState.Idle]: <GooseLogo size="small" hover={false} />,
-  [ChatState.RestartingAgent]: <AnimatedIcons className="flex-shrink-0" cycleInterval={600} />,
+  [ChatState.RestartingAgent]: <WealthPulse />,
 };
 
 const STATE_MESSAGE_KEYS: Record<ChatState, keyof typeof i18n> = {

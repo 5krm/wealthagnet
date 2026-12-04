@@ -18,7 +18,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "MCPサーバーのアプリケーションと、goose自身が作成したアプリです。チャット画面で新しいアプリの作成を依頼すると、ここに表示されます。"
+    "defaultMessage": "MCPサーバーのアプリケーションと、WealthAgent自身が作成したアプリです。チャット画面で新しいアプリの作成を依頼すると、ここに表示されます。"
   },
   "appsView.errorLoading": {
     "defaultMessage": "アプリの読み込みエラー: {error}"
@@ -36,7 +36,7 @@
     "defaultMessage": "アプリを読み込み中..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "チャットを開き、欲しいアプリをgooseに依頼してください。gooseが作成したアプリがここに表示されます。誰かから共有されたアプリがある場合は、上のボタンでインポートできます。"
+    "defaultMessage": "チャットを開き、欲しいアプリをWealthAgentに依頼してください。WealthAgentが作成したアプリがここに表示されます。誰かから共有されたアプリがある場合は、上のボタンでインポートできます。"
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "利用可能なアプリはありません"
@@ -75,7 +75,7 @@
     "defaultMessage": "認証情報を削除しました"
   },
   "authSettings.description": {
-    "defaultMessage": "gooseがローカルに保存したプロバイダー認証情報を管理します。"
+    "defaultMessage": "WealthAgentがローカルに保存したプロバイダー認証情報を管理します。"
   },
   "authSettings.empty": {
     "defaultMessage": "ローカルに保存されたプロバイダー認証情報は見つかりませんでした。"
@@ -162,10 +162,10 @@
     "defaultMessage": "起動"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "クリックしてGooseにフォーカスを戻します。"
+    "defaultMessage": "クリックしてWealthAgentにフォーカスを戻します。"
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Gooseがタスクを完了しました。"
+    "defaultMessage": "WealthAgentがタスクを完了しました。"
   },
   "chatInput.dictationError": {
     "defaultMessage": "音声入力エラー"
@@ -213,13 +213,13 @@
     "defaultMessage": "画像の保存を待機中..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Gooseがツールや拡張機能とどのようにやり取りするかを設定します"
+    "defaultMessage": "WealthAgentがツールや拡張機能とどのようにやり取りするかを設定します"
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "モード"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Gooseの回答の形式とスタイルを選択します"
+    "defaultMessage": "WealthAgentの回答の形式とスタイルを選択します"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "回答スタイル"
@@ -240,10 +240,10 @@
     "defaultMessage": "設定エディター"
   },
   "configSettings.description": {
-    "defaultMessage": "gooseの設定を編集します"
+    "defaultMessage": "WealthAgentの設定を編集します"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "gooseの設定を編集します（{provider} の現在の設定）"
+    "defaultMessage": "WealthAgentの設定を編集します（{provider} の現在の設定）"
   },
   "configSettings.done": {
     "defaultMessage": "完了"
@@ -315,7 +315,7 @@
     "defaultMessage": "最大ターン数"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Gooseがユーザー入力を求めるまでのエージェントの最大ターン数"
+    "defaultMessage": "WealthAgentがユーザー入力を求めるまでのエージェントの最大ターン数"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "{model} のコストデータは利用できません（入力 {inputTokens} トークン、出力 {outputTokens} トークン）"
@@ -771,7 +771,7 @@
     "defaultMessage": "{name}の設定を編集"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "gooseを始めましょう！"
+    "defaultMessage": "WealthAgentを始めましょう！"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "APIホスト"
@@ -912,7 +912,7 @@
     "defaultMessage": "Enter path"
   },
   "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
+    "defaultMessage": "Enter an absolute path (e.g. /home/trader/workspace)"
   },
   "dirSwitcher.enterPathInvalid": {
     "defaultMessage": "Working directory must be an absolute path"
@@ -1014,7 +1014,7 @@
     "defaultMessage": "エラーが発生しました。"
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Goose v{version}でエラーが発生しました。"
+    "defaultMessage": "WealthAgent v{version}でエラーが発生しました。"
   },
   "errorBoundary.heading": {
     "defaultMessage": "ガァ！"
@@ -1098,7 +1098,7 @@
     "defaultMessage": "OK"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the GOOSE_ALLOWLIST configuration."
+    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the WEALTHAGENT_ALLOWLIST configuration."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extension Policy Unavailable"
@@ -1203,7 +1203,7 @@
     "defaultMessage": "ここで有効にした拡張機能は、新しいチャットのデフォルトとして使用されます。チャット中にアクティブな拡張機能を切り替えることもできます。"
   },
   "extensionsView.description": {
-    "defaultMessage": "これらの拡張機能は Model Context Protocol（MCP）を使用します。Prompts、Resources、Tools の3つの主要コンポーネントで Goose の機能を拡張できます。検索するには {searchShortcut}。"
+    "defaultMessage": "これらの拡張機能は Model Context Protocol（MCP）を使用します。Prompts、Resources、Tools の3つの主要コンポーネントで WealthAgent の機能を拡張できます。検索するには {searchShortcut}。"
   },
   "extensionsView.heading": {
     "defaultMessage": "拡張機能"
@@ -1221,19 +1221,19 @@
     "defaultMessage": "AA:BB:CC:... または sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "デフォルトでは goose がサーバーを起動します。外部の goose サーバーに接続する場合に使用してください。"
+    "defaultMessage": "デフォルトでは WealthAgent がサーバーを起動します。外部の WealthAgent サーバーに接続する場合に使用してください。"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "変更を有効にするには Goose の再起動が必要です。新しいチャットウィンドウは外部サーバーに接続します。"
+    "defaultMessage": "変更を有効にするには WealthAgent の再起動が必要です。新しいチャットウィンドウは外部サーバーに接続します。"
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "シークレットキー"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "Goose サーバーに設定されたシークレットキー（GOOSE_SERVER__SECRET_KEY）"
+    "defaultMessage": "WealthAgent サーバーに設定されたシークレットキー（WEALTHAGENT_SERVER__SECRET_KEY）"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "サーバーのシークレットキーを入力"
@@ -1242,10 +1242,10 @@
     "defaultMessage": "サーバーURL"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. WealthAgent checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Goose Server"
+    "defaultMessage": "WealthAgent Server"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1260,7 +1260,7 @@
     "defaultMessage": "外部サーバーを使用"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "別の場所で実行中の goose サーバーに接続します（アプリの再起動が必要）"
+    "defaultMessage": "別の場所で実行中の WealthAgent サーバーに接続します（アプリの再起動が必要）"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "リモート作業ディレクトリ（任意）"
@@ -1269,7 +1269,7 @@
     "defaultMessage": "外部バックエンド上の絶対パスです。空欄の場合はローカルの作業ディレクトリを送信します。"
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/trader/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "外部バックエンドに接続している場合、添付できるのは画像のみです"
@@ -1335,7 +1335,7 @@
     "defaultMessage": "プロジェクトヒント（.goosehints）"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Gooseに聞く"
+    "defaultMessage": "WealthAgentに聞く"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "詳細を折りたたむ"
@@ -1455,7 +1455,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "goose画像"
+    "defaultMessage": "WealthAgent画像"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "クリックして折りたたむ"
@@ -1470,10 +1470,10 @@
     "defaultMessage": "キャンセル"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "goose://recipe?config= で始まるレシピのディープリンクを貼り付けてください"
+    "defaultMessage": "wealthagent://recipe?config= で始まるレシピのディープリンクを貼り付けてください"
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "goose://recipe?config=... のディープリンクをここに貼り付け"
+    "defaultMessage": "wealthagent://recipe?config=... のディープリンクをここに貼り付け"
   },
   "importRecipeForm.example": {
     "defaultMessage": "例"
@@ -1503,7 +1503,7 @@
     "defaultMessage": "レシピファイル"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "レシピファイルを goose インターフェースに追加する前に、必ず内容を確認してください。"
+    "defaultMessage": "レシピファイルを WealthAgent インターフェースに追加する前に、必ず内容を確認してください。"
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "YAML または JSON ファイルはこの構造に従う必要があります。必須フィールドは title、description、および instructions または prompt です。"
@@ -1614,13 +1614,13 @@
     "defaultMessage": "アプリケーションショートカット"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Gooseがアクティブなときに有効なショートカット"
+    "defaultMessage": "WealthAgentがアクティブなときに有効なショートカット"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "グローバルショートカット"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Gooseにフォーカスがなくても、システム全体で有効なショートカット"
+    "defaultMessage": "WealthAgentにフォーカスがなくても、システム全体で有効なショートカット"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "検索ショートカット"
@@ -1662,10 +1662,10 @@
     "defaultMessage": "前を検索"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "どこからでもGooseウィンドウを前面に表示"
+    "defaultMessage": "どこからでもWealthAgentウィンドウを前面に表示"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Gooseウィンドウにフォーカス"
+    "defaultMessage": "WealthAgentウィンドウにフォーカス"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "読み込み中..."
@@ -1677,7 +1677,7 @@
     "defaultMessage": "新規チャット"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "新しいGooseウィンドウを開く"
+    "defaultMessage": "新しいWealthAgentウィンドウを開く"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "新規チャットウィンドウ"
@@ -1716,7 +1716,7 @@
     "defaultMessage": "デフォルトに戻す"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "アプリケーションショートカット（新規チャット、設定など）の変更を反映するには、Gooseの再起動が必要です。グローバルショートカット（ウィンドウにフォーカス、クイックランチャー）はすぐに有効になります。"
+    "defaultMessage": "アプリケーションショートカット（新規チャット、設定など）の変更を反映するには、WealthAgentの再起動が必要です。グローバルショートカット（ウィンドウにフォーカス、クイックランチャー）はすぐに有効になります。"
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "再起動が必要です"
@@ -1746,7 +1746,7 @@
     "defaultMessage": "ナビゲーションを切り替え"
   },
   "launcher.placeholder": {
-    "defaultMessage": "gooseに何でも聞いて..."
+    "defaultMessage": "WealthAgentに何でも聞いて..."
   },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
@@ -1773,16 +1773,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Goose とリアルタイムで音声会話します"
+    "defaultMessage": "WealthAgent とリアルタイムで音声会話します"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "ライブ音声"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "gooseが会話を圧縮しています..."
+    "defaultMessage": "WealthAgentが会話を圧縮しています..."
   },
   "loadingGoose.idle": {
-    "defaultMessage": "gooseが処理中です…"
+    "defaultMessage": "WealthAgentが処理中です…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "会話を読み込み中..."
@@ -1791,13 +1791,13 @@
     "defaultMessage": "セッションを再起動中..."
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "gooseが処理中です…"
+    "defaultMessage": "WealthAgentが処理中です…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "gooseが考えています…"
+    "defaultMessage": "WealthAgentが考えています…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "gooseが待機中です…"
+    "defaultMessage": "WealthAgentが待機中です…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "このモデルを削除しますか？後で再ダウンロードできます。"
@@ -2378,6 +2378,9 @@
   "navigation.itemJournal": {
     "defaultMessage": "ジャーナル"
   },
+  "navigation.itemLocalAi": {
+    "defaultMessage": "ローカルAI"
+  },
   "navigation.itemMcpServers": {
     "defaultMessage": "MCPサーバー"
   },
@@ -2442,7 +2445,7 @@
     "defaultMessage": "サーバーの起動中、または一時的に利用できない可能性があります。"
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "gooseサーバーに接続できません"
+    "defaultMessage": "WealthAgentサーバーに接続できません"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "再試行"
@@ -2451,10 +2454,10 @@
     "defaultMessage": "ローカルAIエージェントです。始めるにはAIモデルプロバイダーに接続してください。"
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "gooseへようこそ"
+    "defaultMessage": "WealthAgentへようこそ"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "gooseを使い始める準備ができました。"
+    "defaultMessage": "WealthAgentを使い始める準備ができました。"
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "{providerName}に接続しました"
@@ -2469,7 +2472,7 @@
     "defaultMessage": "ローカルモデルの準備ができました"
   },
   "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "匿名の使用データはgooseの改善に役立ちます。会話、コード、個人データは収集しません。"
+    "defaultMessage": "匿名の使用データはWealthAgentの改善に役立ちます。会話、コード、個人データは収集しません。"
   },
   "onboardingSuccess.privacyTitle": {
     "defaultMessage": "プライバシー"
@@ -2637,10 +2640,10 @@
     "defaultMessage": "セッション指標（時間、やり取り数、トークン使用量）"
   },
   "privacyInfoModal.collectVersion": {
-    "defaultMessage": "gooseのバージョンとインストール方法"
+    "defaultMessage": "WealthAgentのバージョンとインストール方法"
   },
   "privacyInfoModal.description": {
-    "defaultMessage": "匿名の使用データは、gooseの利用状況を把握し、改善点を見つけるのに役立ちます。"
+    "defaultMessage": "匿名の使用データは、WealthAgentの利用状況を把握し、改善点を見つけるのに役立ちます。"
   },
   "privacyInfoModal.neverCollect": {
     "defaultMessage": "会話、コード、ツール引数、エラーメッセージ、個人データは一切収集しません。この設定はいつでも設定で変更できます。"
@@ -2712,7 +2715,7 @@
     "defaultMessage": "プロンプトの保存に失敗しました"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "さまざまなコンテキストでのgooseの動作を定義するプロンプトをカスタマイズできます。これらのプロンプトはJinja2テンプレート構文を使用します。テンプレート変数を変更する際は、誤った変更により機能が壊れる可能性があるため注意してください。改善案はコミュニティで共有してください。"
+    "defaultMessage": "さまざまなコンテキストでのWealthAgentの動作を定義するプロンプトをカスタマイズできます。これらのプロンプトはJinja2テンプレート構文を使用します。テンプレート変数を変更する際は、誤った変更により機能が壊れる可能性があるため注意してください。改善案はコミュニティで共有してください。"
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "プロンプト編集"
@@ -2802,7 +2805,7 @@
     "defaultMessage": "サインイン中..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "gooseと連携するには、このプロバイダーのAPIキーを追加してください"
+    "defaultMessage": "WealthAgentと連携するには、このプロバイダーのAPIキーを追加してください"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "ログインを完了するためにブラウザーウィンドウが開きます。"
@@ -2838,7 +2841,7 @@
     "defaultMessage": "エラー"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "このプロバイダーはgooseの外部で設定します。次の手順に従ってください:"
+    "defaultMessage": "このプロバイダーはWealthAgentの外部で設定します。次の手順に従ってください:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "戻る"
@@ -2922,7 +2925,7 @@
     "defaultMessage": "プロバイダーを読み込み中..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "gooseを始めるにはAIモデルプロバイダーを選択してください。各プロバイダーで生成したAPIキーが必要です。APIキーは暗号化され、ローカルに保存されます。プロバイダーは設定からいつでも変更できます。"
+    "defaultMessage": "WealthAgentを始めるにはAIモデルプロバイダーを選択してください。各プロバイダーで生成したAPIキーが必要です。APIキーは暗号化され、ローカルに保存されます。プロバイダーは設定からいつでも変更できます。"
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "その他のプロバイダー"
@@ -3495,7 +3498,7 @@
     "defaultMessage": "ディープリンク"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "goose://recipe リンクをここに貼り付け..."
+    "defaultMessage": "wealthagent://recipe リンクをここに貼り付け..."
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "スケジュールを編集"
@@ -3510,7 +3513,7 @@
     "defaultMessage": "選択したファイルを読み取れませんでした。"
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "無効なディープリンクです。goose://recipe リンクを使用してください。"
+    "defaultMessage": "無効なディープリンクです。wealthagent://recipe リンクを使用してください。"
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "無効なファイル形式です。YAMLファイル（.yaml または .yml）を選択してください"
@@ -3852,7 +3855,7 @@
     "defaultMessage": "チャット履歴"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Gooseとの過去の会話を表示・検索できます。{shortcut}で検索。"
+    "defaultMessage": "WealthAgentとの過去の会話を表示・検索できます。{shortcut}で検索。"
   },
   "sessions.close": {
     "defaultMessage": "閉じる"
@@ -3945,7 +3948,7 @@
     "defaultMessage": "セッションの説明を更新しました"
   },
   "settings.appearance.description": {
-    "defaultMessage": "システム上でのgooseの表示を設定します"
+    "defaultMessage": "システム上でのWealthAgentの表示を設定します"
   },
   "settings.appearance.title": {
     "defaultMessage": "外観"
@@ -3960,13 +3963,13 @@
     "defaultMessage": "コスト管理"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Dockにgooseを表示します"
+    "defaultMessage": "DockにWealthAgentを表示します"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Dockアイコン"
   },
   "settings.help.description": {
-    "defaultMessage": "問題の報告や新機能のリクエストでgooseの改善にご協力ください"
+    "defaultMessage": "問題の報告や新機能のリクエストでWealthAgentの改善にご協力ください"
   },
   "settings.help.reportBug": {
     "defaultMessage": "バグを報告"
@@ -3978,7 +3981,7 @@
     "defaultMessage": "ヘルプとフィードバック"
   },
   "settings.language.description": {
-    "defaultMessage": "goose の表示言語を選択"
+    "defaultMessage": "WealthAgent の表示言語を選択"
   },
   "settings.language.dutch": {
     "defaultMessage": "オランダ語"
@@ -4038,7 +4041,7 @@
     "defaultMessage": "中国語（繁体字）"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "メニューバーにgooseを表示します"
+    "defaultMessage": "メニューバーにWealthAgentを表示します"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "メニューバーアイコン"
@@ -4059,7 +4062,7 @@
     "defaultMessage": "「通知」をクリック"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "アプリ一覧でgooseを見つけて選択"
+    "defaultMessage": "アプリ一覧でWealthAgentを見つけて選択"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "通知を有効にし、必要に応じて設定を調整"
@@ -4077,7 +4080,7 @@
     "defaultMessage": "システム > 通知に移動"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "アプリ一覧でgooseを見つけて選択"
+    "defaultMessage": "アプリ一覧でWealthAgentを見つけて選択"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "通知をオンにし、必要に応じて設定を調整"
@@ -4086,7 +4089,7 @@
     "defaultMessage": "設定を開く"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "ウィンドウがバックグラウンドにある間にGooseがタスクを完了したら通知します"
+    "defaultMessage": "ウィンドウがバックグラウンドにある間にWealthAgentがタスクを完了したら通知します"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "タスク完了通知"
@@ -4095,19 +4098,19 @@
     "defaultMessage": "通知"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "gooseがタスクを実行中はコンピューターがスリープしないようにします（画面はロックされる場合があります）"
+    "defaultMessage": "WealthAgentがタスクを実行中はコンピューターがスリープしないようにします（画面はロックされる場合があります）"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "スリープを防止"
   },
   "settings.theme.description": {
-    "defaultMessage": "gooseの見た目と操作感をカスタマイズします"
+    "defaultMessage": "WealthAgentの見た目と操作感をカスタマイズします"
   },
   "settings.theme.title": {
     "defaultMessage": "テーマ"
   },
   "settings.updates.description": {
-    "defaultMessage": "gooseを最新の状態に保つため、アップデートを確認してインストールします"
+    "defaultMessage": "WealthAgentを最新の状態に保つため、アップデートを確認してインストールします"
   },
   "settings.updates.title": {
     "defaultMessage": "アップデート"
@@ -4188,7 +4191,7 @@
     "defaultMessage": "一致するスキルが見つかりません"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "スキルは ~/.config/agents/skills/、.goose/skills/、またはその他の対応ディレクトリ内の SKILL.md ファイルから読み込まれます。"
+    "defaultMessage": "スキルは ~/.config/agents/skills/、.agents/skills/、またはその他の対応ディレクトリ内の SKILL.md ファイルから読み込まれます。"
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "スキルがインストールされていません"
@@ -4197,7 +4200,7 @@
     "defaultMessage": "スキルを検索..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Gooseの機能を拡張するインストール済みスキルを表示します。{shortcut}で検索。"
+    "defaultMessage": "WealthAgentの機能を拡張するインストール済みスキルを表示します。{shortcut}で検索。"
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "スキル"
@@ -4446,10 +4449,10 @@
     "defaultMessage": "別のプロバイダーを使用"
   },
   "telemetryConsentPrompt.description": {
-    "defaultMessage": "gooseの改善のため、匿名の使用状況データを共有しますか？会話、コード、個人データは一切収集しません。"
+    "defaultMessage": "WealthAgentの改善のため、匿名の使用状況データを共有しますか？会話、コード、個人データは一切収集しません。"
   },
   "telemetryConsentPrompt.heading": {
-    "defaultMessage": "gooseの改善に協力"
+    "defaultMessage": "WealthAgentの改善に協力"
   },
   "telemetryConsentPrompt.learnMore": {
     "defaultMessage": "詳しく見る"
@@ -4476,7 +4479,7 @@
     "defaultMessage": "プライバシー"
   },
   "telemetrySettings.toggleDescription": {
-    "defaultMessage": "gooseの改善のため、匿名の使用統計を共有します。"
+    "defaultMessage": "WealthAgentの改善のため、匿名の使用統計を共有します。"
   },
   "telemetrySettings.toggleLabel": {
     "defaultMessage": "匿名の使用状況データ"
@@ -4557,13 +4560,13 @@
     "defaultMessage": "{toolName}の実行を許可しますか？"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Gooseが{toolName}を実行しようとしています。許可しますか？"
+    "defaultMessage": "WealthAgentが{toolName}を実行しようとしています。許可しますか？"
   },
   "updateSection.autoDownload": {
     "defaultMessage": "アップデートはバックグラウンドで自動的にダウンロードされます。"
   },
   "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "自動ダウンロードは GOOSE_DISABLE_AUTO_DOWNLOAD 環境変数によって無効になっています。"
+    "defaultMessage": "自動ダウンロードは WEALTHAGENT_DISABLE_AUTO_DOWNLOAD 環境変数によって無効になっています。"
   },
   "updateSection.autoDownloadDisabledNote": {
     "defaultMessage": "自動ダウンロードは無効です。手動でダウンロードするには「今すぐダウンロード」をクリックしてください。"
@@ -4581,7 +4584,7 @@
     "defaultMessage": "アップデートの自動ダウンロードを無効にする"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "有効にすると、Goose は新しいバージョンを通知しますが、自動的にはダウンロードしません。"
+    "defaultMessage": "有効にすると、WealthAgent は新しいバージョンを通知しますが、自動的にはダウンロードしません。"
   },
   "updateSection.downloadNow": {
     "defaultMessage": "今すぐダウンロード"
@@ -4857,7 +4860,7 @@
     "defaultMessage": "エージェントループ"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} は独自の会話履歴を保持し、goose からは最新のプロンプトのみを受け取るため、内訳を表示するリクエストはありません。"
+    "defaultMessage": "{provider} は独自の会話履歴を保持し、WealthAgent からは最新のプロンプトのみを受け取るため、内訳を表示するリクエストはありません。"
   },
   "contextXray.autoCompactionPending": {
     "defaultMessage": "自動コンパクション閾値を超えています。次のリクエストを送信する前に会話がコンパクションされます。"

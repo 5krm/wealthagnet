@@ -43,7 +43,7 @@ const i18n = defineMessages({
   policyErrorMessage: {
     id: 'extensionInstallModal.policyErrorMessage',
     defaultMessage:
-      'The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available.\n\nContact your administrator to check the GOOSE_ALLOWLIST configuration.',
+      'The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available.\n\nContact your administrator to check the WEALTHAGENT_ALLOWLIST configuration.',
   },
   untrustedTitle: {
     id: 'extensionInstallModal.untrustedTitle',

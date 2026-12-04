@@ -12,7 +12,6 @@ import {
 } from './acp/errors';
 import { toast, ToastContainer } from 'react-toastify';
 import AnnouncementModal from './components/AnnouncementModal';
-import TelemetryConsentPrompt from './components/TelemetryConsentPrompt';
 import OnboardingGuard from './components/onboarding/OnboardingGuard';
 import { createSession } from './sessions';
 import { acpListSessions, acpDeleteSession, acpGetSessionListItem } from './acp/sessions';
@@ -49,6 +48,7 @@ import AppsView from './components/apps/AppsView';
 import DashboardView from './components/dashboard/DashboardView';
 import AgentsView from './components/dashboard/AgentsView';
 import JournalView from './components/dashboard/JournalView';
+import LocalAiView from './components/dashboard/LocalAiView';
 import StandaloneAppView from './components/apps/StandaloneAppView';
 import { View, ViewOptions } from './utils/navigationUtils';
 
@@ -710,6 +710,7 @@ export function AppInner() {
               <Route path="dashboard" element={<DashboardView />} />
               <Route path="agents" element={<AgentsView />} />
               <Route path="journal" element={<JournalView />} />
+              <Route path="local-ai" element={<LocalAiView />} />
               <Route path="settings" element={<SettingsRoute />} />
               <Route
                 path="extensions"
@@ -742,7 +743,6 @@ export default function App() {
             <AppInner />
           </HashRouter>
           <AnnouncementModal />
-          <TelemetryConsentPrompt />
         </ModelAndProviderProvider>
       </FeaturesProvider>
     </ThemeProvider>

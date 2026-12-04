@@ -228,7 +228,7 @@ fn scan_goose_config_candidate(path: &Path) -> Option<OnboardingImportCandidate>
         .unwrap_or_default();
 
     if counts.sessions > 0 {
-        warnings.push("Sessions are already shared through Goose's data store.".to_string());
+        warnings.push("Sessions are already shared through WealthAgent's data store.".to_string());
     }
 
     Some(OnboardingImportCandidate {

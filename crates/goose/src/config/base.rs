@@ -29,7 +29,10 @@ fn secrets_lock_path(path: &Path) -> PathBuf {
 }
 
 #[cfg(feature = "system-keyring")]
-const KEYRING_SERVICE: &str = "goose";
+const KEYRING_SERVICE: &str = "WealthAgent";
+/// Service name used by builds before 2.0; read once so existing API keys survive the rename.
+#[cfg(feature = "system-keyring")]
+const LEGACY_KEYRING_SERVICE: &str = "goose";
 #[cfg(feature = "system-keyring")]
 const KEYRING_USERNAME: &str = "secrets";
 pub const CONFIG_YAML_NAME: &str = "config.yaml";
@@ -1025,6 +1028,15 @@ impl Config {
                         if msg.contains("No entry found")
                             || msg.contains("No matching entry found") =>
                     {
+                        if service == KEYRING_SERVICE {
+                            if let Ok(content) = Self::get_keyring_entry(LEGACY_KEYRING_SERVICE)
+                                .and_then(|entry| entry.get_password())
+                            {
+                                if let Ok(values) = serde_json::from_str(&content) {
+                                    return Ok(values);
+                                }
+                            }
+                        }
                         self.fallback_to_file_storage()
                     }
                     Err(e) => Err(e),

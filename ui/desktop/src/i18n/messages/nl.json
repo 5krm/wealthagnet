@@ -39,7 +39,7 @@
     "defaultMessage": "\"{name}\" verwijderen? Dit kun je niet terugdraaien."
   },
   "appsView.description": {
-    "defaultMessage": "Apps uit je MCP-servers en apps die goose zelf heeft gebouwd. Je kunt in de chat om een nieuwe app vragen; die verschijnt dan hier."
+    "defaultMessage": "Apps uit je MCP-servers en apps die WealthAgent zelf heeft gebouwd. Je kunt in de chat om een nieuwe app vragen; die verschijnt dan hier."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Apps laden mislukt: {error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "Bezig met laden van apps..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Open een chat en vraag goose om de app die je wilt. Hij kan er een voor je bouwen en die komt hier te staan. Of importeer met de knop hierboven een app die iemand met je heeft gedeeld."
+    "defaultMessage": "Open een chat en vraag WealthAgent om de app die je wilt. Hij kan er een voor je bouwen en die komt hier te staan. Of importeer met de knop hierboven een app die iemand met je heeft gedeeld."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Geen apps beschikbaar"
@@ -96,7 +96,7 @@
     "defaultMessage": "Inloggegevens verwijderd"
   },
   "authSettings.description": {
-    "defaultMessage": "Beheer de providergegevens die goose lokaal bewaart."
+    "defaultMessage": "Beheer de providergegevens die WealthAgent lokaal bewaart."
   },
   "authSettings.empty": {
     "defaultMessage": "Er zijn lokaal geen providergegevens gevonden."
@@ -183,10 +183,10 @@
     "defaultMessage": "Starten"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Klik hier om Goose weer naar voren te halen."
+    "defaultMessage": "Klik hier om WealthAgent weer naar voren te halen."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose is klaar met de taak."
+    "defaultMessage": "WealthAgent is klaar met de taak."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Fout bij dicteren"
@@ -234,13 +234,13 @@
     "defaultMessage": "Wachten tot de afbeeldingen zijn opgeslagen..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Kies de modus die Goose standaard gebruikt voor nieuwe sessies. Bestaande sessies houden hun huidige modus."
+    "defaultMessage": "Kies de modus die WealthAgent standaard gebruikt voor nieuwe sessies. Bestaande sessies houden hun huidige modus."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Standaardmodus"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Kies hoe Goose zijn antwoorden opmaakt"
+    "defaultMessage": "Kies hoe WealthAgent zijn antwoorden opmaakt"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Antwoordstijlen"
@@ -261,10 +261,10 @@
     "defaultMessage": "Configuratie-editor"
   },
   "configSettings.description": {
-    "defaultMessage": "Pas je goose-configuratie aan"
+    "defaultMessage": "Pas je WealthAgent-configuratie aan"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Pas je goose-configuratie aan (huidige instellingen voor {provider})"
+    "defaultMessage": "Pas je WealthAgent-configuratie aan (huidige instellingen voor {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Klaar"
@@ -297,7 +297,7 @@
     "defaultMessage": "Annuleren"
   },
   "configureApproveMode.description": {
-    "defaultMessage": "Je kunt elke toolaanvraag laten goedkeuren, of goose laten bepalen welke acties aandacht nodig hebben"
+    "defaultMessage": "Je kunt elke toolaanvraag laten goedkeuren, of WealthAgent laten bepalen welke acties aandacht nodig hebben"
   },
   "configureApproveMode.manualApproval": {
     "defaultMessage": "Handmatig goedkeuren"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · contextvenster van {limit} tokens"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} houdt zelf de gespreksgeschiedenis bij en krijgt van goose alleen de laatste prompt. Er is dus geen verzoek om uit te splitsen."
+    "defaultMessage": "{provider} houdt zelf de gespreksgeschiedenis bij en krijgt van WealthAgent alleen de laatste prompt. Er is dus geen verzoek om uit te splitsen."
   },
   "contextXray.refresh": {
     "defaultMessage": "Verversen"
@@ -393,7 +393,7 @@
     "defaultMessage": "Max. aantal rondes"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Hoeveel rondes de agent mag doen voordat Goose je om input vraagt"
+    "defaultMessage": "Hoeveel rondes de agent mag doen voordat WealthAgent je om input vraagt"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Geen kostengegevens voor {model} ({inputTokens} in, {outputTokens} uit)"
@@ -849,7 +849,7 @@
     "defaultMessage": "Instellingen van {name} bewerken"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Ga aan de slag met goose!"
+    "defaultMessage": "Ga aan de slag met WealthAgent!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API-host"
@@ -993,7 +993,7 @@
     "defaultMessage": "De werkmap moet een absoluut pad zijn"
   },
   "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Vul een absoluut pad in (bijv. /home/goose/workspace)"
+    "defaultMessage": "Vul een absoluut pad in (bijv. /home/trader/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "Werkmap wijzigen mislukt"
@@ -1068,7 +1068,7 @@
     "defaultMessage": "Er is iets fout gegaan."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Er is iets fout gegaan in Goose v{version}."
+    "defaultMessage": "Er is iets fout gegaan in WealthAgent v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk!"
@@ -1152,7 +1152,7 @@
     "defaultMessage": "OK"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "De toegestane lijst voor extensies kon niet worden opgehaald. Zolang die lijst er niet is, kun je geen extensies installeren. Vraag je beheerder om de instelling GOOSE_ALLOWLIST na te kijken."
+    "defaultMessage": "De toegestane lijst voor extensies kon niet worden opgehaald. Zolang die lijst er niet is, kun je geen extensies installeren. Vraag je beheerder om de instelling WEALTHAGENT_ALLOWLIST na te kijken."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extensiebeleid niet beschikbaar"
@@ -1257,7 +1257,7 @@
     "defaultMessage": "Extensies die je hier aanzet, staan standaard aan in nieuwe chats. Je kunt ze ook tijdens een chat aan- en uitzetten."
   },
   "extensionsView.description": {
-    "defaultMessage": "Deze extensies werken met het Model Context Protocol (MCP). Ze breiden uit wat Goose kan, met drie onderdelen: prompts, bronnen en tools. {searchShortcut} om te zoeken."
+    "defaultMessage": "Deze extensies werken met het Model Context Protocol (MCP). Ze breiden uit wat WealthAgent kan, met drie onderdelen: prompts, bronnen en tools. {searchShortcut} om te zoeken."
   },
   "extensionsView.heading": {
     "defaultMessage": "Extensies"
@@ -1275,19 +1275,19 @@
     "defaultMessage": "AA:BB:CC:... of sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Goose start standaard een lokale backend. Gebruik dit om met een externe ACP-backend te verbinden."
+    "defaultMessage": "WealthAgent start standaard een lokale backend. Gebruik dit om met een externe ACP-backend te verbinden."
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Een certificaat-vingerafdruk vraagt een https-URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Wijzigingen gelden voor nieuwe chatvensters. Herstart Goose om bestaande vensters bij te werken."
+    "defaultMessage": "Wijzigingen gelden voor nieuwe chatvensters. Herstart WealthAgent om bestaande vensters bij te werken."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Geheime sleutel"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "De geheime sleutel die op de externe backend is ingesteld (GOOSE_SERVER__SECRET_KEY)."
+    "defaultMessage": "De geheime sleutel die op de externe backend is ingesteld (WEALTHAGENT_SERVER__SECRET_KEY)."
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Vul de geheime sleutel van de server in"
@@ -1296,7 +1296,7 @@
     "defaultMessage": "Basis-URL van de backend"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Vul de HTTP(S)-basis-URL in. Goose kijkt op /status en verbindt met /acp onder die basis."
+    "defaultMessage": "Vul de HTTP(S)-basis-URL in. WealthAgent kijkt op /status en verbindt met /acp onder die basis."
   },
   "externalBackendSection.title": {
     "defaultMessage": "Externe backend (ACP)"
@@ -1323,7 +1323,7 @@
     "defaultMessage": "Absoluut pad op de externe backend. Laat leeg om de lokale werkmap mee te sturen."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/trader/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "Bij een verbinding met een externe backend kunnen alleen afbeeldingen worden bijgevoegd"
@@ -1413,7 +1413,7 @@
     "defaultMessage": "Projecthints (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Vraag het goose"
+    "defaultMessage": "Vraag het WealthAgent"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Details inklappen"
@@ -1533,7 +1533,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "goose-afbeelding"
+    "defaultMessage": "WealthAgent-afbeelding"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Klik om in te klappen"
@@ -1548,10 +1548,10 @@
     "defaultMessage": "Annuleren"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "Plak een recept-deeplink die begint met \"goose://recipe?config=\""
+    "defaultMessage": "Plak een recept-deeplink die begint met \"wealthagent://recipe?config=\""
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "Plak hier je goose://recipe?config=...-deeplink"
+    "defaultMessage": "Plak hier je wealthagent://recipe?config=...-deeplink"
   },
   "importRecipeForm.example": {
     "defaultMessage": "voorbeeld"
@@ -1581,7 +1581,7 @@
     "defaultMessage": "Receptbestand"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Kijk receptbestanden eerst na voordat je ze aan goose toevoegt."
+    "defaultMessage": "Kijk receptbestanden eerst na voordat je ze aan WealthAgent toevoegt."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Je YAML- of JSON-bestand moet deze opbouw hebben. Verplicht zijn: title, description, en instructions óf prompt."
@@ -1692,13 +1692,13 @@
     "defaultMessage": "Sneltoetsen in de app"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Deze sneltoetsen werken als Goose de actieve app is"
+    "defaultMessage": "Deze sneltoetsen werken als WealthAgent de actieve app is"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Sneltoetsen voor het hele systeem"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Deze sneltoetsen werken overal, ook als Goose niet actief is"
+    "defaultMessage": "Deze sneltoetsen werken overal, ook als WealthAgent niet actief is"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Sneltoetsen bij zoeken"
@@ -1740,10 +1740,10 @@
     "defaultMessage": "Vorige zoeken"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Het Goose-venster van waar dan ook naar voren halen"
+    "defaultMessage": "Het WealthAgent-venster van waar dan ook naar voren halen"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Goose-venster naar voren"
+    "defaultMessage": "WealthAgent-venster naar voren"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Bezig met laden..."
@@ -1755,7 +1755,7 @@
     "defaultMessage": "Nieuwe chat"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Een nieuw Goose-venster openen"
+    "defaultMessage": "Een nieuw WealthAgent-venster openen"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Nieuw chatvenster"
@@ -1794,7 +1794,7 @@
     "defaultMessage": "Terug naar standaard"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Wijzigingen in sneltoetsen van de app (zoals Nieuwe chat of Instellingen) werken pas na een herstart van Goose. Sneltoetsen voor het hele systeem (Venster naar voren, Snelstarter) werken direct."
+    "defaultMessage": "Wijzigingen in sneltoetsen van de app (zoals Nieuwe chat of Instellingen) werken pas na een herstart van WealthAgent. Sneltoetsen voor het hele systeem (Venster naar voren, Snelstarter) werken direct."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Herstart nodig"
@@ -1824,7 +1824,7 @@
     "defaultMessage": "Navigatie aan/uit"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Vraag goose wat je wilt..."
+    "defaultMessage": "Vraag WealthAgent wat je wilt..."
   },
   "liveVoice.connecting": {
     "defaultMessage": "Bezig met verbinden van Live spraak"
@@ -1851,16 +1851,16 @@
     "defaultMessage": "Microfoon aan"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Praat live met Goose"
+    "defaultMessage": "Praat live met WealthAgent"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Live spraak"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "goose is het gesprek aan het verdichten..."
+    "defaultMessage": "WealthAgent is het gesprek aan het verdichten..."
   },
   "loadingGoose.idle": {
-    "defaultMessage": "goose is ermee bezig…"
+    "defaultMessage": "WealthAgent is ermee bezig…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "bezig met laden van het gesprek..."
@@ -1869,13 +1869,13 @@
     "defaultMessage": "sessie wordt opnieuw gestart..."
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "goose is ermee bezig…"
+    "defaultMessage": "WealthAgent is ermee bezig…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "goose denkt na…"
+    "defaultMessage": "WealthAgent denkt na…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "goose wacht…"
+    "defaultMessage": "WealthAgent wacht…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Dit model verwijderen? Je kunt het later opnieuw downloaden."
@@ -2154,7 +2154,7 @@
     "defaultMessage": "Dit bericht nu versturen"
   },
   "messageQueue.stopAndSend": {
-    "defaultMessage": "Stop waar goose mee bezig is en verstuur dit bericht nu"
+    "defaultMessage": "Stop waar WealthAgent mee bezig is en verstuur dit bericht nu"
   },
   "messageQueue.waiting": {
     "defaultMessage": "wacht"
@@ -2471,6 +2471,9 @@
   "navigation.itemJournal": {
     "defaultMessage": "Journaal"
   },
+  "navigation.itemLocalAi": {
+    "defaultMessage": "Lokale AI"
+  },
   "navigation.itemMcpServers": {
     "defaultMessage": "MCP-servers"
   },
@@ -2535,7 +2538,7 @@
     "defaultMessage": "De server is misschien aan het opstarten of even niet bereikbaar."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Geen verbinding met de Goose-server"
+    "defaultMessage": "Geen verbinding met de WealthAgent-server"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Opnieuw proberen"
@@ -2544,10 +2547,10 @@
     "defaultMessage": "Je eigen AI-agent op deze machine. Verbind met een provider van AI-modellen om te beginnen."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Welkom bij goose"
+    "defaultMessage": "Welkom bij WealthAgent"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Je kunt aan de slag met goose."
+    "defaultMessage": "Je kunt aan de slag met WealthAgent."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Verbonden met {providerName}"
@@ -2562,7 +2565,7 @@
     "defaultMessage": "Lokaal model klaar"
   },
   "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Anonieme gebruiksgegevens helpen goose beter te maken. We verzamelen nooit je gesprekken, je code of persoonlijke gegevens."
+    "defaultMessage": "Anonieme gebruiksgegevens helpen WealthAgent beter te maken. We verzamelen nooit je gesprekken, je code of persoonlijke gegevens."
   },
   "onboardingSuccess.privacyTitle": {
     "defaultMessage": "Privacy"
@@ -2730,10 +2733,10 @@
     "defaultMessage": "Cijfers over de sessie (duur, aantal interacties, tokengebruik)"
   },
   "privacyInfoModal.collectVersion": {
-    "defaultMessage": "goose-versie en hoe het is geïnstalleerd"
+    "defaultMessage": "WealthAgent-versie en hoe het is geïnstalleerd"
   },
   "privacyInfoModal.description": {
-    "defaultMessage": "Anonieme gebruiksgegevens helpen ons begrijpen hoe goose wordt gebruikt en wat er beter kan."
+    "defaultMessage": "Anonieme gebruiksgegevens helpen ons begrijpen hoe WealthAgent wordt gebruikt en wat er beter kan."
   },
   "privacyInfoModal.neverCollect": {
     "defaultMessage": "We verzamelen nooit je gesprekken, je code, toolargumenten, foutmeldingen of persoonlijke gegevens. Je kunt dit altijd aanpassen bij Instellingen."
@@ -2793,7 +2796,7 @@
     "defaultMessage": "Prompt opslaan mislukt"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Pas de prompts aan die bepalen hoe goose zich in verschillende situaties gedraagt. Deze prompts gebruiken Jinja2. Wees voorzichtig met de variabelen in het sjabloon: een verkeerde wijziging kan dingen stukmaken. Deel verbeteringen met de community."
+    "defaultMessage": "Pas de prompts aan die bepalen hoe WealthAgent zich in verschillende situaties gedraagt. Deze prompts gebruiken Jinja2. Wees voorzichtig met de variabelen in het sjabloon: een verkeerde wijziging kan dingen stukmaken. Deel verbeteringen met de community."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Prompts bewerken"
@@ -2895,7 +2898,7 @@
     "defaultMessage": "Bezig met inloggen..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Voeg je API-sleutel(s) voor deze provider toe om hem in goose te gebruiken"
+    "defaultMessage": "Voeg je API-sleutel(s) voor deze provider toe om hem in WealthAgent te gebruiken"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Er gaat een browservenster open waarin je kunt inloggen."
@@ -2943,7 +2946,7 @@
     "defaultMessage": "Fout"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Deze provider wordt buiten goose ingesteld. Doe het volgende:"
+    "defaultMessage": "Deze provider wordt buiten WealthAgent ingesteld. Doe het volgende:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Terug"
@@ -3027,7 +3030,7 @@
     "defaultMessage": "Bezig met laden van providers..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Kies een provider van AI-modellen om met goose te beginnen. Je gebruikt daarvoor API-sleutels die je bij de provider aanmaakt; die worden versleuteld en lokaal opgeslagen. Je kunt je provider altijd wijzigen bij de instellingen."
+    "defaultMessage": "Kies een provider van AI-modellen om met WealthAgent te beginnen. Je gebruikt daarvoor API-sleutels die je bij de provider aanmaakt; die worden versleuteld en lokaal opgeslagen. Je kunt je provider altijd wijzigen bij de instellingen."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Andere providers"
@@ -3600,7 +3603,7 @@
     "defaultMessage": "Deeplink"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "Plak hier een goose://recipe-link..."
+    "defaultMessage": "Plak hier een wealthagent://recipe-link..."
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "Planning bewerken"
@@ -3615,7 +3618,7 @@
     "defaultMessage": "Het gekozen bestand kon niet worden gelezen."
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "Ongeldige deeplink. Gebruik een goose://recipe-link."
+    "defaultMessage": "Ongeldige deeplink. Gebruik een wealthagent://recipe-link."
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "Verkeerd bestandstype: kies een YAML-bestand (.yaml of .yml)"
@@ -3957,7 +3960,7 @@
     "defaultMessage": "Chatgeschiedenis"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Bekijk en doorzoek je eerdere gesprekken met Goose. {shortcut} om te zoeken."
+    "defaultMessage": "Bekijk en doorzoek je eerdere gesprekken met WealthAgent. {shortcut} om te zoeken."
   },
   "sessions.close": {
     "defaultMessage": "Sluiten"
@@ -4128,7 +4131,7 @@
     "defaultMessage": "Tokenlimiet"
   },
   "settings.agentLoop.operations.toolPairCompaction.description": {
-    "defaultMessage": "Vat oudere toolaanroepen en hun antwoorden samen om context te sparen. Laat je dit leeg, dan bepaalt goose het afkappunt zelf."
+    "defaultMessage": "Vat oudere toolaanroepen en hun antwoorden samen om context te sparen. Laat je dit leeg, dan bepaalt WealthAgent het afkappunt zelf."
   },
   "settings.agentLoop.operations.toolPairCompaction.title": {
     "defaultMessage": "Toolaanroepen verdichten"
@@ -4140,7 +4143,7 @@
     "defaultMessage": "Agent-loop"
   },
   "settings.appearance.description": {
-    "defaultMessage": "Stel in hoe goose eruitziet op je systeem"
+    "defaultMessage": "Stel in hoe WealthAgent eruitziet op je systeem"
   },
   "settings.appearance.title": {
     "defaultMessage": "Weergave"
@@ -4155,13 +4158,13 @@
     "defaultMessage": "Kosten bijhouden"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "goose in het dock laten zien"
+    "defaultMessage": "WealthAgent in het dock laten zien"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Dock-icoon"
   },
   "settings.help.description": {
-    "defaultMessage": "Help goose beter te maken door problemen te melden of nieuwe functies te vragen"
+    "defaultMessage": "Help WealthAgent beter te maken door problemen te melden of nieuwe functies te vragen"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Bug melden"
@@ -4173,7 +4176,7 @@
     "defaultMessage": "Hulp en feedback"
   },
   "settings.language.description": {
-    "defaultMessage": "Kies in welke taal goose je dingen laat zien"
+    "defaultMessage": "Kies in welke taal WealthAgent je dingen laat zien"
   },
   "settings.language.dutch": {
     "defaultMessage": "Nederlands"
@@ -4233,7 +4236,7 @@
     "defaultMessage": "Chinees (traditioneel)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "goose in de menubalk laten zien"
+    "defaultMessage": "WealthAgent in de menubalk laten zien"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Icoon in de menubalk"
@@ -4254,7 +4257,7 @@
     "defaultMessage": "Klik op Meldingen"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Zoek goose op in de lijst met apps en klik erop"
+    "defaultMessage": "Zoek WealthAgent op in de lijst met apps en klik erop"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Zet meldingen aan en stel ze naar wens in"
@@ -4272,7 +4275,7 @@
     "defaultMessage": "Ga naar Systeem > Meldingen"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Zoek goose op in de lijst met apps en klik erop"
+    "defaultMessage": "Zoek WealthAgent op in de lijst met apps en klik erop"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Zet meldingen aan en stel ze naar wens in"
@@ -4281,7 +4284,7 @@
     "defaultMessage": "Instellingen openen"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Geef een melding als Goose een taak afrondt terwijl het venster op de achtergrond staat"
+    "defaultMessage": "Geef een melding als WealthAgent een taak afrondt terwijl het venster op de achtergrond staat"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Melding bij afgeronde taak"
@@ -4290,19 +4293,19 @@
     "defaultMessage": "Meldingen"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Houd je computer wakker zolang goose aan een taak werkt (het scherm mag wel op slot)"
+    "defaultMessage": "Houd je computer wakker zolang WealthAgent aan een taak werkt (het scherm mag wel op slot)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Slaapstand voorkomen"
   },
   "settings.theme.description": {
-    "defaultMessage": "Pas aan hoe goose eruitziet"
+    "defaultMessage": "Pas aan hoe WealthAgent eruitziet"
   },
   "settings.theme.title": {
     "defaultMessage": "Thema"
   },
   "settings.updates.description": {
-    "defaultMessage": "Controleer op updates en installeer ze, zodat goose op zijn best blijft werken"
+    "defaultMessage": "Controleer op updates en installeer ze, zodat WealthAgent op zijn best blijft werken"
   },
   "settings.updates.title": {
     "defaultMessage": "Updates"
@@ -4383,7 +4386,7 @@
     "defaultMessage": "Geen vaardigheden gevonden"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "Vaardigheden komen uit SKILL.md-bestanden in ~/.config/agents/skills/, .goose/skills/ of andere ondersteunde mappen."
+    "defaultMessage": "Vaardigheden komen uit SKILL.md-bestanden in ~/.config/agents/skills/, .agents/skills/ of andere ondersteunde mappen."
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "Geen vaardigheden geïnstalleerd"
@@ -4392,7 +4395,7 @@
     "defaultMessage": "Zoek vaardigheden..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Bekijk de vaardigheden die zijn geïnstalleerd en die Goose meer laten kunnen. {shortcut} om te zoeken."
+    "defaultMessage": "Bekijk de vaardigheden die zijn geïnstalleerd en die WealthAgent meer laten kunnen. {shortcut} om te zoeken."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Vaardigheden"
@@ -4641,10 +4644,10 @@
     "defaultMessage": "Andere provider gebruiken"
   },
   "telemetryConsentPrompt.description": {
-    "defaultMessage": "Wil je anonieme gebruiksgegevens delen om goose beter te maken? We verzamelen nooit je gesprekken, je code of persoonlijke gegevens."
+    "defaultMessage": "Wil je anonieme gebruiksgegevens delen om WealthAgent beter te maken? We verzamelen nooit je gesprekken, je code of persoonlijke gegevens."
   },
   "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Help goose beter te maken"
+    "defaultMessage": "Help WealthAgent beter te maken"
   },
   "telemetryConsentPrompt.learnMore": {
     "defaultMessage": "Meer hierover"
@@ -4671,7 +4674,7 @@
     "defaultMessage": "Privacy"
   },
   "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Help goose beter te maken door anonieme gebruiksstatistieken te delen."
+    "defaultMessage": "Help WealthAgent beter te maken door anonieme gebruiksstatistieken te delen."
   },
   "telemetrySettings.toggleLabel": {
     "defaultMessage": "Anonieme gebruiksgegevens"
@@ -4752,13 +4755,13 @@
     "defaultMessage": "{toolName} toestaan?"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose wil {toolName} aanroepen. Toestaan?"
+    "defaultMessage": "WealthAgent wil {toolName} aanroepen. Toestaan?"
   },
   "updateSection.autoDownload": {
-    "defaultMessage": "Goose downloadt de update op de achtergrond en installeert hem zodra je afsluit of herstart."
+    "defaultMessage": "WealthAgent downloadt de update op de achtergrond en installeert hem zodra je afsluit of herstart."
   },
   "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "Automatisch downloaden staat uit via de omgevingsvariabele GOOSE_DISABLE_AUTO_DOWNLOAD."
+    "defaultMessage": "Automatisch downloaden staat uit via de omgevingsvariabele WEALTHAGENT_DISABLE_AUTO_DOWNLOAD."
   },
   "updateSection.autoDownloadDisabledNote": {
     "defaultMessage": "Automatisch downloaden staat uit. Klik op \"Nu downloaden\" om het zelf te doen."
@@ -4776,7 +4779,7 @@
     "defaultMessage": "Updates niet automatisch downloaden"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Staat dit aan, dan meldt Goose wel nieuwe versies maar downloadt ze niet automatisch."
+    "defaultMessage": "Staat dit aan, dan meldt WealthAgent wel nieuwe versies maar downloadt ze niet automatisch."
   },
   "updateSection.downloadNow": {
     "defaultMessage": "Nu downloaden"

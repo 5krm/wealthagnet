@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 
 /**
- * Script to unregister ALL goose:// protocol handlers
+ * Script to unregister ALL wealthagent:// protocol handlers
  * Usage: node scripts/unregister-deeplink-protocols.js
  */
 
 const { execSync } = require('child_process');
 
-const PROTOCOL = 'goose';
+const PROTOCOL = 'wealthagent';
 
 function unregisterAllProtocolHandlers() {
-  console.log('Unregistering ALL goose:// protocol handlers...');
+  console.log('Unregistering ALL wealthagent:// protocol handlers...');
   
   try {
     // Get all registered Goose apps
@@ -71,7 +71,7 @@ function unregisterAllProtocolHandlers() {
     }
     
     console.log(`\n✅ Successfully processed ${unregisteredCount} Goose applications`);
-    console.log('All goose:// protocol handlers have been unregistered.');
+    console.log('All wealthagent:// protocol handlers have been unregistered.');
     console.log('\nNote: You may need to restart your system for changes to take full effect.');
     
   } catch (error) {

@@ -66,11 +66,11 @@ function yamlString(value) {
 function writeManifest({ directory, version }) {
   const files = [
     {
-      sourceName: 'Goose.zip',
+      sourceName: 'WealthAgent.zip',
       updateName: 'WealthAgent-darwin-arm64.zip',
     },
     {
-      sourceName: 'Goose_intel_mac.zip',
+      sourceName: 'WealthAgent_intel_mac.zip',
       updateName: 'WealthAgent-darwin-x64.zip',
     },
   ];

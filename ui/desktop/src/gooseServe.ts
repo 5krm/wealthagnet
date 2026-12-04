@@ -76,18 +76,22 @@ export const findGooseBinaryPath = (options: FindGooseBinaryOptions = {}): strin
     throw new Error(`Invalid GOOSE_BINARY path: ${pathFromEnv} (pwd is ${process.cwd()})`);
   }
 
-  const binaryName = process.platform === 'win32' ? 'goose.exe' : 'goose';
+  const exe = process.platform === 'win32' ? '.exe' : '';
+  // Shipped as wealthagent-core; the cargo build output keeps its crate binary name.
+  const binaryNames = [`wealthagent-core${exe}`, `goose${exe}`];
   const possiblePaths: string[] = [];
 
-  if (isPackaged && resourcesPath) {
-    possiblePaths.push(path.join(resourcesPath, 'bin', binaryName));
-    possiblePaths.push(path.join(resourcesPath, binaryName));
-  } else {
-    possiblePaths.push(
-      path.join(process.cwd(), 'src', 'bin', binaryName),
-      path.join(process.cwd(), '..', '..', 'target', 'release', binaryName),
-      path.join(process.cwd(), '..', '..', 'target', 'debug', binaryName)
-    );
+  for (const binaryName of binaryNames) {
+    if (isPackaged && resourcesPath) {
+      possiblePaths.push(path.join(resourcesPath, 'bin', binaryName));
+      possiblePaths.push(path.join(resourcesPath, binaryName));
+    } else {
+      possiblePaths.push(
+        path.join(process.cwd(), 'src', 'bin', binaryName),
+        path.join(process.cwd(), '..', '..', 'target', 'release', binaryName),
+        path.join(process.cwd(), '..', '..', 'target', 'debug', binaryName)
+      );
+    }
   }
 
   for (const candidate of possiblePaths) {
@@ -97,7 +101,7 @@ export const findGooseBinaryPath = (options: FindGooseBinaryOptions = {}): strin
   }
 
   throw new Error(
-    `Goose binary not found in any of the possible paths: ${possiblePaths.join(', ')}`
+    `WealthAgent core engine not found in any of the possible paths: ${possiblePaths.join(', ')}`
   );
 };
 
@@ -136,10 +140,7 @@ const appendErrorTail = (target: string[], lines: string[], maxLines = 100): voi
 const CERT_FINGERPRINT_PREFIX = 'GOOSED_CERT_FINGERPRINT=';
 const TLS_FINGERPRINT_TIMEOUT_MS = 5000;
 
-const fetchStatus = async (
-  statusUrl: string,
-  readinessFetch: ReadinessFetch
-): Promise<boolean> => {
+const fetchStatus = async (statusUrl: string, readinessFetch: ReadinessFetch): Promise<boolean> => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 1000);
 

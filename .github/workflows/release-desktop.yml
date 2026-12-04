@@ -1,7 +1,7 @@
 name: "Release WealthAgent desktop (Windows setup.exe + Linux .deb)"
 
-# Builds the goose backend from source, packages the Electron desktop app and publishes a GitHub
-# release. Runs on a push whose commit message contains "[release]" (or manually once this file is
+# Builds the WealthAgent core engine from source, bundles the llama.cpp Local AI server, packages
+# the Electron desktop app and publishes a GitHub release. Runs on a push whose commit message contains "[release]" (or manually once this file is
 # on the default branch). Bump VERSION below for every new release.
 on:
   push:
@@ -9,7 +9,9 @@ on:
   workflow_dispatch:
 
 env:
-  VERSION: "1.0.0"
+  VERSION: "2.0.0"
+  # llama.cpp release bundled as the Local AI engine (https://github.com/ggml-org/llama.cpp/releases)
+  LLAMA_CPP_TAG: "b12995"
   NODE_VERSION: "24.22.3"
   PNPM_VERSION: "10.30.3"
 
@@ -44,7 +46,7 @@ jobs:
         with:
           key: linux-gnu-desktop
 
-      - name: Build goose backend
+      - name: Build core engine
         run: |
           rustup show
           cargo build --release -p goose-cli --bin goose
@@ -60,13 +62,22 @@ jobs:
       - name: Prepare desktop
         run: |
           mkdir -p ui/desktop/src/bin
-          cp target/release/goose ui/desktop/src/bin/goose
-          chmod +x ui/desktop/src/bin/goose
+          cp target/release/goose ui/desktop/src/bin/wealthagent-core
+          chmod +x ui/desktop/src/bin/wealthagent-core
           cd ui/desktop
           npm pkg set "version=${VERSION}"
           git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
           git config --global url."https://github.com/".insteadOf "git@github.com:"
           pnpm install --frozen-lockfile
+
+      - name: Bundle llama.cpp server (Local AI)
+        run: |
+          bash ui/desktop/scripts/fetch-llama-server.sh linux "$LLAMA_CPP_TAG"
+          LD_LIBRARY_PATH=ui/desktop/src/llama/cpu ui/desktop/src/llama/cpu/llama-server --version
+
+      - name: Smoke test llama-server with a real model
+        continue-on-error: true
+        run: LD_LIBRARY_PATH=ui/desktop/src/llama/cpu bash ui/desktop/scripts/smoke-llama-server.sh ui/desktop/src/llama/cpu/llama-server
 
       - name: Package .deb
         env:
@@ -77,7 +88,8 @@ jobs:
           mkdir -p ../../release
           for f in out/make/deb/x64/*.deb; do cp "$f" "../../release/WealthAgent-${VERSION}-linux-amd64.deb"; done
           dpkg-deb --info ../../release/*.deb
-          dpkg-deb --contents ../../release/*.deb | grep -E "WealthAgent$|bin/goose$|\.desktop$"
+          dpkg-deb --contents ../../release/*.deb | grep -E "WealthAgent$|bin/wealthagent-core$|llama/(cpu|gpu)/llama-server$|\.desktop$"
+          if dpkg-deb --contents ../../release/*.deb | grep -E "bin/goose$"; then echo "legacy binary name shipped" >&2; exit 1; fi
           ls -lh ../../release
 
       - uses: actions/upload-artifact@v4
@@ -97,7 +109,7 @@ jobs:
         with:
           key: windows-msvc-desktop
 
-      - name: Build goose backend
+      - name: Build core engine
         shell: pwsh
         run: |
           rustup show
@@ -117,7 +129,7 @@ jobs:
         run: |
           rm -rf ./ui/desktop/src/bin
           mkdir -p ./ui/desktop/src/bin
-          cp -f ./target/x86_64-pc-windows-msvc/release/goose.exe ./ui/desktop/src/bin/
+          cp -f ./target/x86_64-pc-windows-msvc/release/goose.exe ./ui/desktop/src/bin/wealthagent-core.exe
           for file in ./ui/desktop/src/platform/windows/bin/*.{exe,dll,cmd}; do
             [ -f "$file" ] && cp -f "$file" ./ui/desktop/src/bin/
           done
@@ -126,6 +138,17 @@ jobs:
           fi
           git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
           git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Bundle llama.cpp server (Local AI)
+        shell: bash
+        run: |
+          bash ui/desktop/scripts/fetch-llama-server.sh windows "$LLAMA_CPP_TAG"
+          ui/desktop/src/llama/cpu/llama-server.exe --version
+
+      - name: Smoke test llama-server with a real model
+        continue-on-error: true
+        shell: bash
+        run: bash ui/desktop/scripts/smoke-llama-server.sh ui/desktop/src/llama/cpu/llama-server.exe
 
       - name: Package app
         shell: bash
@@ -141,9 +164,12 @@ jobs:
           pnpm run make --platform=win32 --arch=x64 --targets=@electron-forge/maker-zip
           mkdir -p out/WealthAgent-win32-x64/resources/bin
           cp -r src/bin/* out/WealthAgent-win32-x64/resources/bin/
+          if [ ! -f out/WealthAgent-win32-x64/resources/llama/cpu/llama-server.exe ]; then
+            cp -r src/llama out/WealthAgent-win32-x64/resources/
+          fi
           mkdir -p ../../dist-windows
           cp -r out/WealthAgent-win32-x64/* ../../dist-windows/
-          ls -la ../../dist-windows ../../dist-windows/resources/bin
+          ls -la ../../dist-windows ../../dist-windows/resources/bin ../../dist-windows/resources/llama/*
 
       - name: Build NSIS installer (setup.exe)
         shell: bash
@@ -164,7 +190,11 @@ jobs:
           $exe = "$env:LOCALAPPDATA\Programs\WealthAgent\WealthAgent.exe"
           if (-not (Test-Path $exe)) { Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Depth 1; throw "not installed: $exe" }
           Get-Item $exe
-          Get-Item "$env:LOCALAPPDATA\Programs\WealthAgent\resources\bin\goose.exe"
+          Get-Item "$env:LOCALAPPDATA\Programs\WealthAgent\resources\bin\wealthagent-core.exe"
+          Get-Item "$env:LOCALAPPDATA\Programs\WealthAgent\resources\llama\cpu\llama-server.exe"
+          Get-Item "$env:LOCALAPPDATA\Programs\WealthAgent\resources\llama\gpu\llama-server.exe"
+          & "$env:LOCALAPPDATA\Programs\WealthAgent\resources\llama\cpu\llama-server.exe" --version
+          if (Test-Path "$env:LOCALAPPDATA\Programs\WealthAgent\resources\bin\goose.exe") { throw "legacy binary name shipped" }
 
       - uses: actions/upload-artifact@v4
         with:

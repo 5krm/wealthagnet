@@ -6,6 +6,7 @@ export type View =
   | 'dashboard'
   | 'agents'
   | 'journal'
+  | 'localAi'
   | 'chat'
   | 'pair'
   | 'settings'
@@ -63,6 +64,9 @@ export const createNavigationHandler = (navigate: NavigateFunction) => {
         break;
       case 'journal':
         navigate('/journal', { state: options });
+        break;
+      case 'localAi':
+        navigate('/local-ai', { state: options });
         break;
       case 'settings':
         navigate('/settings', { state: options });

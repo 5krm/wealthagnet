@@ -18,7 +18,7 @@ const i18n = defineMessages({
   description: {
     id: 'telemetryConsentPrompt.description',
     defaultMessage:
-      'Would you like to share anonymous usage data to help improve goose? We never collect your conversations, code, or personal data.',
+      'Would you like to share anonymous usage data to help improve WealthAgent? We never collect your conversations, code, or personal data.',
   },
   learnMore: {
     id: 'telemetryConsentPrompt.learnMore',

@@ -34,7 +34,30 @@ async fn run() -> Result<()> {
     result
 }
 
+/// Users configure WealthAgent with `WEALTHAGENT_*` variables; map them onto the engine's
+/// internal names before any thread starts (an explicitly set internal name wins).
+fn apply_brand_env_aliases() {
+    const BRAND_PREFIX: &str = "WEALTHAGENT_";
+    const ENGINE_PREFIX: &str = "GOOSE_";
+    let aliases: Vec<(String, std::ffi::OsString)> = std::env::vars_os()
+        .filter_map(|(key, value)| {
+            let key = key.into_string().ok()?;
+            let rest = key.strip_prefix(BRAND_PREFIX)?;
+            if rest.is_empty() || rest == "PREVIEW" || rest == "LLAMA_SERVER" {
+                return None;
+            }
+            let target = format!("{ENGINE_PREFIX}{rest}");
+            std::env::var_os(&target).is_none().then_some((target, value))
+        })
+        .collect();
+    for (target, value) in aliases {
+        std::env::set_var(target, value);
+    }
+}
+
 fn main() -> Result<()> {
+    apply_brand_env_aliases();
+
     #[cfg(windows)]
     enable_windows_vt_processing();
 
