@@ -2,12 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { buildAgentRecipe, resolveAgentExtensions } from './launchAgent';
 import { BUILTIN_AGENTS } from './builtinAgents';
 import { DEFAULT_MANDATE, type Mandate } from '../mandate';
-import { buildMt5Extension, DEFAULT_MT5_FORM } from '../market/mt5Connection';
+import { buildMt5Extension } from '../market/mt5Connection';
+import { DEFAULT_MT5_LINK_SETTINGS } from '../../mt5/types';
 import { MT5_READ_ONLY_TOOLS } from '../market/mt5Bridge';
 import type { FixedExtensionEntry } from '../../components/ConfigContext';
 
+const settings = {
+  ...DEFAULT_MT5_LINK_SETTINGS,
+  projectDir: 'C:\\Users\\msi\\Documents\\ChatGPT\\MCP for M5T',
+  login: '6425457',
+  server: 'Headway-Demo',
+};
 const mt5: FixedExtensionEntry = {
-  ...buildMt5Extension(DEFAULT_MT5_FORM),
+  ...buildMt5Extension(settings, { hasPassword: true }),
   enabled: true,
 } as FixedExtensionEntry;
 const agent = (id: string) => BUILTIN_AGENTS.find((a) => a.id === id)!;
@@ -61,12 +68,38 @@ describe('agent recipes', () => {
     expect(recipe.settings?.temperature).toBe(a.temperature);
   });
 
-  it('keeps MT5 credentials out of the command line', () => {
-    const ext = buildMt5Extension(DEFAULT_MT5_FORM);
+  it('registers metatrader5-local-mcp through uv with credentials only in env_keys', () => {
+    const ext = buildMt5Extension(settings, { hasPassword: true });
     expect(ext.type).toBe('stdio');
     if (ext.type === 'stdio') {
-      expect(ext.args?.join(' ')).not.toMatch(/--password/);
+      expect(ext.name).toBe('metatrader5');
+      expect(ext.cmd).toBe('uv');
+      expect(ext.args).toEqual([
+        '--directory',
+        'C:\\Users\\msi\\Documents\\ChatGPT\\MCP for M5T',
+        'run',
+        '--locked',
+        'mt5-mcp',
+      ]);
+      expect(ext.timeout).toBe(120);
+      expect(ext.envs).toEqual({});
+      expect(ext.args?.join(' ')).not.toMatch(/password/i);
       expect(ext.env_keys).toEqual(['MT5_LOGIN', 'MT5_PASSWORD', 'MT5_SERVER']);
+    }
+  });
+
+  it('lists only saved env keys (no password with the active terminal account)', () => {
+    const ext = buildMt5Extension(
+      { ...settings, useActiveAccount: true, tradeMode: 'demo' },
+      { hasPassword: true }
+    );
+    if (ext.type === 'stdio') {
+      expect(ext.env_keys).toEqual([
+        'MT5_TRADE_MODE',
+        'MT5_LOGIN',
+        'MT5_SERVER',
+        'MT5_USE_ACTIVE_ACCOUNT',
+      ]);
     }
   });
 });

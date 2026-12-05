@@ -27,9 +27,28 @@ account's contract price for entry, stop and sizing.
 4. Save a short send-intent record before the request; finish documentation after the position
    is protected.
 5. Choose market or pending order per the strategy card, with expiry, volume, stop and target
-   where the plan needs them. Use `OrderCheck` (pre-check) when available.
+   where the plan needs them. Use `OrderCheck` / `mt5_trade_check` (pre-check) when available.
 6. Measure latency signal→decision and send→broker confirmation. Drop the signal if data is
    older than the strategy's acceptable age.
+
+## metatrader5-local-mcp tool protocol (mt5_* tools)
+When the MT5 server exposes `mt5_*` tools, follow this exact sequence for every order action
+(market, pending, modify_order, cancel_order, modify_position, close_position, close_by):
+1. `mt5_status` → read `connected`, `login`, `server`, balance, equity, free margin. Stop if
+   `connected` is false and report the server's error text verbatim.
+2. `mt5_size_position` (risk % + stop price) or the Jinai formula for the lot; `mt5_quote` for
+   the live bid/ask/spread.
+3. `mt5_trade_check` with `{request: {action, symbol, side, volume, sl, tp, …}}`. If the check
+   fails, report the reason and do not execute.
+4. `mt5_trade_execute` with the same `request` plus `expected_login` and `expected_server`
+   copied from `mt5_status`, and a NEW unique UUID `request_id` per intended order.
+5. If the result status is `unknown` or `submitting`, call `mt5_trade_status(request_id)` until
+   it resolves. Never resend with a new request_id before that — the server is idempotent only
+   for the same request_id.
+6. Confirm with `mt5_positions` / `mt5_orders` / `mt5_history` and journal request_id, retcode,
+   order and deal tickets.
+`MT5_TRADE_MODE` on the server (demo / read_only / contest / live) is a hard limit: if it
+refuses an order, report it; never ask the user to weaken it inside a chat.
 
 ## Reconcile with what the broker did
 The server may accept then fill late. Read the retcode, match order/deal ticket, filled volume

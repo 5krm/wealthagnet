@@ -1,13 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
-import { AlertTriangle, Send } from 'lucide-react';
+import { Bot, Loader2, Scale, Send, ShieldCheck } from 'lucide-react';
 import type { AccountSnapshot, Position, Quote, Side } from '../../trading/types';
 import type { Mandate } from '../../trading/mandate';
 import { formatMoney, formatPrice, sizePosition, specFor } from '../../trading/risk';
-import { openPaper } from '../../trading/market/paperBook';
+import type { Mt5Client } from '../../trading/market/mt5Bridge';
+import type { TradeIntent } from '../../trading/market/mt5Trading';
+import { TradeFlowModal } from './TradeFlowModal';
 import { inNewsBlackout, type CalendarEvent } from '../../trading/calendar';
 import { isFxWeekendClosed } from '../../trading/sessions';
-import { Field, GoldButton, inputClass } from './ui';
+import { Field, GhostButton, GoldButton, inputClass } from './ui';
 import { cn } from '../../utils';
 
 export interface OrderProposal {
@@ -34,18 +36,40 @@ export function proposalToPrompt(p: OrderProposal, mandate: Mandate): string {
   return lines.join('\n');
 }
 
+type OrderKind = 'market' | 'limit' | 'stop';
+
 export const OrderTicket: React.FC<{
   symbol: string;
   quote: Quote | undefined;
   account: AccountSnapshot | null;
+  accountRaw: Record<string, unknown> | null;
   positions: Position[];
   mandate: Mandate;
   events: CalendarEvent[];
   feedIsLive: boolean;
+  client: Mt5Client | null;
+  onExecuted?: () => void;
   onSendToExecution: (proposal: OrderProposal) => void;
-}> = ({ symbol, quote, account, positions, mandate, events, feedIsLive, onSendToExecution }) => {
+}> = ({
+  symbol,
+  quote,
+  account,
+  accountRaw,
+  positions,
+  mandate,
+  events,
+  feedIsLive,
+  client,
+  onExecuted,
+  onSendToExecution,
+}) => {
   const spec = specFor(symbol);
   const [side, setSide] = useState<Side>('buy');
+  const [kind, setKind] = useState<OrderKind>('market');
+  const [pendingPrice, setPendingPrice] = useState<number>(0);
+  const [intent, setIntent] = useState<TradeIntent | null>(null);
+  const [brokerLots, setBrokerLots] = useState<number | null>(null);
+  const [brokerBusy, setBrokerBusy] = useState(false);
   const [stopDistance, setStopDistance] = useState<number>(symbol.startsWith('XAU') ? 5 : 0.002);
   const [rr, setRr] = useState(2);
   const [riskPct, setRiskPct] = useState(mandate.riskPerTradePct);
@@ -68,7 +92,14 @@ export const OrderTicket: React.FC<{
     );
   }, [symbol]);
 
-  const entry = quote ? (side === 'buy' ? quote.ask : quote.bid) : 0;
+  useEffect(() => {
+    setBrokerLots(null);
+    if (quote) setPendingPrice(Number(((quote.bid + quote.ask) / 2).toFixed(spec.digits)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [symbol, kind]);
+
+  const marketEntry = quote ? (side === 'buy' ? quote.ask : quote.bid) : 0;
+  const entry = kind === 'market' ? marketEntry : pendingPrice;
   const stop = side === 'buy' ? entry - stopDistance : entry + stopDistance;
   const tp =
     rr > 0 ? (side === 'buy' ? entry + stopDistance * rr : entry - stopDistance * rr) : null;
@@ -111,42 +142,63 @@ export const OrderTicket: React.FC<{
   const allOk = checks.every((c) => c.ok);
   const currency = account?.currency ?? 'USD';
 
+  const lots = brokerLots !== null ? Math.min(brokerLots, mandate.maxLot) : sizing.lots;
+  const canTrade = !!client && feedIsLive && client.has('tradeCheck');
+
+  const proposal = (): OrderProposal => ({
+    symbol,
+    side,
+    lots,
+    entry: Number(entry.toFixed(digits)),
+    stop: Number(stop.toFixed(digits)),
+    takeProfit: tp !== null ? Number(tp.toFixed(digits)) : null,
+    risk: sizing.estimatedRisk,
+    currency,
+  });
+
   const submit = () => {
-    if (!quote) return;
-    const proposal: OrderProposal = {
+    if (!quote || !canTrade) return;
+    const p = proposal();
+    setIntent({
+      action: kind === 'market' ? 'market' : 'pending',
       symbol,
       side,
-      lots: sizing.lots,
-      entry: Number(formatPrice(entry, digits).replace(/,/g, '')),
-      stop: Number(stop.toFixed(digits)),
-      takeProfit: tp !== null ? Number(tp.toFixed(digits)) : null,
-      risk: sizing.estimatedRisk,
-      currency,
-    };
-    if (mandate.mode === 'simulation' && !feedIsLive) {
-      openPaper(symbol, side, sizing.lots, quote, proposal.stop, proposal.takeProfit, 'ticket');
-      toast.success(
-        `Paper ${side.toUpperCase()} ${sizing.lots} ${symbol} @ ${formatPrice(entry, digits)}`
-      );
-      return;
-    }
-    onSendToExecution(proposal);
+      volume: p.lots,
+      ...(kind !== 'market' ? { price: p.entry, orderType: kind } : {}),
+      sl: p.stop,
+      tp: p.takeProfit,
+      comment: 'WealthAgent ticket',
+    });
   };
 
+  const brokerSize = async () => {
+    if (!client || !quote) return;
+    setBrokerBusy(true);
+    try {
+      const res = await client.sizePosition({ symbol, side, riskPct, entry, stop });
+      if (res.lots === null) toast.warn('mt5_size_position returned no volume');
+      else {
+        setBrokerLots(res.lots);
+        toast.info(`Broker sizing: ${res.lots} lot`);
+      }
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBrokerBusy(false);
+    }
+  };
+
+  const dryRun = mandate.mode === 'simulation';
   const actionLabel =
     mandate.mode === 'analysis'
       ? 'Analysis mode — calculator only'
-      : mandate.mode === 'simulation' && !feedIsLive
-        ? `Paper ${side === 'buy' ? 'Buy' : 'Sell'} ${sizing.lots} lot`
-        : mandate.mode === 'simulation'
-          ? 'Switch feed to simulation to paper trade'
-          : 'Send to Execution Officer';
+      : !canTrade
+        ? 'Connect MetaTrader 5 to trade'
+        : dryRun
+          ? `Check ${side === 'buy' ? 'Buy' : 'Sell'} ${lots.toFixed(2)} lot with broker`
+          : `Review ${side === 'buy' ? 'Buy' : 'Sell'} ${lots.toFixed(2)} lot`;
 
-  const canSubmit =
-    allOk &&
-    mandate.mode !== 'analysis' &&
-    !(mandate.mode === 'simulation' && feedIsLive) &&
-    sizing.lots > 0;
+  const canSubmit = allOk && mandate.mode !== 'analysis' && canTrade && lots > 0;
 
   return (
     <div className="flex flex-col gap-3 text-xs">
@@ -179,7 +231,36 @@ export const OrderTicket: React.FC<{
         ))}
       </div>
 
+      <div className="flex gap-0.5 rounded-lg bg-background-secondary p-0.5">
+        {(['market', 'limit', 'stop'] as OrderKind[]).map((k) => (
+          <button
+            key={k}
+            onClick={() => setKind(k)}
+            className={cn(
+              'flex-1 rounded-md px-2 py-1 text-[11px] font-medium capitalize',
+              k === kind
+                ? 'bg-background-tertiary text-gold-400'
+                : 'text-text-secondary hover:text-text-primary'
+            )}
+          >
+            {k === 'market' ? 'Market' : `${k} order`}
+          </button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-2 gap-2">
+        {kind !== 'market' && (
+          <Field label="Pending price" className="col-span-2">
+            <input
+              type="number"
+              step="any"
+              min="0"
+              className={inputClass}
+              value={pendingPrice}
+              onChange={(e) => setPendingPrice(Number(e.target.value))}
+            />
+          </Field>
+        )}
         <Field label="Stop distance (price)">
           <input
             type="number"
@@ -237,10 +318,10 @@ export const OrderTicket: React.FC<{
         <span className="text-right text-text-primary">
           {formatMoney(sizing.lossPerLot, currency)}
         </span>
-        <span className="text-text-secondary font-semibold">Lot (rounded down)</span>
-        <span className="text-right text-gold-400 font-semibold text-sm">
-          {sizing.lots.toFixed(2)}
+        <span className="text-text-secondary font-semibold">
+          {brokerLots !== null ? 'Lot (broker sizing)' : 'Lot (rounded down)'}
         </span>
+        <span className="text-right text-gold-400 font-semibold text-sm">{lots.toFixed(2)}</span>
         {sizing.cappedBy && (
           <span className="col-span-2 text-right text-[11px] text-text-warning">
             Risk allows {(Math.floor(sizing.rawLots * 100) / 100).toFixed(2)} — capped by{' '}
@@ -270,18 +351,64 @@ export const OrderTicket: React.FC<{
         ))}
       </ul>
 
-      {mandate.mode === 'live' && (
-        <div className="flex gap-1.5 text-[11px] text-text-warning">
-          <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
-          The Execution Officer re-checks everything on MT5 and waits for your explicit confirmation
-          before sending.
+      {client?.has('sizePosition') && (
+        <div className="flex items-center gap-2">
+          <GhostButton onClick={() => void brokerSize()} disabled={brokerBusy || !quote}>
+            {brokerBusy ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Scale className="h-3.5 w-3.5" />
+            )}
+            Size with broker (mt5_size_position)
+          </GhostButton>
+          {brokerLots !== null && (
+            <button
+              className="text-[11px] text-text-tertiary hover:text-text-primary"
+              onClick={() => setBrokerLots(null)}
+            >
+              Using broker lot {brokerLots} · reset
+            </button>
+          )}
         </div>
       )}
 
       <GoldButton onClick={submit} disabled={!canSubmit} className="py-2 text-sm">
-        {mandate.mode === 'live' && <Send className="w-3.5 h-3.5" />}
+        {mandate.mode === 'live' ? (
+          <Send className="w-3.5 h-3.5" />
+        ) : (
+          <ShieldCheck className="w-3.5 h-3.5" />
+        )}
         {actionLabel}
       </GoldButton>
+      {mandate.mode !== 'analysis' && (
+        <GhostButton
+          onClick={() => quote && onSendToExecution(proposal())}
+          disabled={!quote || lots <= 0}
+          className="justify-center"
+        >
+          <Bot className="h-3.5 w-3.5" /> Ask the Execution Officer instead
+        </GhostButton>
+      )}
+      <p className="text-[11px] text-text-tertiary">
+        Orders go through mt5_trade_check first, then you confirm, then mt5_trade_execute with a
+        unique request_id. The MCP server&apos;s MT5_TRADE_MODE still applies.
+      </p>
+
+      <TradeFlowModal
+        intent={intent}
+        client={client}
+        account={account}
+        accountRaw={accountRaw}
+        dryRun={dryRun}
+        digits={digits}
+        onClose={() => setIntent(null)}
+        onDone={(o) => {
+          if (o.state === 'ok')
+            toast.success(`MT5: ${o.status}${o.order ? ` · order #${o.order}` : ''}`);
+          else if (o.state === 'failed') toast.error(`MT5: ${o.message || o.status}`);
+          onExecuted?.();
+        }}
+      />
     </div>
   );
 };

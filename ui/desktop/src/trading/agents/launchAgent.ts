@@ -32,7 +32,12 @@ function stripEnabled(entry: FixedExtensionEntry): RecipeExtensionDto {
 function isKnownMt5Server(ext: RecipeExtensionDto): boolean {
   if (ext.type !== 'stdio') return false;
   const haystack = `${ext.cmd} ${(ext.args ?? []).join(' ')}`.toLowerCase();
-  return haystack.includes('metatrader-mcp-server') || haystack.includes('metatrader_mcp');
+  return (
+    /(^|[\s\\/])mt5-mcp(\s|$)/.test(haystack) ||
+    haystack.includes('metatrader5-local-mcp') ||
+    haystack.includes('metatrader-mcp-server') ||
+    haystack.includes('metatrader_mcp')
+  );
 }
 
 export interface ResolvedAgentExtensions {

@@ -1,5 +1,6 @@
 import Electron, { contextBridge, ipcRenderer, webUtils } from 'electron';
 import type { LocalAiSettings, LocalAiState, LocalAiStatus, LocalModel } from './localAi/types';
+import type { Mt5Bridge, Mt5LinkStatus } from './mt5/types';
 import type { AcpConnectionInfo } from './gooseServeLeaseRegistry';
 import { Recipe } from './recipe';
 import type { GooseApp } from './types/apps';
@@ -117,6 +118,7 @@ type LocalAiBridge = {
 
 type ElectronAPI = {
   localAi: LocalAiBridge;
+  mt5: Mt5Bridge;
   platform: string;
   arch: string;
   reactReady: () => void;
@@ -234,8 +236,22 @@ const localAiBridge: LocalAiBridge = {
   onLog: (cb) => subscribe<string[]>('local-ai:log', cb),
 };
 
+const mt5Bridge: Mt5Bridge = {
+  getState: () => ipcRenderer.invoke('mt5:get-state'),
+  saveSettings: (patch, password) => ipcRenderer.invoke('mt5:save-settings', patch, password),
+  connect: () => ipcRenderer.invoke('mt5:connect'),
+  disconnect: () => ipcRenderer.invoke('mt5:disconnect'),
+  call: (tool, args, timeoutMs) => ipcRenderer.invoke('mt5:call', tool, args, timeoutMs),
+  diagnose: () => ipcRenderer.invoke('mt5:diagnose'),
+  getLogs: () => ipcRenderer.invoke('mt5:get-logs'),
+  chooseProjectDir: () => ipcRenderer.invoke('mt5:choose-project-dir'),
+  chooseFile: (kind) => ipcRenderer.invoke('mt5:choose-file', kind),
+  onStatus: (cb) => subscribe<Mt5LinkStatus>('mt5:status', cb),
+};
+
 const electronAPI: ElectronAPI = {
   localAi: localAiBridge,
+  mt5: mt5Bridge,
   platform: process.platform,
   arch: process.arch,
   reactReady: () => ipcRenderer.send('react-ready'),

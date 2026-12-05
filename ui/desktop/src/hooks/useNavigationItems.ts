@@ -8,6 +8,7 @@ import {
   NotebookPen,
   Plug,
   Settings,
+  Terminal,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { IntlShape, MessageDescriptor } from 'react-intl';
@@ -26,6 +27,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'agents', path: '/agents', label: 'Agents', icon: Bot },
   { id: 'home', path: '/', label: 'New Chat', icon: MessageSquarePlus },
   { id: 'journal', path: '/journal', label: 'Journal', icon: NotebookPen },
+  { id: 'mt5', path: '/mt5', label: 'MT5 Console', icon: Terminal },
   { id: 'localAi', path: '/local-ai', label: 'Local AI', icon: Cpu },
   { id: 'extensions', path: '/extensions', label: 'MCP Servers', icon: Plug },
   { id: 'scheduler', path: '/schedules', label: 'Automations', icon: Clock },
@@ -54,6 +56,10 @@ const navItemMessages = defineMessages({
   journal: {
     id: 'navigation.itemJournal',
     defaultMessage: 'Journal',
+  },
+  mt5: {
+    id: 'navigation.itemMt5',
+    defaultMessage: 'MT5 Console',
   },
   localAi: {
     id: 'navigation.itemLocalAi',

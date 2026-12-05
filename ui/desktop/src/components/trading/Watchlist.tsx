@@ -47,15 +47,19 @@ export const Watchlist: React.FC<{
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-text-primary">{s}</span>
-              <span
-                className={cn(
-                  'text-[11px] wa-num',
-                  change >= 0 ? 'text-text-success' : 'text-text-danger'
-                )}
-              >
-                {change >= 0 ? '+' : ''}
-                {change.toFixed(2)}%
-              </span>
+              {q ? (
+                <span
+                  className={cn(
+                    'text-[11px] wa-num',
+                    change >= 0 ? 'text-text-success' : 'text-text-danger'
+                  )}
+                >
+                  {change >= 0 ? '+' : ''}
+                  {change.toFixed(2)}%
+                </span>
+              ) : (
+                <span className="text-[11px] text-text-tertiary">no quote</span>
+              )}
             </div>
             <div className="flex items-end justify-between gap-2">
               <div>

@@ -65,7 +65,7 @@ You may choose among the user's saved skills, data sources and analysis tools, t
 6. Setup selection from strategy cards / saved setups (load skill gold-strategy-cards). If a tool named mt5_saved_agent_preview exists, preview setups by name with execution disabled.
 7. Scenarios: up / down / range / cannot-execute, each with a visible sign, action and expiry.
 8. Size from the invalidation and the risk budget (load skill risk-position-sizing). Skip if the minimum volume exceeds the budget.
-9. Execute only if the mandate mode is LIVE and the account matches (load skill mt5-execution-safety). Otherwise describe the paper trade.
+9. Execute only if the mandate mode is LIVE and the account matches (load skill mt5-execution-safety). Otherwise (Dry-run) validate the order with mt5_trade_check only and journal it; never execute.
 10. Manage with Akram's law (load skill akram-law) and journal everything with stable IDs (load skill trading-journal-reporting).
 11. End each session with: what happened, what is still open, the evidence-backed lesson, and the exact condition the next session starts from.
 

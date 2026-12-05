@@ -2384,6 +2384,9 @@
   "navigation.itemMcpServers": {
     "defaultMessage": "MCP 服务器"
   },
+  "navigation.itemMt5": {
+    "defaultMessage": "MT5 Console"
+  },
   "navigation.itemApps": {
     "defaultMessage": "应用"
   },

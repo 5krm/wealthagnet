@@ -1,9 +1,22 @@
 import { useMemo, useState } from 'react';
-import { Activity, Gauge, LineChart, PlugZap, Scale, Settings2, Users, Wallet } from 'lucide-react';
+import {
+  AlertTriangle,
+  Gauge,
+  LineChart,
+  PlugZap,
+  RefreshCw,
+  Scale,
+  Settings2,
+  Terminal,
+  Users,
+  Wallet,
+} from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { MainPanelLayout } from '../Layout/MainPanelLayout';
 import { useMandate, MODE_META } from '../../trading/mandate';
 import { useMarketFeed } from '../../trading/market/useMarketFeed';
+import { useMt5Link } from '../../trading/market/useMt5Link';
+import { getMt5Api } from '../../trading/market/mt5Bridge';
 import { TIMEFRAMES, type Position, type Timeframe } from '../../trading/types';
 import { formatMoney, specFor } from '../../trading/risk';
 import { useCalendar } from '../../trading/calendar';
@@ -23,6 +36,7 @@ import { MandateEditor } from '../trading/MandateEditor';
 import { Mt5ConnectionPanel } from '../trading/Mt5ConnectionPanel';
 import { Modal } from '../trading/Modal';
 import { Watchlist } from '../trading/Watchlist';
+import { AnalysisStrip } from '../trading/AnalysisStrip';
 import { GhostButton, Panel, Pill, StatCard, WealthAgentLogo, pnlTone } from '../trading/ui';
 import { cn } from '../../utils';
 
@@ -48,12 +62,14 @@ export default function DashboardView() {
     [mandate.primarySymbol, mandate.watchlist]
   );
   const feed = useMarketFeed(symbol, timeframe, watchlist);
-  const { account, positions, quotes, candles, status } = feed;
+  const { account, accountRaw, positions, orders, quotes, candles, status, refresh } = feed;
+  const { client, status: link } = useMt5Link();
   const currency = account?.currency ?? 'USD';
   const quote = quotes[symbol];
   const symbolPositions = positions.filter((p) => p.symbol === symbol);
   const modeMeta = MODE_META[mandate.mode];
-  const feedIsLive = status.source === 'mt5';
+  const feedIsLive = status.source === 'mt5' && status.connected;
+  const linkBusy = link?.phase === 'starting' || link?.phase === 'initializing';
 
   const lead = agents.find((a) => a.id === 'jinai-gold') ?? agents[0];
   const executor = agents.find((a) => a.id === 'execution-officer') ?? lead;
@@ -121,34 +137,61 @@ export default function DashboardView() {
                 )}
               />
               {feedIsLive ? (
-                <Pill tone={status.connected ? 'success' : 'danger'} dot pulse={status.connected}>
-                  MT5 {status.connected ? 'live' : 'reconnecting'}
+                <Pill tone="success" dot pulse>
+                  MT5 live
+                </Pill>
+              ) : linkBusy ? (
+                <Pill tone="warning" dot pulse>
+                  MT5 connecting
                 </Pill>
               ) : (
-                <Pill tone="warning" dot>
-                  Simulation
+                <Pill tone="danger" dot>
+                  MT5 offline
                 </Pill>
               )}
               <span className="text-text-tertiary wa-num">{timeAgo(status.lastUpdate)}</span>
             </button>
+            <GhostButton onClick={() => navigate('/mt5')}>
+              <Terminal className="h-3.5 w-3.5" /> MT5 Console
+            </GhostButton>
             <GhostButton onClick={() => setMandateOpen(true)}>
               <Settings2 className="h-3.5 w-3.5" /> Mandate
             </GhostButton>
           </header>
 
-          {status.source === 'simulation' && (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border-warning/30 bg-background-warning/10 px-3 py-2 text-xs text-text-primary">
-              <Activity className="h-4 w-4 text-text-warning" />
-              <span>
-                {status.detail}. Prices are simulated and orders go to a local paper account.
-                {status.error ? ` (${status.error})` : ''}
-              </span>
-              <button
-                className="ml-auto font-semibold text-gold-400 hover:underline"
-                onClick={() => setMt5Open(true)}
-              >
-                Connect MetaTrader 5 →
-              </button>
+          {!feedIsLive && (
+            <div className="flex flex-col gap-1.5 rounded-xl border border-border-danger/30 bg-background-danger/10 px-3 py-2 text-xs text-text-primary">
+              <div className="flex flex-wrap items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-text-danger" />
+                <span className="font-semibold">{status.detail}</span>
+                <span className="text-text-secondary">
+                  No simulated data is shown — every number on this desk comes from MetaTrader 5.
+                </span>
+                <div className="ml-auto flex gap-2">
+                  {getMt5Api() && (
+                    <button
+                      className="inline-flex items-center gap-1 font-semibold text-text-primary hover:underline"
+                      onClick={() => {
+                        const api = getMt5Api();
+                        if (api) void api.connect().then(() => refresh());
+                      }}
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" /> Retry
+                    </button>
+                  )}
+                  <button
+                    className="font-semibold text-gold-400 hover:underline"
+                    onClick={() => setMt5Open(true)}
+                  >
+                    MetaTrader 5 connection →
+                  </button>
+                </div>
+              </div>
+              {status.error && (
+                <pre className="max-h-32 overflow-auto whitespace-pre-wrap font-mono text-[11px] text-text-danger">
+                  {status.error}
+                </pre>
+              )}
             </div>
           )}
 
@@ -202,7 +245,7 @@ export default function DashboardView() {
                   <span className="flex items-center gap-2">
                     {symbol}
                     <span className="text-xs font-normal text-text-tertiary">
-                      {timeframe} · {feedIsLive ? 'MetaTrader 5' : 'simulated'}
+                      {timeframe} · {feedIsLive ? 'MetaTrader 5 · mt5_bars' : 'offline'}
                     </span>
                   </span>
                 }
@@ -234,17 +277,23 @@ export default function DashboardView() {
                   positions={symbolPositions}
                   height={360}
                 />
+                <AnalysisStrip client={client} symbol={symbol} timeframe={timeframe} />
               </Panel>
               <Panel
-                title="Positions"
-                subtitle={feedIsLive ? 'From MetaTrader 5' : 'Paper account'}
+                title="Positions & orders"
+                subtitle={feedIsLive ? 'From MetaTrader 5' : 'MetaTrader 5 offline'}
                 className="flex-1"
               >
                 <PositionsTable
                   positions={positions}
-                  quotes={quotes}
+                  orders={orders}
                   currency={currency}
-                  source={status.source}
+                  client={feedIsLive ? client : null}
+                  account={account}
+                  accountRaw={accountRaw}
+                  dryRun={mandate.mode === 'simulation'}
+                  readOnly={mandate.mode === 'analysis'}
+                  onChanged={refresh}
                   onAskAgentToClose={askToClose}
                 />
               </Panel>
@@ -253,16 +302,19 @@ export default function DashboardView() {
             <div className="flex min-w-0 flex-col gap-4 xl:col-span-4">
               <Panel
                 title="Order ticket"
-                subtitle={`Size from risk · ${mandate.mode === 'live' ? 'routed to Execution Officer' : mandate.mode === 'simulation' ? 'paper fills' : 'calculator'}`}
+                subtitle={`Size from risk · ${mandate.mode === 'live' ? 'check → confirm → execute' : mandate.mode === 'simulation' ? 'broker check only (dry-run)' : 'calculator'}`}
               >
                 <OrderTicket
                   symbol={symbol}
                   quote={quote}
                   account={account}
+                  accountRaw={accountRaw}
                   positions={positions}
                   mandate={mandate}
                   events={events}
                   feedIsLive={feedIsLive}
+                  client={feedIsLive ? client : null}
+                  onExecuted={refresh}
                   onSendToExecution={sendToExecution}
                 />
               </Panel>

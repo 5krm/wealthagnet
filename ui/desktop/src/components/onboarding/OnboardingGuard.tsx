@@ -66,7 +66,7 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
 
   const checkProvider = async (retries = 3, delay = 1000) => {
     if (isBrowserPreview()) {
-      // Browser preview has no agent engine; show the UI with simulated data.
+      // Browser preview has no agent engine; show the UI in its offline state.
       setHasProvider(true);
       setIsCheckingProvider(false);
       return;

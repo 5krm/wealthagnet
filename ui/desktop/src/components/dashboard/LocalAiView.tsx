@@ -24,7 +24,6 @@ import { cn } from '../../utils';
 import { isBrowserPreview } from '../../trading/branding';
 import { useModelAndProvider } from '../ModelAndProviderContext';
 import { registerLocalProvider } from '../../localAi/provider';
-import { PREVIEW_LOCAL_AI_STATE, PREVIEW_MODELS } from '../../localAi/preview';
 import type {
   LocalAiBackend,
   LocalAiSettings,
@@ -81,13 +80,11 @@ export default function LocalAiView() {
   const preview = isBrowserPreview() || !api;
   const { changeModel } = useModelAndProvider();
 
-  const [state, setState] = useState<LocalAiState | null>(preview ? PREVIEW_LOCAL_AI_STATE : null);
-  const [models, setModels] = useState<LocalModel[]>(preview ? PREVIEW_MODELS : []);
+  const [state, setState] = useState<LocalAiState | null>(null);
+  const [models, setModels] = useState<LocalModel[]>([]);
   const [scanning, setScanning] = useState(false);
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState<string>(
-    preview ? PREVIEW_LOCAL_AI_STATE.settings.lastModelPath : ''
-  );
+  const [selected, setSelected] = useState<string>('');
   const [logs, setLogs] = useState<string[]>([]);
   const [showLogs, setShowLogs] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);

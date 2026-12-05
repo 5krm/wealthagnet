@@ -49,6 +49,7 @@ import DashboardView from './components/dashboard/DashboardView';
 import AgentsView from './components/dashboard/AgentsView';
 import JournalView from './components/dashboard/JournalView';
 import LocalAiView from './components/dashboard/LocalAiView';
+import Mt5ConsoleView from './components/dashboard/Mt5ConsoleView';
 import StandaloneAppView from './components/apps/StandaloneAppView';
 import { View, ViewOptions } from './utils/navigationUtils';
 
@@ -711,6 +712,7 @@ export function AppInner() {
               <Route path="agents" element={<AgentsView />} />
               <Route path="journal" element={<JournalView />} />
               <Route path="local-ai" element={<LocalAiView />} />
+              <Route path="mt5" element={<Mt5ConsoleView />} />
               <Route path="settings" element={<SettingsRoute />} />
               <Route
                 path="extensions"

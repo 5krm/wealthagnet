@@ -5,9 +5,9 @@
  * and `window.appConfig`. This file provides inert stand-ins so the renderer can
  * be opened in a normal browser for UI/UX work (`pnpm run preview:web`).
  *
- * There is no agent backend in this mode: any call that needs `goose serve`
- * (chat, MCP tools, providers) fails fast, and the trading dashboard falls back
- * to its built-in simulation feed. Never ship this file in the Electron build.
+ * There is no agent backend and no MetaTrader 5 link in this mode: any call that
+ * needs them fails fast and the dashboard shows its offline state (there is no
+ * simulated data). Never ship this file in the Electron build.
  */
 import { defaultSettings } from '../src/utils/settings';
 

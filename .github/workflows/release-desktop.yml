@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 env:
-  VERSION: "2.0.0"
+  VERSION: "3.0.0"
   # llama.cpp release bundled as the Local AI engine (https://github.com/ggml-org/llama.cpp/releases)
   LLAMA_CPP_TAG: "b12995"
   NODE_VERSION: "24.22.3"

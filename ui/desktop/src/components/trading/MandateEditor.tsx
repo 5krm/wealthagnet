@@ -28,7 +28,6 @@ export const MandateEditor: React.FC<{
     draft.mode === 'live' &&
     account &&
     account.login &&
-    account.tradeMode !== 'simulation' &&
     draft.approvedAccount.trim() &&
     account.login !== draft.approvedAccount.trim();
 

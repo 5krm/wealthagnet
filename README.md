@@ -27,13 +27,13 @@ WealthAgent is a trading-only distribution of the open-source [goose](https://gi
 | --- | --- |
 | **Dashboard** | Account stats, watchlist with live quotes, candlestick chart (EMA 20/50, ATR, entry/SL/TP lines), positions, risk-based order ticket, mandate limits, Akram trailing guard, session clock, economic calendar, journal, agent launcher. |
 | **Agents** | Seven built-in agents modeled on the _Jinai gold trading agent_ manual: **Jinai — Gold Agent** (lead XAUUSD trader), **Market Analyst**, **News & Calendar Sentinel**, **Risk Manager**, **Execution Officer**, **Journal & Performance Coach**, **Quant Coach** (keeps training the playbook). Create your own, edit instructions, pick a model per agent, attach skills and MCP servers. |
-| **Mandate** | One place for the approved account, risk per trade, daily loss limit, max open risk, max lot, max spread, news blackout and exit policy. It is injected into every agent session. Three modes: _Analysis only_, _Simulation_ (paper), _Live execution_. |
-| **MetaTrader 5** | Guided connection to an MT5 MCP server (local Windows PC, remote VPS over streamable HTTP, or any custom MCP). Credentials are stored as secrets in the OS keychain, never in config files. |
+| **Mandate** | One place for the approved account, risk per trade, daily loss limit, max open risk, max lot, max spread, news blackout and exit policy. It is injected into every agent session. Three modes: _Analysis only_, _Dry-run_ (orders validated by the broker with `mt5_trade_check`, never executed), _Live execution_. |
+| **MetaTrader 5** | Direct link to the [`metatrader5-local-mcp`](#connecting-metatrader-5) server (`uv --directory <project> run --locked mt5-mcp`), a remote streamable-HTTP server, or any custom MCP. The dashboard calls the `mt5_*` tools itself — no AI model needed — and shows the real error when something fails. Real orders go `mt5_trade_check` → your confirmation → `mt5_trade_execute` (expected login/server + unique `request_id`) → `mt5_trade_status`. **MT5 Console** runs any server tool by hand. |
 | **MCP** | Add any MCP server (news, data feeds, TradingView, databases…) from **MCP Servers** and attach it to agents. |
 | **Models** | Local: built-in local inference, Ollama, LM Studio, llama-swap, Lemonade… Cloud: OpenAI, Anthropic, Google, OpenRouter, DeepSeek, Groq, Mistral and ~50 more, or any OpenAI-compatible endpoint. |
 | **Trained playbook** | [`trading-lab/`](trading-lab/README.md) (WealthLab) backtests the Jinai strategy cards on 9 years of one-minute gold data with real costs, keeps only what survives walk-forward validation, and serves it to the agents as the `gold-validated-playbook` skill plus MCP tools (setup scans, position sizing, Akram guard, backtests). It includes a guarded runner that forward-tests the playbook on an MT5 **demo** account. |
 | **Trading skills** | On-demand playbooks shipped with the engine: `gold-validated-playbook`, `akram-law`, `risk-position-sizing`, `news-calendar-protocol`, `market-regime-analysis`, `gold-strategy-cards`, `mt5-execution-safety`, `trading-journal-reporting`. |
-| **Simulation** | Without MT5 the dashboard runs a deterministic market simulator with a local paper account (SL/TP enforcement, history), so you can rehearse the workflow safely. |
+| **No mock data** | Every number on the desk comes from MetaTrader 5. When the link is down the dashboard says so, with the server's own error text — it never falls back to simulated prices. |
 
 ## Safety model
 
@@ -51,16 +51,19 @@ WealthAgent is a trading-only distribution of the open-source [goose](https://gi
 The MetaTrader5 Python API only runs on **Windows**, next to an installed and logged-in MT5 terminal.
 
 1. Install MetaTrader 5, log in, and enable **Tools → Options → Expert Advisors → Allow algorithmic trading**.
-2. Install [uv](https://docs.astral.sh/uv/) (the desktop app also bundles `uv`/`uvx` on Windows).
-3. In WealthAgent click **Connect MetaTrader 5** on the dashboard and choose:
-   * **This Windows PC** — enter login, password, server (and optionally the `terminal64.exe` path). WealthAgent runs
-     [`metatrader-mcp-server`](https://github.com/ariadng/metatrader-mcp-server) through `uv`, passing the credentials as
-     keychain secrets (`MT5_LOGIN`, `MT5_PASSWORD`, `MT5_SERVER`).
-   * **Remote / VPS** — run `metatrader-mcp-server --login … --password … --server … --transport streamable-http --port 8080`
-     on the Windows machine and paste its URL (keep it on a private network / VPN).
-   * **Other MT5 MCP** — any MCP command, e.g. a read-only server.
-4. The dashboard switches from _Simulation_ to _MT5 live_ automatically; agents with **MT5** attached can now read the
-   account, prices and positions.
+2. Have the `metatrader5-local-mcp` project on disk (the folder with `pyproject.toml` and `uv.lock`) and
+   [uv](https://docs.astral.sh/uv/) installed (WealthAgent also ships `uv.exe` on Windows as a fallback).
+3. In WealthAgent open **MetaTrader 5 connection** (dashboard header or **MT5 Console → Connection**):
+   * **Local MCP (uv)** — choose the project folder. WealthAgent runs
+     `uv --directory "<folder>" run --locked mt5-mcp` and passes the server variables you set:
+     `MT5_TRADE_MODE` (demo / read_only / contest / live), `MT5_LOGIN`, `MT5_SERVER`, `MT5_PASSWORD` (encrypted with the
+     OS keychain), `MT5_USE_ACTIVE_ACCOUNT`, `MT5_TERMINAL_PATH`, `MT5_TIMEOUT_MS`, `MT5_MARKET_TIME_OFFSET_MINUTES`,
+     `MT5_ENV_FILE`. Empty fields are left to the project's own `.env`.
+   * **Remote / VPS** — the streamable-HTTP URL of an MT5 MCP server (keep it on a private network / VPN).
+   * **Custom command** — any other MCP command over stdio.
+4. **Test connection** checks the folder, `uv`, the MCP handshake, the tool list and `mt5_status`, step by step.
+5. **Save & connect** also registers the same server for agents as the `metatrader5` stdio extension
+   (timeout 120 s, only saved variables in `env_keys`).
 
 ## Development
 

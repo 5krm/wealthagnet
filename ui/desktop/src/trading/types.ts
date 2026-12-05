@@ -32,7 +32,7 @@ export interface Quote {
 export interface AccountSnapshot {
   login: string;
   server: string;
-  /** 'demo' | 'real' | 'contest' | 'simulation' | unknown string reported by the broker. */
+  /** 'demo' | 'real' | 'contest' | unknown string reported by the broker. */
   tradeMode: string;
   currency: string;
   leverage: number;
@@ -61,21 +61,57 @@ export interface Position {
   comment?: string;
 }
 
-export type FeedSource = 'simulation' | 'mt5';
+export interface PendingOrder {
+  ticket: string;
+  symbol: string;
+  /** e.g. buy_limit, sell_stop */
+  type: string;
+  side: Side;
+  volume: number;
+  price: number;
+  stopLoss: number | null;
+  takeProfit: number | null;
+  time: number;
+  comment?: string;
+}
+
+export interface ClosedDeal {
+  ticket: string;
+  order: string;
+  positionId: string;
+  symbol: string;
+  side: Side;
+  /** in / out / inout / unknown */
+  entry: string;
+  volume: number;
+  price: number;
+  profit: number;
+  commission: number;
+  swap: number;
+  time: number;
+  comment?: string;
+}
+
+/** `mt5` = MetaTrader 5 link is the source, `offline` = no live data (never simulated). */
+export type FeedSource = 'mt5' | 'offline';
 
 export interface FeedStatus {
   source: FeedSource;
   connected: boolean;
-  /** Human readable detail (why we fell back to simulation, which MCP is used, …). */
+  /** Human readable detail (link phase, server, …). */
   detail: string;
   lastUpdate: number | null;
+  /** Real error text from uv, the MCP server, or MetaTrader 5. */
   error?: string;
 }
 
 export interface MarketSnapshot {
   status: FeedStatus;
   account: AccountSnapshot | null;
+  /** Raw `mt5_status` payload: used for expected_login / expected_server. */
+  accountRaw: Record<string, unknown> | null;
   positions: Position[];
+  orders: PendingOrder[];
   quotes: Record<string, Quote>;
   candles: Candle[];
 }

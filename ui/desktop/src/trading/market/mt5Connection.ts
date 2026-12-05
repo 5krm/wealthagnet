@@ -1,14 +1,18 @@
 import type { ExtensionConfig } from '../../types/extensions';
-import { MT5_DEFAULT_EXTENSION_NAME } from './mt5Bridge';
+import { serverEnv, splitCommand, uvArgs } from '../../mt5/launch';
+import type { Mt5LinkSettings } from '../../mt5/types';
 
 /**
- * Builds the goose extension config for the MetaTrader 5 MCP server
- * (https://github.com/ariadng/metatrader-mcp-server, PyPI `metatrader-mcp-server`).
+ * Agent-side registration of the MetaTrader 5 MCP server (metatrader5-local-mcp).
  *
- * The package's console script requires `--password` on the command line, which would
- * leave the password in plain text in config.yaml. Instead we launch the server module
- * through `uv` and hand credentials over as goose secrets (env_keys), which are stored
- * in the OS keychain and injected as environment variables at spawn time.
+ * The dashboard talks to the server through the main-process link; agents get the
+ * same server as a stdio extension:
+ *
+ *   uv --directory "<project>" run --locked mt5-mcp
+ *
+ * Values are injected as environment variables from the keychain (env_keys). Only keys
+ * that are actually saved are listed — a listed key without a value makes the whole
+ * extension fail to load (e.g. MT5_PASSWORD with MT5_USE_ACTIVE_ACCOUNT=true).
  */
 export const MT5_SECRET_KEYS = {
   login: 'MT5_LOGIN',
@@ -16,89 +20,74 @@ export const MT5_SECRET_KEYS = {
   server: 'MT5_SERVER',
 } as const;
 
-const LAUNCHER =
-  'import os,runpy;e=os.environ;' +
-  "e['login']=e.get('MT5_LOGIN','');e['password']=e.get('MT5_PASSWORD','');e['server']=e.get('MT5_SERVER','');" +
-  "runpy.run_module('metatrader_mcp.server',run_name='__main__',alter_sys=True)";
+/** Every server variable the connection panel can manage. */
+export const MT5_ENV_KEYS = [
+  'MT5_TRADE_MODE',
+  'MT5_LOGIN',
+  'MT5_PASSWORD',
+  'MT5_SERVER',
+  'MT5_USE_ACTIVE_ACCOUNT',
+  'MT5_TERMINAL_PATH',
+  'MT5_TIMEOUT_MS',
+  'MT5_MARKET_TIME_OFFSET_MINUTES',
+  'MT5_ENV_FILE',
+] as const;
 
-export type Mt5ConnectionMode = 'local' | 'remote' | 'custom';
+export const MT5_EXTENSION_DESCRIPTION =
+  'MetaTrader 5 terminal access: account, quotes, candles, positions, orders and order execution.';
 
-export interface Mt5ConnectionForm {
-  mode: Mt5ConnectionMode;
-  extensionName: string;
-  /** Optional path to terminal64.exe when several terminals are installed. */
-  terminalPath: string;
-  /** Pinned package version, e.g. "0.5.1". Empty = latest. */
-  packageVersion: string;
-  /** streamable-http endpoint of an MT5 MCP server running on another (Windows) machine. */
-  remoteUrl: string;
-  /** Full custom command line for any other MT5 MCP server. */
-  customCommand: string;
-  timeout: number;
+export interface AgentExtensionOptions {
+  /** A password is stored for agents (keychain secret MT5_PASSWORD). */
+  hasPassword: boolean;
+  /** uv executable resolved by the main process. */
+  uvCommand?: string;
 }
 
-export const DEFAULT_MT5_FORM: Mt5ConnectionForm = {
-  mode: 'local',
-  extensionName: MT5_DEFAULT_EXTENSION_NAME,
-  terminalPath: '',
-  packageVersion: '',
-  remoteUrl: 'http://192.168.1.10:8080/mcp',
-  customCommand: 'uvx mt5-mcp',
-  timeout: 120,
-};
-
-function splitCommand(command: string): { cmd: string; args: string[] } {
-  const parts = command.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g) ?? [];
-  const clean = parts.map((p) => p.replace(/^["'](.*)["']$/, '$1'));
-  return { cmd: clean[0] ?? '', args: clean.slice(1) };
+/** env_keys for the agent extension: only variables that have a value. */
+export function agentEnvKeys(s: Mt5LinkSettings, hasPassword: boolean): string[] {
+  const keys = Object.keys(serverEnv(s));
+  if (hasPassword && !s.useActiveAccount) keys.push(MT5_SECRET_KEYS.password);
+  return MT5_ENV_KEYS.filter((k) => keys.includes(k));
 }
 
-export function buildMt5Extension(form: Mt5ConnectionForm): ExtensionConfig {
-  const description =
-    'MetaTrader 5 terminal access: account, quotes, candles, positions, orders and order execution.';
-  if (form.mode === 'remote') {
+export function buildMt5Extension(
+  s: Mt5LinkSettings,
+  opts: AgentExtensionOptions
+): ExtensionConfig {
+  const name = s.extensionName.trim() || 'metatrader5';
+  const timeout = Math.max(10, s.timeoutSec || 120);
+  if (s.mode === 'remote') {
     return {
       type: 'streamable_http',
-      name: form.extensionName,
-      description,
-      uri: form.remoteUrl.trim(),
-      timeout: form.timeout,
+      name,
+      description: MT5_EXTENSION_DESCRIPTION,
+      uri: s.remoteUrl.trim(),
+      timeout,
     };
   }
-  if (form.mode === 'custom') {
-    const { cmd, args } = splitCommand(form.customCommand);
+  const env_keys = agentEnvKeys(s, opts.hasPassword);
+  if (s.mode === 'custom') {
+    const { cmd, args } = splitCommand(s.customCommand);
     return {
       type: 'stdio',
-      name: form.extensionName,
-      description,
+      name,
+      description: MT5_EXTENSION_DESCRIPTION,
       cmd,
       args,
-      timeout: form.timeout,
+      envs: {},
+      env_keys,
+      timeout,
     };
   }
-  const pkg = form.packageVersion.trim()
-    ? `metatrader-mcp-server==${form.packageVersion.trim()}`
-    : 'metatrader-mcp-server';
-  const args = [
-    'run',
-    '--no-project',
-    '--quiet',
-    '--with',
-    pkg,
-    'python',
-    '-c',
-    LAUNCHER,
-    '--transport',
-    'stdio',
-  ];
-  if (form.terminalPath.trim()) args.push('--path', form.terminalPath.trim());
+  const uv = s.uvPath.trim() || (opts.uvCommand && opts.uvCommand !== 'uv' ? opts.uvCommand : 'uv');
   return {
     type: 'stdio',
-    name: form.extensionName,
-    description,
-    cmd: 'uv',
-    args,
-    env_keys: [MT5_SECRET_KEYS.login, MT5_SECRET_KEYS.password, MT5_SECRET_KEYS.server],
-    timeout: form.timeout,
+    name,
+    description: MT5_EXTENSION_DESCRIPTION,
+    cmd: uv,
+    args: uvArgs(s),
+    envs: {},
+    env_keys,
+    timeout,
   };
 }

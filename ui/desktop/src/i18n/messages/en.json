@@ -2483,6 +2483,9 @@
   "navigation.itemMcpServers": {
     "defaultMessage": "MCP Servers"
   },
+  "navigation.itemMt5": {
+    "defaultMessage": "MT5 Console"
+  },
   "navigation.itemRecipes": {
     "defaultMessage": "Recipes"
   },

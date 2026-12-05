@@ -3,7 +3,7 @@ import { toast } from 'react-toastify';
 import { useConfig } from '../../components/ConfigContext';
 import { useNavigation } from '../../hooks/useNavigation';
 import { useMandate } from '../mandate';
-import { useFeedPreferences } from '../market/useMarketFeed';
+import { useMt5Link } from '../market/useMt5Link';
 import { isBrowserPreview } from '../branding';
 import { errorMessage } from '../../utils/conversionUtils';
 import { launchAgent, resolveAgentExtensions } from './launchAgent';
@@ -12,11 +12,11 @@ import type { TradingAgent } from './types';
 export function useAgentLauncher() {
   const { extensionsList } = useConfig();
   const [mandate] = useMandate();
-  const [prefs] = useFeedPreferences();
+  const { extensionName: mt5ExtensionName } = useMt5Link();
   const setView = useNavigation();
   const [launching, setLaunching] = useState<string | null>(null);
 
-  const ctx = { mandate, extensions: extensionsList, mt5ExtensionName: prefs.mt5Extension };
+  const ctx = { mandate, extensions: extensionsList, mt5ExtensionName };
 
   const launch = useCallback(
     async (agent: TradingAgent, prompt?: string) => {
@@ -36,7 +36,7 @@ export function useAgentLauncher() {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mandate, extensionsList, prefs.mt5Extension, setView]
+    [mandate, extensionsList, mt5ExtensionName, setView]
   );
 
   return { launch, launching, ctx };

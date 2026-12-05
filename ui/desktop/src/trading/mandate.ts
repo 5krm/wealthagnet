@@ -3,7 +3,8 @@ import { useStoredState } from './storage';
 /**
  * Operating mode of the trading agents (تفويض التنفيذ).
  *  - analysis:   read-only, agents may analyse but never send orders.
- *  - simulation: agents may "paper trade" — orders are journaled, never sent.
+ *  - simulation: dry-run — orders are validated by the broker (mt5_trade_check) and
+ *                journaled, never executed. (Id kept as 'simulation' for stored mandates.)
  *  - live:       agents may execute on the approved account inside the limits below.
  */
 export type TradingMode = 'analysis' | 'simulation' | 'live';
@@ -76,9 +77,10 @@ export const MODE_META: Record<
     tone: 'info',
   },
   simulation: {
-    label: 'Simulation',
-    labelAr: 'محاكاة',
-    description: 'Agents paper-trade: every decision is journaled, nothing is sent to the broker.',
+    label: 'Dry-run',
+    labelAr: 'فحص بلا تنفيذ',
+    description:
+      'Orders are only validated with the broker (mt5_trade_check) and journaled — nothing is executed.',
     tone: 'warning',
   },
   live: {

@@ -67,6 +67,7 @@ import {
 } from './desktopFileAccess';
 import { getWindowIconFilename } from './utils/windowIcon';
 import { autoStartLocalAi, registerLocalAi } from './localAi/ipc';
+import { registerMt5Link } from './mt5/ipc';
 import { prepareCoreEnvironment } from './brand/coreEnv';
 
 // Must run before anything reads the engine environment (appConfig, backend spawn).
@@ -2979,6 +2980,12 @@ async function appMain() {
   // Local AI: embedded llama.cpp server (models folder, model picker, start/stop)
   registerLocalAi((msg) => log.info(msg));
   void autoStartLocalAi();
+
+  // MetaTrader 5: direct MCP link used by the dashboard (no AI provider required)
+  registerMt5Link(
+    (msg) => log.info(msg),
+    () => getLoginShellPath(log)
+  );
 
   ipcMain.handle('open-directory-in-explorer', async (_event, path: string) => {
     try {
