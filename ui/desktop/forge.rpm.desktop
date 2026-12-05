@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=WealthAgent
+Exec=/usr/lib/WealthAgent/WealthAgent %U
+Icon=/usr/share/pixmaps/WealthAgent.png
+Terminal=false
+Type=Application
+Categories=Office;Finance;
+MimeType=x-scheme-handler/wealthagent;

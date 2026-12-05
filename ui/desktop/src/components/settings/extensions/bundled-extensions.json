@@ -1,0 +1,35 @@
+[
+  {
+    "id": "memory",
+    "name": "memory",
+    "display_name": "Memory",
+    "description": "Remembers your trading mandate, preferences and lessons learned across sessions.",
+    "enabled": true,
+    "type": "builtin",
+    "env_keys": [],
+    "timeout": 300,
+    "bundled": true
+  },
+  {
+    "id": "computercontroller",
+    "name": "computercontroller",
+    "display_name": "Web & Files",
+    "description": "Fetch web pages (official economic calendars, news), read spreadsheets/PDF reports and automate the desktop.",
+    "enabled": false,
+    "type": "builtin",
+    "env_keys": [],
+    "timeout": 300,
+    "bundled": true
+  },
+  {
+    "id": "developer",
+    "name": "developer",
+    "display_name": "Shell & Code (advanced)",
+    "description": "Shell commands and file editing. Disabled by default in WealthAgent — enable only if you want agents to run scripts (e.g. backtests).",
+    "enabled": false,
+    "type": "builtin",
+    "env_keys": [],
+    "timeout": 300,
+    "bundled": true
+  }
+]

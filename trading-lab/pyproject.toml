@@ -1,0 +1,33 @@
+[project]
+name = "wealthlab"
+version = "0.1.0"
+description = "WealthAgent quant lab: walk-forward training and guarded execution of the Jinai gold (XAUUSD) playbook"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "pyarrow>=14",
+  "numba>=0.58",
+  "mcp>=1.2",
+  "MetaTrader5>=5.0.45; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+wealthlab = "wealthlab.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["wealthlab"]
+
+[tool.setuptools.package-data]
+wealthlab = ["bundled/*.json", "bundled/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

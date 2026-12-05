@@ -1,0 +1,4 @@
+provider: github
+owner: 5krm
+repo: wealthagnet
+updaterCacheDirName: wealthagent-updater
